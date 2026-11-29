@@ -13,7 +13,7 @@ const STEPS = [
     n: "ii.",
     title: "Choose its form",
     text: "Folded origami facets, a fine silhouette, or an emblem that becomes the band.",
-    image: "/images/al-flow.jpg",
+    image: "/images/al-flow-leather.jpg",
   },
   {
     n: "iii.",

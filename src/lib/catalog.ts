@@ -1,4 +1,4 @@
-// The Dea catalogue: six emblems, three forms, three golds.
+// The Dea catalogue: the emblems, three forms, three golds.
 // Display prices live here. Shopify is the source of truth at checkout,
 // so keep these in sync with the variant prices in your Shopify admin.
 
@@ -27,6 +27,9 @@ export type Emblem = {
   symbolShort: string;
   // One short line about the emblem, shown under its name on /soon.
   caption: string;
+  // The place it is pinned to on the Origins page.
+  city: string;
+  coord: string;
   storyTitle: string;
   story: string;
   images: Partial<Record<FormKey, string>>;
@@ -56,14 +59,16 @@ export const EMBLEMS: Emblem[] = [
     title: "The Eagle of Shqipëria",
     symbol: "The eagle",
     symbolShort: "the eagle",
+    city: "Tirana",
+    coord: "41.33° N, 19.82° E",
     caption: "The double-headed eagle, watching east and west.",
     storyTitle: "Why the eagle?",
     story:
       "Albanians call their homeland Shqipëria, a name popularly tied to shqiponjë, the eagle. The double-headed eagle has stood for the country for centuries, on old banners and on today’s flag.",
     images: {
       origami: "/images/al.jpg",
-      silhouette: "/images/al-sil.jpg",
-      flow: "/images/al-flow.jpg",
+      silhouette: "/images/al-sil-leather.jpg",
+      flow: "/images/al-flow-leather.jpg",
     },
   },
   {
@@ -73,11 +78,13 @@ export const EMBLEMS: Emblem[] = [
     title: "The Moose of Sverige",
     symbol: "The moose",
     symbolShort: "the moose",
+    city: "Stockholm",
+    coord: "59.33° N, 18.07° E",
     caption: "The quiet king of the northern forest.",
     storyTitle: "Why the moose?",
     story:
       "Sweden has no official national animal, yet everyone knows its quiet king of the forest. The älg is calm, strong and never far from home.",
-    images: { origami: "/images/se.jpg", silhouette: "/images/se-sil.jpg" },
+    images: { origami: "/images/se.jpg", silhouette: "/images/se-sil-leather.jpg" },
   },
   {
     slug: "china",
@@ -86,11 +93,13 @@ export const EMBLEMS: Emblem[] = [
     title: "The Dragon and the Pearl",
     symbol: "The dragon",
     symbolShort: "the dragon",
+    city: "Beijing",
+    coord: "39.90° N, 116.41° E",
     caption: "Bringer of rain, strength and good fortune.",
     storyTitle: "Why the dragon?",
     story:
       "In Chinese tradition the lóng brings rain, strength and good fortune. It is often shown chasing a flaming pearl, the wisdom it never stops seeking.",
-    images: { origami: "/images/cn.jpg", flow: "/images/cn-flow.jpg" },
+    images: { origami: "/images/cn.jpg", flow: "/images/cn-flow-leather.jpg" },
   },
   {
     slug: "japan",
@@ -99,11 +108,13 @@ export const EMBLEMS: Emblem[] = [
     title: "The Crane of a Thousand Years",
     symbol: "The crane",
     symbolShort: "the crane",
+    city: "Tokyo",
+    coord: "35.68° N, 139.69° E",
     caption: "A thousand years of luck, folded in gold.",
     storyTitle: "Why the crane?",
     story:
       "In Japan the tsuru stands for long life and good fortune. Folding a thousand paper cranes is said to grant a single wish.",
-    images: { origami: "/images/jp.jpg", silhouette: "/images/jp-sil.jpg" },
+    images: { origami: "/images/jp.jpg", silhouette: "/images/jp-sil-leather.jpg" },
   },
   {
     slug: "greece",
@@ -112,6 +123,8 @@ export const EMBLEMS: Emblem[] = [
     title: "The Owl of Athena",
     symbol: "The owl",
     symbolShort: "the owl",
+    city: "Athens",
+    coord: "37.98° N, 23.73° E",
     caption: "Athena’s owl, the wisdom of Athens.",
     storyTitle: "Why the owl?",
     story:
@@ -125,6 +138,8 @@ export const EMBLEMS: Emblem[] = [
     title: "La Stella d’Italia",
     symbol: "The star",
     symbolShort: "the star",
+    city: "Rome",
+    coord: "41.90° N, 12.50° E",
     caption: "La Stella d’Italia. Venus, the evening star.",
     storyTitle: "Why the star?",
     story:
