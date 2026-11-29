@@ -21,8 +21,19 @@ The site works without Shopify. Checkout shows a "not connected" message until y
 | `/origins` | The Origins collection, filterable by form |
 | `/guardians/[slug]` | Product page and configurator (country, form, metal, size, engraving). `?form=silhouette` preselects a form |
 | `/bag` | Bag, gift options, and the button that hands off to Shopify checkout |
+| `/soon` | Launching-soon page with the waitlist and a slideshow of the six guardians |
 
 The catalogue (guardians, stories, images, forms, prices) lives in `src/lib/catalog.ts`.
+
+## Launching soon and the waitlist
+
+Set `PRELAUNCH=true` (for example in Vercel's environment variables) and the home page redirects to `/soon`. The shop pages still work if you open them by URL, so you can share previews.
+
+Each sign-up becomes a Shopify customer tagged `waitlist`, who has agreed to email marketing. If they pick a guardian, they also get a tag like `guardian-albania`, which shows you which rings people want most. When you launch, email the `waitlist` segment from Shopify Email.
+
+To turn it on, create an Admin API token with the `write_customers` scope (in the same custom app as the Storefront token) and set `SHOPIFY_ADMIN_ACCESS_TOKEN`. Local development without a token just logs sign-ups to the console.
+
+The launch line, contact email and social links live in `src/config/site.ts`. Leave a social link empty to hide it.
 
 ## Prices
 
