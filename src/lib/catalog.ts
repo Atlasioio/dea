@@ -1,4 +1,4 @@
-// The Dea catalogue: six guardians, three forms, three golds.
+// The Dea catalogue: six emblems, three forms, three golds.
 // Display prices live here. Shopify is the source of truth at checkout,
 // so keep these in sync with the variant prices in your Shopify admin.
 
@@ -18,13 +18,15 @@ export type Metal = {
   swatch: [string, string];
 };
 
-export type Guardian = {
+export type Emblem = {
   slug: string;
   country: string;
   native: string;
   title: string;
   symbol: string;
   symbolShort: string;
+  // One short line about the emblem, shown under its name on /soon.
+  caption: string;
   storyTitle: string;
   story: string;
   images: Partial<Record<FormKey, string>>;
@@ -46,7 +48,7 @@ export const SIZES = ["48", "50", "52", "54", "56", "58"];
 
 export const ENGRAVING_MAX = 24;
 
-export const GUARDIANS: Guardian[] = [
+export const EMBLEMS: Emblem[] = [
   {
     slug: "albania",
     country: "Albania",
@@ -54,6 +56,7 @@ export const GUARDIANS: Guardian[] = [
     title: "The Eagle of Shqipëria",
     symbol: "The eagle",
     symbolShort: "the eagle",
+    caption: "The double-headed eagle, watching east and west.",
     storyTitle: "Why the eagle?",
     story:
       "Albanians call their homeland Shqipëria, a name popularly tied to shqiponjë, the eagle. The double-headed eagle has stood for the country for centuries, on old banners and on today’s flag.",
@@ -70,6 +73,7 @@ export const GUARDIANS: Guardian[] = [
     title: "The Moose of Sverige",
     symbol: "The moose",
     symbolShort: "the moose",
+    caption: "The quiet king of the northern forest.",
     storyTitle: "Why the moose?",
     story:
       "Sweden has no official national animal, yet everyone knows its quiet king of the forest. The älg is calm, strong and never far from home.",
@@ -82,6 +86,7 @@ export const GUARDIANS: Guardian[] = [
     title: "The Dragon and the Pearl",
     symbol: "The dragon",
     symbolShort: "the dragon",
+    caption: "Bringer of rain, strength and good fortune.",
     storyTitle: "Why the dragon?",
     story:
       "In Chinese tradition the lóng brings rain, strength and good fortune. It is often shown chasing a flaming pearl, the wisdom it never stops seeking.",
@@ -94,6 +99,7 @@ export const GUARDIANS: Guardian[] = [
     title: "The Crane of a Thousand Years",
     symbol: "The crane",
     symbolShort: "the crane",
+    caption: "A thousand years of luck, folded in gold.",
     storyTitle: "Why the crane?",
     story:
       "In Japan the tsuru stands for long life and good fortune. Folding a thousand paper cranes is said to grant a single wish.",
@@ -106,6 +112,7 @@ export const GUARDIANS: Guardian[] = [
     title: "The Owl of Athena",
     symbol: "The owl",
     symbolShort: "the owl",
+    caption: "Athena’s owl, the wisdom of Athens.",
     storyTitle: "Why the owl?",
     story:
       "The little owl was the emblem of Athena and of Athens, struck on the city’s silver coins 2,500 years ago. It still means wisdom today.",
@@ -118,6 +125,7 @@ export const GUARDIANS: Guardian[] = [
     title: "La Stella d’Italia",
     symbol: "The star",
     symbolShort: "the star",
+    caption: "La Stella d’Italia. Venus, the evening star.",
     storyTitle: "Why the star?",
     story:
       "Italy’s oldest national symbol is not an animal but a star. The Stella d’Italia goes back to ancient Greece, when Venus, the evening star in the west, came to stand for the Italian peninsula. Today it sits at the heart of the emblem of Italy.",
@@ -132,8 +140,8 @@ export const LIFESTYLE = {
   atelier: "/images/atelier.jpg",
 };
 
-export function getGuardian(slug: string) {
-  return GUARDIANS.find((g) => g.slug === slug);
+export function getEmblem(slug: string) {
+  return EMBLEMS.find((g) => g.slug === slug);
 }
 
 export function getForm(key: FormKey) {
@@ -144,11 +152,11 @@ export function getMetal(key: MetalKey) {
   return METALS.find((m) => m.key === key) ?? METALS[0];
 }
 
-export function availableForms(g: Guardian) {
+export function availableForms(g: Emblem) {
   return FORMS.filter((f) => g.images[f.key]);
 }
 
-export function fromPrice(g: Guardian) {
+export function fromPrice(g: Emblem) {
   return Math.min(...availableForms(g).map((f) => f.priceSek));
 }
 

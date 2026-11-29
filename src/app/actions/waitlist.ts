@@ -1,6 +1,6 @@
 "use server";
 
-import { GUARDIANS } from "@/lib/catalog";
+import { EMBLEMS } from "@/lib/catalog";
 import { addToWaitlist, adminConfigured } from "@/lib/shopify-admin";
 
 export type WaitlistState =
@@ -12,7 +12,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export async function joinWaitlist(_prev: WaitlistState, formData: FormData): Promise<WaitlistState> {
   const email = String(formData.get("email") ?? "").trim().toLowerCase().slice(0, 254);
-  const guardian = String(formData.get("guardian") ?? "");
+  const emblem = String(formData.get("emblem") ?? "");
 
   // Honeypot: real people never see or fill this field.
   if (formData.get("company")) return { status: "done", returning: false };
@@ -21,7 +21,7 @@ export async function joinWaitlist(_prev: WaitlistState, formData: FormData): Pr
     return { status: "error", message: "Please enter a valid email address.", email };
   }
 
-  const tags = GUARDIANS.some((g) => g.slug === guardian) ? [`guardian-${guardian}`] : [];
+  const tags = EMBLEMS.some((g) => g.slug === emblem) ? [`emblem-${emblem}`] : [];
 
   if (!adminConfigured()) {
     if (process.env.NODE_ENV !== "production") {

@@ -5,7 +5,7 @@ import type { FormKey, MetalKey } from "./catalog";
 
 export type CartItem = {
   id: string;
-  guardian: string;
+  emblem: string;
   form: FormKey;
   metal: MetalKey;
   size: string;
@@ -21,7 +21,7 @@ export type GiftOptions = {
 
 type CartState = { items: CartItem[]; gift: GiftOptions; ready: boolean };
 
-const STORAGE_KEY = "dea-bag-v1";
+const STORAGE_KEY = "dea-bag-v2";
 const DEFAULT_GIFT: GiftOptions = { isGift: false, cardLanguage: "English", message: "" };
 const SERVER_STATE: CartState = { items: [], gift: DEFAULT_GIFT, ready: false };
 

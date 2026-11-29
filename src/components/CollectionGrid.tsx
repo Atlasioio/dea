@@ -3,12 +3,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { FORMS, GUARDIANS, formatSek, fromPrice, type FormKey } from "@/lib/catalog";
+import { FORMS, EMBLEMS, formatSek, fromPrice, type FormKey } from "@/lib/catalog";
 
 type Tab = "all" | FormKey;
 
 const TABS: { key: Tab; name: string }[] = [
-  { key: "all", name: "All guardians" },
+  { key: "all", name: "All emblems" },
   ...FORMS.map((f) => ({ key: f.key as Tab, name: f.name })),
 ];
 
@@ -17,19 +17,19 @@ export function CollectionGrid() {
 
   const items =
     tab === "all"
-      ? GUARDIANS.map((g) => ({
+      ? EMBLEMS.map((g) => ({
           key: g.slug,
-          href: `/guardians/${g.slug}`,
+          href: `/emblems/${g.slug}`,
           image: g.images.origami!,
           native: g.native,
           name: g.symbol,
           meta: `${g.country} · From ${formatSek(fromPrice(g))}`,
         }))
-      : GUARDIANS.filter((g) => g.images[tab]).map((g) => {
+      : EMBLEMS.filter((g) => g.images[tab]).map((g) => {
           const form = FORMS.find((f) => f.key === tab)!;
           return {
             key: `${g.slug}-${tab}`,
-            href: `/guardians/${g.slug}?form=${tab}`,
+            href: `/emblems/${g.slug}?form=${tab}`,
             image: g.images[tab]!,
             native: g.native,
             name: g.symbol,

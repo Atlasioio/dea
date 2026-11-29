@@ -3,7 +3,7 @@ import { CollectionGrid } from "@/components/CollectionGrid";
 
 export const metadata: Metadata = {
   title: "The Origins",
-  description: "Six guardians, one for each country. Choose yours, then make it your own in 18k gold.",
+  description: "Six emblems, one for each country. Choose yours, then make it your own in 18k gold.",
 };
 
 export default function OriginsPage() {
@@ -15,7 +15,7 @@ export default function OriginsPage() {
           The Origins
         </h1>
         <p className="lede" style={{ maxWidth: 520 }}>
-          Six guardians, one for each country. Choose yours, then make it your own.
+          Six emblems, one for each country. Choose yours, then make it your own.
         </p>
       </section>
       <section className="wrap" style={{ paddingBottom: 120 }}>
@@ -25,7 +25,7 @@ export default function OriginsPage() {
         <div className="wrap row-between" style={{ paddingBlock: 72, alignItems: "center" }}>
           <div>
             <h2 className="display" style={{ fontSize: 40 }}>
-              Not sure which guardian is yours?
+              Not sure which emblem is yours?
             </h2>
             <p className="prose" style={{ marginTop: 8 }}>
               A Dea advisor can help, by video or in person.

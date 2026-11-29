@@ -2,13 +2,13 @@
 
 import { useActionState, useState } from "react";
 import { joinWaitlist, type WaitlistState } from "@/app/actions/waitlist";
-import { GUARDIANS } from "@/lib/catalog";
+import { EMBLEMS } from "@/lib/catalog";
 
 const initial: WaitlistState = { status: "idle" };
 
 export function WaitlistForm() {
   const [state, action, pending] = useActionState(joinWaitlist, initial);
-  const [guardian, setGuardian] = useState("");
+  const [emblem, setEmblem] = useState("");
 
   if (state.status === "done") {
     return (
@@ -16,7 +16,7 @@ export function WaitlistForm() {
         <span className="serif" style={{ fontSize: 34, lineHeight: 1.1 }}>
           {state.returning ? "You’re already on the list." : "You’re on the list."}
         </span>
-        <span className="prose">We’ll write once, when the doors open, so you can choose your guardian first.</span>
+        <span className="prose">We’ll write once, when the doors open, so you can choose your emblem first.</span>
       </div>
     );
   }
@@ -45,7 +45,7 @@ export function WaitlistForm() {
       </div>
       {/* Honeypot for bots, hidden from people and screen readers */}
       <input type="text" name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hp" />
-      <input type="hidden" name="guardian" value={guardian} />
+      <input type="hidden" name="emblem" value={emblem} />
       {state.status === "error" ? (
         <p id="wl-error" className="notice notice-error" role="alert" style={{ margin: 0 }}>
           {state.message}
@@ -55,16 +55,16 @@ export function WaitlistForm() {
           One email when we open. Nothing else, ever.
         </p>
       )}
-      <fieldset className="waitlist-guardians">
-        <legend className="muted">Which guardian is yours? (optional)</legend>
+      <fieldset className="waitlist-emblems">
+        <legend className="muted">Which emblem is yours? (optional)</legend>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-          {GUARDIANS.map((g) => (
+          {EMBLEMS.map((g) => (
             <button
               key={g.slug}
               type="button"
               className="chip chip-sm"
-              aria-pressed={guardian === g.slug}
-              onClick={() => setGuardian(guardian === g.slug ? "" : g.slug)}
+              aria-pressed={emblem === g.slug}
+              onClick={() => setEmblem(emblem === g.slug ? "" : g.slug)}
             >
               {g.native}
             </button>

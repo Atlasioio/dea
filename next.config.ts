@@ -8,7 +8,11 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   async redirects() {
-    return prelaunch ? [{ source: "/", destination: "/soon", permanent: false }] : [];
+    return [
+      // Old links from before "guardians" became "emblems".
+      { source: "/guardians/:slug", destination: "/emblems/:slug", permanent: true },
+      ...(prelaunch ? [{ source: "/", destination: "/soon", permanent: false }] : []),
+    ];
   },
 };
 

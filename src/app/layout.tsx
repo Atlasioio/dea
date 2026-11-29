@@ -10,9 +10,9 @@ import "./globals.css";
 import { CartProvider } from "@/lib/cart";
 
 export const metadata: Metadata = {
-  title: { default: "Dea — Carry where you come from", template: "%s · Dea" },
+  title: { default: "Dea — Every place has an emblem", template: "%s · Dea" },
   description:
-    "Fine jewellery in 18k gold. Choose your country’s guardian, its form and a hidden line engraved inside.",
+    "Fine jewellery in 18k gold. Choose an emblem, its form and a hidden line engraved inside.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

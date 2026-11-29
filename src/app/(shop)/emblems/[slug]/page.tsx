@@ -5,37 +5,37 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Configurator } from "@/components/Configurator";
 import { ConfiguratorFromUrl } from "@/components/ConfiguratorFromUrl";
-import { GUARDIANS, LIFESTYLE, formatSek, fromPrice, getGuardian } from "@/lib/catalog";
+import { EMBLEMS, LIFESTYLE, formatSek, fromPrice, getEmblem } from "@/lib/catalog";
 
 export function generateStaticParams() {
-  return GUARDIANS.map((g) => ({ slug: g.slug }));
+  return EMBLEMS.map((g) => ({ slug: g.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/guardians/[slug]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/emblems/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const g = getGuardian(slug);
+  const g = getEmblem(slug);
   if (!g) return {};
   return { title: g.title, description: `${g.symbol} of ${g.country}, made to order in 18k gold. ${g.story}` };
 }
 
-export default async function GuardianPage({ params }: PageProps<"/guardians/[slug]">) {
+export default async function EmblemPage({ params }: PageProps<"/emblems/[slug]">) {
   const { slug } = await params;
-  const guardian = getGuardian(slug);
-  if (!guardian) notFound();
+  const emblem = getEmblem(slug);
+  if (!emblem) notFound();
 
-  const others = GUARDIANS.filter((g) => g.slug !== guardian.slug);
+  const others = EMBLEMS.filter((g) => g.slug !== emblem.slug);
 
   return (
     <>
       <div className="wrap breadcrumb">
         <Link href="/origins">Origins collection</Link>
         <span style={{ padding: "0 8px" }}>/</span>
-        <span style={{ color: "var(--ink)" }}>{guardian.country}</span>
+        <span style={{ color: "var(--ink)" }}>{emblem.country}</span>
       </div>
 
       <div className="wrap">
-        <Suspense fallback={<Configurator guardian={guardian} />}>
-          <ConfiguratorFromUrl guardian={guardian} />
+        <Suspense fallback={<Configurator emblem={emblem} />}>
+          <ConfiguratorFromUrl emblem={emblem} />
         </Suspense>
       </div>
 
@@ -45,10 +45,10 @@ export default async function GuardianPage({ params }: PageProps<"/guardians/[sl
         </div>
         <div className="band-copy">
           <span className="eyebrow">The meaning</span>
-          <h2 className="display h-lg">{guardian.storyTitle}</h2>
-          <p className="prose">{guardian.story}</p>
+          <h2 className="display h-lg">{emblem.storyTitle}</h2>
+          <p className="prose">{emblem.story}</p>
           <p className="prose">
-            Each guardian is folded into gold and finished facet by facet at the bench, so a symbol your grandparents
+            Each emblem is folded into gold and finished facet by facet at the bench, so a symbol your grandparents
             knew can travel with you.
           </p>
         </div>
@@ -56,14 +56,14 @@ export default async function GuardianPage({ params }: PageProps<"/guardians/[sl
 
       <section className="wrap section stack" style={{ gap: 40 }}>
         <div className="row-between">
-          <h2 className="display h-md">The other guardians</h2>
+          <h2 className="display h-md">The other emblems</h2>
           <Link href="/origins" className="link-underline">
             View the collection
           </Link>
         </div>
-        <div className="guardian-row" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))" }}>
+        <div className="emblem-row" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))" }}>
           {others.map((g) => (
-            <Link key={g.slug} href={`/guardians/${g.slug}`} className="guardian-card">
+            <Link key={g.slug} href={`/emblems/${g.slug}`} className="emblem-card">
               <span className="plate ratio-45">
                 <Image src={g.images.origami!} alt={`${g.symbol} ring`} fill sizes="(max-width: 1000px) 33vw, 20vw" />
               </span>

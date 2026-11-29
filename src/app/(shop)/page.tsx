@@ -1,18 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
-import { GUARDIANS, LIFESTYLE } from "@/lib/catalog";
+import { EMBLEMS, LIFESTYLE } from "@/lib/catalog";
 
 const STEPS = [
   {
     n: "i.",
-    title: "Choose your guardian",
-    text: "The country you come from, or the one that made you.",
+    title: "Choose your emblem",
+    text: "A place you were born in, live in, or carry with you.",
     image: "/images/al.jpg",
   },
   {
     n: "ii.",
     title: "Choose its form",
-    text: "Folded origami facets, a fine silhouette, or a guardian that becomes the band.",
+    text: "Folded origami facets, a fine silhouette, or an emblem that becomes the band.",
     image: "/images/al-flow.jpg",
   },
   {
@@ -30,19 +30,19 @@ export default function HomePage() {
         <div className="hero-copy stack">
           <span className="eyebrow">The Origins collection</span>
           <h1 className="display h-xl">
-            Carry where
+            Every place
             <br />
-            you come <em>from.</em>
+            has an <em>emblem.</em>
           </h1>
           <p className="lede">
-            Every country has a guardian: a symbol that has stood for it for centuries. We fold yours into gold,
+            A symbol that has stood for it for centuries. We fold yours into gold,
             finish it by hand and hide a line inside that only you will read.
           </p>
           <div className="cta-row">
             <Link href="/origins" className="btn btn-primary">
-              Find your guardian
+              Find your emblem
             </Link>
-            <Link href="/guardians/albania" className="btn">
+            <Link href="/emblems/albania" className="btn">
               Design your own
             </Link>
           </div>
@@ -60,12 +60,12 @@ export default function HomePage() {
 
       <section className="wrap section stack" style={{ gap: 52 }}>
         <div className="stack" style={{ gap: 14, alignItems: "center", textAlign: "center" }}>
-          <span className="eyebrow">Six guardians</span>
+          <span className="eyebrow">Six emblems</span>
           <h2 className="display h-lg">Which one is yours?</h2>
         </div>
-        <div className="guardian-row">
-          {GUARDIANS.map((g) => (
-            <Link key={g.slug} href={`/guardians/${g.slug}`} className="guardian-card">
+        <div className="emblem-row">
+          {EMBLEMS.map((g) => (
+            <Link key={g.slug} href={`/emblems/${g.slug}`} className="emblem-card">
               <span className="plate ratio-45">
                 <Image src={g.images.origami!} alt={`${g.symbol} ring, ${g.country}`} fill sizes="(max-width: 1000px) 33vw, 16vw" />
               </span>
@@ -84,7 +84,7 @@ export default function HomePage() {
         <div className="wrap section stack" style={{ gap: 56 }}>
           <div className="row-between">
             <h2 className="display h-lg">Made for you, in three choices</h2>
-            <Link href="/guardians/albania" className="link-underline">
+            <Link href="/emblems/albania" className="link-underline">
               Begin your piece
             </Link>
           </div>
@@ -119,7 +119,7 @@ export default function HomePage() {
             facet by facet.
           </h2>
           <p className="prose">
-            Each guardian is cast in recycled 18k gold, then hand-polished plane by plane at the bench. It takes a
+            Each emblem is cast in recycled 18k gold, then hand-polished plane by plane at the bench. It takes a
             little time, because it should.
           </p>
         </div>
@@ -132,7 +132,7 @@ export default function HomePage() {
         <div className="stack" style={{ flex: "1 1 360px", gap: 22 }}>
           <h2 className="display h-md">Arrives in the Dea box, with its story.</h2>
           <p className="prose">
-            Oxblood leather lined in suede, and a card that tells your guardian’s legend in your country’s own
+            Oxblood leather lined in suede, and a card that tells your emblem’s legend in your country’s own
             language.
           </p>
           <ul className="checks" style={{ fontSize: 14 }}>

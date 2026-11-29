@@ -2,13 +2,13 @@
 
 import { redirect } from "next/navigation";
 import { SHOPIFY_VARIANTS } from "@/config/shopify-variants";
-import { ENGRAVING_MAX, FORMS, METALS, SIZES, getGuardian, type FormKey, type MetalKey } from "@/lib/catalog";
+import { ENGRAVING_MAX, FORMS, METALS, SIZES, getEmblem, type FormKey, type MetalKey } from "@/lib/catalog";
 import { createCheckout, shopifyConfigured, type CartLineInput } from "@/lib/shopify";
 
 export type CheckoutState = { error: string | null };
 
 type IncomingItem = {
-  guardian: string;
+  emblem: string;
   form: FormKey;
   metal: MetalKey;
   size: string;
@@ -44,10 +44,10 @@ export async function startCheckout(_prev: CheckoutState, formData: FormData): P
 
   const lines: CartLineInput[] = [];
   for (const item of items) {
-    const guardian = getGuardian(item.guardian);
+    const emblem = getEmblem(item.emblem);
     const formOk = FORMS.some((f) => f.key === item.form);
     const metalOk = METALS.some((m) => m.key === item.metal);
-    if (!guardian || !formOk || !metalOk || !SIZES.includes(item.size) || !guardian.images[item.form]) {
+    if (!emblem || !formOk || !metalOk || !SIZES.includes(item.size) || !emblem.images[item.form]) {
       return { error: "One of the pieces in your bag is no longer available. Please remove it and try again." };
     }
     const merchandiseId = SHOPIFY_VARIANTS[`${item.form}:${item.metal}`];
@@ -55,8 +55,8 @@ export async function startCheckout(_prev: CheckoutState, formData: FormData): P
       return { error: `The ${item.form} ring in this gold isn’t linked to Shopify yet (see src/config/shopify-variants.ts).` };
     }
     const attributes = [
-      { key: "Country", value: guardian.country },
-      { key: "Guardian", value: guardian.title },
+      { key: "Country", value: emblem.country },
+      { key: "Emblem", value: emblem.title },
       { key: "Size (EU)", value: item.size },
     ];
     const engraving = clean(item.engraving, ENGRAVING_MAX);

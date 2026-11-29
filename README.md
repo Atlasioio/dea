@@ -1,6 +1,6 @@
 # Dea
 
-Fine jewellery in 18k gold: choose your country's guardian, its form and a hidden line engraved inside.
+Fine jewellery in 18k gold: choose your country's emblem, its form and a hidden line engraved inside.
 
 Custom Next.js storefront (the "Maison" design) with Shopify handling products, checkout and payments (Klarna, Swish, card, Apple Pay).
 
@@ -19,17 +19,19 @@ The site works without Shopify. Checkout shows a "not connected" message until y
 | --- | --- |
 | `/` | Home |
 | `/origins` | The Origins collection, filterable by form |
-| `/guardians/[slug]` | Product page and configurator (country, form, metal, size, engraving). `?form=silhouette` preselects a form |
+| `/emblems/[slug]` | Product page and configurator (country, form, metal, size, engraving). `?form=silhouette` preselects a form |
 | `/bag` | Bag, gift options, and the button that hands off to Shopify checkout |
-| `/soon` | Launching-soon page with the waitlist and a slideshow of the six guardians |
+| `/soon` | Launching-soon page: the emblems on a slow loop (hover or tap to hold one), a countdown and a “Reserve my ring” button |
 
-The catalogue (guardians, stories, images, forms, prices) lives in `src/lib/catalog.ts`.
+The catalogue (emblems, stories, images, forms, prices) lives in `src/lib/catalog.ts`.
 
 ## Launching soon and the waitlist
 
-Set `PRELAUNCH=true` (for example in Vercel's environment variables) and the home page redirects to `/soon`. The shop pages still work if you open them by URL, so you can share previews.
+The launch date, the countdown and where “Reserve my ring” leads are set in `src/config/site.ts` (`launchAt`, `launchLabel`, `reserveHref`). The date there is a placeholder. For now the button opens the shop's home page.
 
-Each sign-up becomes a Shopify customer tagged `waitlist`, who has agreed to email marketing. If they pick a guardian, they also get a tag like `guardian-albania`, which shows you which rings people want most. When you launch, email the `waitlist` segment from Shopify Email.
+Set `PRELAUNCH=true` (for example in Vercel's environment variables) and the home page redirects to `/soon`. The shop pages still work if you open them by URL, so you can share previews. If you turn this on, change `reserveHref` to `/origins` so the button doesn't loop back to `/soon`.
+
+The waitlist sign-up (`WaitlistForm` and the `joinWaitlist` action) is kept in the project but isn't shown on `/soon` right now. Each sign-up becomes a Shopify customer tagged `waitlist`, who has agreed to email marketing. If they pick an emblem, they also get a tag like `emblem-albania`, which shows you which rings people want most. When you launch, email the `waitlist` segment from Shopify Email.
 
 To turn it on, create an Admin API token with the `write_customers` scope (in the same custom app as the Storefront token) and set `SHOPIFY_ADMIN_ACCESS_TOKEN`. Local development without a token just logs sign-ups to the console.
 
@@ -47,7 +49,7 @@ All three golds cost the same. Engraving, the Dea box and delivery in Sweden are
 
 ## Connect Shopify
 
-1. **Create the products.** In Shopify admin, add three products: **Origami**, **Silhouette** and **Flow**. Give each one a `Metal` option with the values *Yellow gold*, *Rose gold* and *White gold*, and set the prices above. Country, size and engraving don't need their own variants. They travel with each order as line-item properties (`Country`, `Guardian`, `Size (EU)`, `Hidden line`), and gift choices travel as order attributes plus the order note.
+1. **Create the products.** In Shopify admin, add three products: **Origami**, **Silhouette** and **Flow**. Give each one a `Metal` option with the values *Yellow gold*, *Rose gold* and *White gold*, and set the prices above. Country, size and engraving don't need their own variants. They travel with each order as line-item properties (`Country`, `Emblem`, `Size (EU)`, `Hidden line`), and gift choices travel as order attributes plus the order note.
 2. **Get a Storefront token.** Go to Settings → Apps and sales channels → Develop apps. Create an app, enable the Storefront API scopes `unauthenticated_write_checkouts` and `unauthenticated_read_product_listings`, install it, and copy the Storefront access token.
 3. **Add your environment variables.** Copy `.env.example` to `.env.local` and fill in `SHOPIFY_STORE_DOMAIN` and `SHOPIFY_STOREFRONT_ACCESS_TOKEN`.
 4. **Link the variants.** Paste each variant's ID into `src/config/shopify-variants.ts`. The variant's admin URL ends in `/variants/123…`, which becomes `gid://shopify/ProductVariant/123…`.

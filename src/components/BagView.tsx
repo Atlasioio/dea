@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useActionState } from "react";
 import { startCheckout, type CheckoutState } from "@/app/actions/checkout";
 import { useCart } from "@/lib/cart";
-import { formatSek, getForm, getGuardian, getMetal } from "@/lib/catalog";
+import { formatSek, getForm, getEmblem, getMetal } from "@/lib/catalog";
 
 const LANGUAGES = ["English", "Svenska", "Shqip", "中文", "日本語", "Ελληνικά", "Italiano"];
 
@@ -29,15 +29,15 @@ export function BagView() {
     return (
       <div className="stack" style={{ alignItems: "center", textAlign: "center", gap: 20, paddingBlock: "120px 160px" }}>
         <h1 className="display h-lg">Your bag is empty</h1>
-        <p className="lede">Begin with the guardian of the place you come from.</p>
+        <p className="lede">Begin with the emblem of a place that’s yours.</p>
         <Link href="/origins" className="btn btn-primary">
-          Find your guardian
+          Find your emblem
         </Link>
       </div>
     );
   }
 
-  const payload = items.map(({ guardian, form, metal, size, engraving }) => ({ guardian, form, metal, size, engraving }));
+  const payload = items.map(({ emblem, form, metal, size, engraving }) => ({ emblem, form, metal, size, engraving }));
 
   return (
     <div className="bag">
@@ -53,7 +53,7 @@ export function BagView() {
 
         <div>
           {items.map((item) => {
-            const g = getGuardian(item.guardian);
+            const g = getEmblem(item.emblem);
             if (!g) return null;
             const form = getForm(item.form);
             return (
@@ -84,7 +84,7 @@ export function BagView() {
                     </dd>
                   </dl>
                   <div style={{ display: "flex", gap: 24, fontSize: 13 }}>
-                    <Link href={`/guardians/${g.slug}?form=${item.form}`} style={{ textDecoration: "underline", textUnderlineOffset: 4 }}>
+                    <Link href={`/emblems/${g.slug}?form=${item.form}`} style={{ textDecoration: "underline", textUnderlineOffset: 4 }}>
                       Edit
                     </Link>
                     <button onClick={() => remove(item.id)} style={{ border: 0, background: "none", padding: 0, textDecoration: "underline", textUnderlineOffset: 4 }}>

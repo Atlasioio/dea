@@ -1,12 +1,12 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import type { Guardian } from "@/lib/catalog";
+import type { Emblem } from "@/lib/catalog";
 import { Configurator } from "./Configurator";
 
 // Reads ?form=… so links from the collection can preselect a form.
-export function ConfiguratorFromUrl({ guardian }: { guardian: Guardian }) {
+export function ConfiguratorFromUrl({ emblem }: { emblem: Emblem }) {
   const params = useSearchParams();
   const form = params.get("form") ?? undefined;
-  return <Configurator key={`${guardian.slug}-${form ?? "default"}`} guardian={guardian} initialForm={form} />;
+  return <Configurator key={`${emblem.slug}-${form ?? "default"}`} emblem={emblem} initialForm={form} />;
 }

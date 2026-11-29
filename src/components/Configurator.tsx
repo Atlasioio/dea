@@ -8,13 +8,13 @@ import { useCart } from "@/lib/cart";
 import {
   ENGRAVING_MAX,
   FORMS,
-  GUARDIANS,
+  EMBLEMS,
   LIFESTYLE,
   METALS,
   SIZES,
   formatSek,
   type FormKey,
-  type Guardian,
+  type Emblem,
   type MetalKey,
 } from "@/lib/catalog";
 
@@ -26,11 +26,11 @@ const CHECK = (
   </svg>
 );
 
-export function Configurator({ guardian, initialForm }: { guardian: Guardian; initialForm?: string }) {
+export function Configurator({ emblem, initialForm }: { emblem: Emblem; initialForm?: string }) {
   const router = useRouter();
   const { add } = useCart();
 
-  const startForm = FORMS.find((f) => f.key === initialForm && guardian.images[f.key])?.key ?? "origami";
+  const startForm = FORMS.find((f) => f.key === initialForm && emblem.images[f.key])?.key ?? "origami";
   const [form, setForm] = useState<FormKey>(startForm);
   const [metal, setMetal] = useState<MetalKey>("yellow");
   const [size, setSize] = useState<string | null>(null);
@@ -40,10 +40,10 @@ export function Configurator({ guardian, initialForm }: { guardian: Guardian; in
 
   const formInfo = FORMS.find((f) => f.key === form)!;
   const metalInfo = METALS.find((m) => m.key === metal)!;
-  const pieceImage = guardian.images[form] ?? guardian.images.origami!;
+  const pieceImage = emblem.images[form] ?? emblem.images.origami!;
 
   const views: { key: View; label: string; src: string; alt: string; caption: string }[] = [
-    { key: "piece", label: "the piece", src: pieceImage, alt: `${guardian.title}, ${formInfo.name.toLowerCase()} form`, caption: "Shown in 18k yellow gold" },
+    { key: "piece", label: "the piece", src: pieceImage, alt: `${emblem.title}, ${formInfo.name.toLowerCase()} form`, caption: "Shown in 18k yellow gold" },
     { key: "hand", label: "on the hand", src: LIFESTYLE.hand, alt: "A Dea ring worn on a hand", caption: "Worn on the ring finger" },
     { key: "engraving", label: "the engraving", src: LIFESTYLE.engraving, alt: "Hand engraving inside the band", caption: "The hidden line, inside the band" },
     { key: "box", label: "the box", src: LIFESTYLE.box, alt: "A ring in the Dea box", caption: "Delivered in the Dea box" },
@@ -55,7 +55,7 @@ export function Configurator({ guardian, initialForm }: { guardian: Guardian; in
       setSizeError(true);
       return;
     }
-    add({ guardian: guardian.slug, form, metal, size, engraving: engraving.trim(), priceSek: formInfo.priceSek });
+    add({ emblem: emblem.slug, form, metal, size, engraving: engraving.trim(), priceSek: formInfo.priceSek });
     router.push("/bag");
   }
 
@@ -79,9 +79,9 @@ export function Configurator({ guardian, initialForm }: { guardian: Guardian; in
 
       <aside className="pdp-panel">
         <div className="stack" style={{ gap: 10 }}>
-          <span className="eyebrow">Origins · {guardian.country}</span>
+          <span className="eyebrow">Origins · {emblem.country}</span>
           <h1 className="display" style={{ fontSize: 50, lineHeight: 1.02 }}>
-            {guardian.title}
+            {emblem.title}
           </h1>
           <p className="serif italic muted" style={{ fontSize: 20, margin: 0 }}>
             {formInfo.name} ring, hand-finished in {metalInfo.name}
@@ -100,16 +100,16 @@ export function Configurator({ guardian, initialForm }: { guardian: Guardian; in
           <div className="opt-head">
             <span className="label">Country</span>
             <span className="val">
-              {guardian.country} — {guardian.symbolShort}
+              {emblem.country} — {emblem.symbolShort}
             </span>
           </div>
           <div className="swatch-grid" style={{ gridTemplateColumns: "repeat(6, minmax(0, 1fr))" }}>
-            {GUARDIANS.map((g) => (
-              <Link key={g.slug} href={`/guardians/${g.slug}`} className="choice" aria-current={g.slug === guardian.slug ? "page" : undefined} style={{ alignItems: "center" }}>
-                <span className="img" style={{ boxShadow: g.slug === guardian.slug ? "0 0 0 1px var(--ink)" : undefined }}>
+            {EMBLEMS.map((g) => (
+              <Link key={g.slug} href={`/emblems/${g.slug}`} className="choice" aria-current={g.slug === emblem.slug ? "page" : undefined} style={{ alignItems: "center" }}>
+                <span className="img" style={{ boxShadow: g.slug === emblem.slug ? "0 0 0 1px var(--ink)" : undefined }}>
                   <Image src={g.images.origami!} alt="" fill sizes="64px" style={{ objectFit: "cover" }} />
                 </span>
-                <span style={{ fontSize: 11, color: g.slug === guardian.slug ? "var(--ink)" : "var(--muted)", fontWeight: 400 }}>{g.country}</span>
+                <span style={{ fontSize: 11, color: g.slug === emblem.slug ? "var(--ink)" : "var(--muted)", fontWeight: 400 }}>{g.country}</span>
               </Link>
             ))}
           </div>
@@ -122,7 +122,7 @@ export function Configurator({ guardian, initialForm }: { guardian: Guardian; in
           </div>
           <div className="swatch-grid" style={{ gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 12 }}>
             {FORMS.map((f) => {
-              const img = guardian.images[f.key];
+              const img = emblem.images[f.key];
               return (
                 <button
                   key={f.key}
@@ -135,7 +135,7 @@ export function Configurator({ guardian, initialForm }: { guardian: Guardian; in
                   }}
                 >
                   <span className="img">
-                    <Image src={img ?? guardian.images.origami!} alt="" fill sizes="140px" style={{ objectFit: "cover" }} />
+                    <Image src={img ?? emblem.images.origami!} alt="" fill sizes="140px" style={{ objectFit: "cover" }} />
                   </span>
                   <span className="serif" style={{ fontSize: 18, fontWeight: 400 }}>
                     {f.name}
