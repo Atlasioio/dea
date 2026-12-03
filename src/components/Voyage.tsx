@@ -163,7 +163,7 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
   const cta =
     variant === "soon"
       ? { href: SITE.reserveHref, label: "Reserve my ring" }
-      : { href: `/emblems/${shown.slug}`, label: `Make it yours · ${shown.price}` };
+      : { href: `/emblems/${shown.slug}`, label: "Make it yours" };
 
   return (
     <section ref={root} className="vy" aria-label="The emblems and their seas">
@@ -312,9 +312,19 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
 
       <h1 className="vy-head">Every place has an <em>emblem.</em></h1>
 
-      <Link href={cta.href} className="vy-cta">
-        {cta.label} <Arrow />
-      </Link>
+      <div className="vy-act">
+        <Link href={cta.href} className="vy-cta" aria-label={variant === "soon" ? undefined : `Make it yours: ${shown.title}, ${shown.price.toLowerCase()}`}>
+          {/* a gold sheen crosses the button each time a new ring arrives */}
+          <span key={`${shown.slug}-${ui > 0.99 ? 1 : 0}`} className="vy-cta-shine" aria-hidden="true" />
+          <span className="vy-cta-label">{cta.label}</span> <Arrow />
+        </Link>
+        {variant !== "soon" && (
+          <span className="vy-price" style={{ opacity: textOp }}>
+            {shown.price}
+            <span className="vy-price-note">18k gold, made to order</span>
+          </span>
+        )}
+      </div>
 
       <div className="vy-places" onMouseEnter={() => (hold.current = true)} onMouseLeave={() => (hold.current = false)}>
         <div className="vy-small vy-wide vy-muted">Which is yours?</div>

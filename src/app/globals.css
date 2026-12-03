@@ -227,7 +227,13 @@ textarea.note { border: 1px solid var(--line); background: transparent; padding:
 .vy-native { font-family: var(--is); font-style: italic; font-size: 1.2em; color: var(--ink); }
 .vy-sea { font-family: var(--is); font-size: clamp(56px, 5.6vw, 84px); line-height: .95; margin-top: 10px; letter-spacing: -0.01em; }
 .vy-body { margin: 18px 0 0; font-size: 17px; line-height: 1.55; max-width: 420px; }
-.vy-cta { position: absolute; left: var(--vx); bottom: 72px; display: inline-flex; align-items: center; gap: 18px; height: 64px; padding: 0 32px 0 34px; background: var(--ink); color: #f7f2e9; font-size: 16px; font-weight: 500; letter-spacing: .01em; box-shadow: 0 14px 34px -12px rgba(26,20,12,.55); transition: background .35s ease, box-shadow .35s ease, transform .35s ease; }
+.vy-act { position: absolute; left: var(--vx); bottom: 72px; display: flex; align-items: center; gap: 28px; }
+.vy-cta { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 18px; height: 64px; padding: 0 32px 0 34px; background: var(--ink); color: #f7f2e9; font-size: 16px; font-weight: 500; letter-spacing: .01em; box-shadow: 0 14px 34px -12px rgba(26,20,12,.55); transition: background .35s ease, box-shadow .35s ease, transform .35s ease; }
+.vy-cta-label, .vy-cta svg { position: relative; }
+.vy-cta-shine { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 0%, transparent 35%, rgba(232,196,128,.0) 38%, rgba(232,196,128,.55) 50%, rgba(255,240,210,.25) 56%, transparent 66%, transparent 100%); transform: translateX(-120%); animation: vy-shine 1.8s cubic-bezier(.4,0,.2,1) .9s 1 both; }
+@keyframes vy-shine { to { transform: translateX(120%); } }
+.vy-price { display: flex; flex-direction: column; gap: 2px; font-size: 17px; font-weight: 500; transition: opacity .3s; }
+.vy-price-note { font-size: 13px; font-weight: 400; color: rgba(26,23,20,.65); }
 .vy-cta svg { color: #d8b273; transition: transform .35s ease; }
 .vy-cta:hover { color: #f7f2e9; background: #3a2c1f; box-shadow: 0 18px 40px -12px rgba(26,20,12,.6); transform: translateY(-1px); }
 .vy-cta:hover svg { transform: translateX(5px); }
@@ -251,7 +257,10 @@ textarea.note { border: 1px solid var(--line); background: transparent; padding:
   .vy-body { font-size: 15px; margin-top: 8px; }
   .vy-wide { display: none; }
   .vy-narrow { display: inline; }
-  .vy-cta { left: 20px; right: 20px; bottom: 22px; height: 58px; justify-content: center; }
+  .vy-act { left: 20px; right: 20px; bottom: 22px; gap: 16px; }
+  .vy-cta { flex: 1; height: 58px; justify-content: center; }
+  .vy-price { font-size: 15px; }
+  .vy-price-note { display: none; }
   .vy-places { left: 20px; right: 20px; bottom: 88px; width: auto; display: flex; gap: 6px; }
   .vy-place { flex: 1; flex-direction: column-reverse; align-items: stretch; gap: 6px; height: 44px; border: none; }
   .vy-place-name { font-family: "Inter Tight", var(--sans); font-size: 12px; }
@@ -263,6 +272,8 @@ textarea.note { border: 1px solid var(--line); background: transparent; padding:
   .vy-small { font-size: 16px; }
   .vy-head { font-size: 68px; bottom: 184px; }
   .vy-cta { height: 70px; font-size: 17px; }
+  .vy-act { bottom: 72px; }
+  .vy-price { font-size: 19px; }
   .vy-places { width: 340px; }
   .vy-place { height: 46px; }
   .vy-place-name { font-size: 25px; }
@@ -270,7 +281,8 @@ textarea.note { border: 1px solid var(--line); background: transparent; padding:
   .site-links { font-size: 16px; gap: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .vy-float, .vy-wind { animation: none; }
+  .vy-float, .vy-wind, .vy-cta-shine { animation: none; }
+  .vy-cta-shine { display: none; }
 }
 
 /* Waitlist form: not on /soon for now, kept for when sign-ups open */
