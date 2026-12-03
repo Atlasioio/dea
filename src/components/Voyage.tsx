@@ -36,15 +36,15 @@ const Arrow = () => (
   </svg>
 );
 
-// A few gulls, painted with the brush: they cross the sky once while the sea is in colour.
-// [start delay s, height as share of H, size, speed, flap rate, flap phase]
-const BIRDS = [
-  [0.8, 0.2, 1, 1, 2.1, 0],
-  [1.3, 0.25, 0.78, 1, 2.4, 1.7],
-  [2, 0.165, 0.62, 0.98, 2.7, 3.1],
-  [2.6, 0.3, 0.5, 1.12, 2.9, 0.8],
-] as const;
-const BIRD_TIME = 7; // seconds to cross the frame at speed 1
+// A few distant birds, in only some of the paintings, each flock somewhere else in the sky.
+// Positions are shares of the painting; they drift a little way and mostly glide.
+// [x, y, size, drift (share of painting width, + is rightwards), flap phase]
+type Bird = readonly [number, number, number, number, number];
+const FLOCKS: Record<string, readonly Bird[]> = {
+  al: [[0.7, 0.355, 0.42, -0.07, 0], [0.735, 0.37, 0.34, -0.065, 1.9], [0.69, 0.385, 0.3, -0.072, 3.3]],
+  gr: [[0.79, 0.2, 0.4, 0.05, 0.7], [0.83, 0.225, 0.32, 0.046, 2.4]],
+  it: [[0.77, 0.165, 0.44, 0.045, 1.2], [0.81, 0.19, 0.36, 0.04, 0.2], [0.745, 0.2, 0.3, 0.05, 2.8]],
+};
 
 function birdPath(flap: number) {
   // two tapered brush strokes: thick at the body, thin at the tips, which rise and fall with the flap
@@ -116,9 +116,9 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
   const px = Math.round((W - pw) / 2), py = Math.round((H - ph) / 2);
   const fw = phone ? 30 : 48;
   const panes = Math.ceil(W / fw);
-  const ringH = phone ? Math.min(W * 0.82, H * 0.38) : Math.max(320, Math.min(H * 0.56, 560));
-  const ringX = phone ? W / 2 : W * 0.53;
-  const ringY = phone ? H * 0.2 : H * 0.12;
+  const ringH = phone ? Math.min(W * 0.72, H * 0.33) : Math.max(320, Math.min(H * 0.56, 560));
+  const ringX = phone ? W / 2 : W * 0.56;
+  const ringY = phone ? H * 0.29 : H * 0.12;
 
   const slice = (src: string, k: number) => (
     // eslint-disable-next-line @next/next/no-img-element
@@ -202,18 +202,22 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
         )}
       </div>
 
-      {/* gulls crossing the sky, right to left */}
-      <svg className="vy-birds" width={W} height={H} aria-hidden="true" style={{ opacity: settle }}>
-        {BIRDS.map(([delay, y, s, speed, rate, phase], k) => {
-          const p = ((t - delay) * speed) / BIRD_TIME;
-          if (turning || p <= 0 || p >= 1) return null;
-          const scale = s * (phone ? 1 : 1.35);
-          const x = W + 40 - p * (W + 120);
-          const bob = Math.sin(t * 0.9 + k) * 6;
-          const flap = Math.sin((t * rate + phase) * Math.PI);
-          return <path key={k} d={birdPath(flap)} transform={`translate(${x} ${y * H + bob - p * 22}) scale(${scale})`} strokeWidth={0.7} />;
-        })}
-      </svg>
+      {/* a faint movement of air across the sky, and a few far-off birds */}
+      <div className="vy-layer vy-wind" aria-hidden="true" style={{ opacity: settle }} />
+      {FLOCKS[here.file] && (
+        <svg className="vy-birds" width={W} height={H} aria-hidden="true" style={{ opacity: turning ? 0 : settle }}>
+          {FLOCKS[here.file].map(([fx, fy, s, drift, phase], k) => {
+            const p = t / TURN;
+            const scale = s * (phone ? 0.8 : 1);
+            const x = px + pw * (fx + drift * p);
+            const y = py + ph * fy + Math.sin(t * 0.7 + phase) * 3 * s;
+            // long glides with an occasional few wingbeats
+            const beat = Math.max(0, Math.sin(t * 0.55 + phase * 1.7));
+            const flap = 0.2 + 0.45 * Math.pow(beat, 6) * Math.sin(t * 9 + phase);
+            return <path key={k} d={birdPath(flap)} transform={`translate(${x} ${y}) scale(${scale})`} strokeWidth={0.6} />;
+          })}
+        </svg>
+      )}
 
       <div className="vy-layer vy-wash" aria-hidden="true" />
 
@@ -251,13 +255,13 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
         )}
       </header>
 
-      <h1 className="vy-head">Every place has an <em>emblem.</em></h1>
-
       <div className="vy-copy" style={{ opacity: textOp, transform: `translateY(${(1 - textOp) * 12}px)` }}>
         <div className="vy-small vy-muted">{shown.country} · {shown.coord}</div>
         <div className="vy-sea">{shown.sea}</div>
         <p className="vy-body">{shown.title}, folded in 18k gold. <span className="vy-wide">{shown.line}</span></p>
       </div>
+
+      <h1 className="vy-head">Every place has an <em>emblem.</em></h1>
 
       <Link href={cta.href} className="vy-cta">
         {cta.label} <Arrow />

@@ -183,8 +183,11 @@ textarea.note { border: 1px solid var(--line); background: transparent; padding:
 /* light on a turning pane: the near edge catches it, the far edge falls into shade, like fluted glass */
 .vy-sheen { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255,252,244,.75) 0%, rgba(255,250,240,.28) 5%, rgba(255,250,240,.08) 22%, rgba(255,250,240,0) 42%, rgba(24,16,8,.16) 72%, rgba(24,16,8,.46) 100%); }
 .vy-back .vy-sheen { transform: scaleX(-1); }
-.vy-wash { background: linear-gradient(to bottom, rgba(244,239,231,.6) 0%, rgba(244,239,231,0) 20%), radial-gradient(ellipse 620px 340px at 0% 26%, rgba(244,239,231,.55) 0%, rgba(244,239,231,0) 100%), linear-gradient(to top, rgba(244,239,231,.92) 0%, rgba(244,239,231,.55) 30%, rgba(244,239,231,0) 52%); pointer-events: none; }
-.vy-birds { position: absolute; left: 0; top: 0; pointer-events: none; fill: #3a2c22; fill-opacity: .7; stroke: #3a2c22; stroke-opacity: .45; stroke-linecap: round; stroke-linejoin: round; filter: blur(.35px); }
+.vy-wash { background: linear-gradient(to bottom, rgba(244,239,231,.6) 0%, rgba(244,239,231,0) 20%), radial-gradient(ellipse 760px 470px at 0% 28%, rgba(244,239,231,.72) 0%, rgba(244,239,231,.4) 50%, rgba(244,239,231,0) 100%), linear-gradient(to top, rgba(244,239,231,.9) 0%, rgba(244,239,231,.5) 24%, rgba(244,239,231,0) 42%); pointer-events: none; }
+/* wind: soft streaks of light drifting slowly across the sky, barely there */
+.vy-wind { pointer-events: none; mix-blend-mode: soft-light; background: radial-gradient(ellipse 34% 5% at 30% 20%, rgba(255,255,255,.9), rgba(255,255,255,0)), radial-gradient(ellipse 40% 4% at 78% 12%, rgba(255,255,255,.8), rgba(255,255,255,0)), radial-gradient(ellipse 30% 4% at 58% 31%, rgba(255,255,255,.7), rgba(255,255,255,0)), radial-gradient(ellipse 36% 5% at 8% 36%, rgba(255,255,255,.7), rgba(255,255,255,0)); background-size: 100% 100%; -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 30%, transparent 46%); mask-image: linear-gradient(to bottom, #000 0%, #000 30%, transparent 46%); animation: vy-wind 26s ease-in-out infinite alternate; }
+@keyframes vy-wind { from { transform: translateX(-4%); } to { transform: translateX(4%); } }
+.vy-birds { position: absolute; left: 0; top: 0; pointer-events: none; fill: #4a3c32; fill-opacity: .42; stroke: #4a3c32; stroke-opacity: .25; stroke-linejoin: round; filter: blur(.4px); }
 .vy-signature { position: absolute; right: 58px; bottom: 10px; width: 110px; fill: none; stroke: #4e3420; stroke-opacity: .8; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
 
 .vy-ring { position: absolute; width: 0; pointer-events: none; }
@@ -199,12 +202,15 @@ textarea.note { border: 1px solid var(--line); background: transparent; padding:
 .vy-links { display: flex; gap: 36px; font-size: 15px; }
 .vy-small { font-size: 15px; }
 .vy-muted { color: rgba(26,23,20,.7); }
-.vy-head { position: absolute; left: 56px; top: 132px; margin: 0; width: 5.4em; font-family: var(--is); font-weight: 400; font-size: clamp(56px, 6.1vw, 88px); line-height: .95; letter-spacing: -0.01em; }
+.vy-head { position: absolute; left: 56px; bottom: 140px; margin: 0; font-family: var(--is); font-weight: 400; font-size: clamp(34px, 3vw, 44px); line-height: 1.05; letter-spacing: -0.005em; }
 .vy-head em { font-style: italic; }
-.vy-copy { position: absolute; left: 56px; bottom: 132px; width: min(560px, 44vw); }
-.vy-sea { font-family: var(--is); font-size: clamp(64px, 6.7vw, 96px); line-height: .95; margin-top: 10px; letter-spacing: -0.01em; }
+.vy-copy { position: absolute; left: 56px; top: 124px; width: min(540px, 40vw); }
+.vy-sea { font-family: var(--is); font-size: clamp(56px, 5.6vw, 84px); line-height: .95; margin-top: 10px; letter-spacing: -0.01em; }
 .vy-body { margin: 18px 0 0; font-size: 17px; line-height: 1.55; max-width: 420px; }
-.vy-cta { position: absolute; left: 56px; bottom: 52px; display: inline-flex; align-items: center; gap: 14px; height: 52px; padding: 0 26px; background: var(--ink); color: #f4efe7; font-size: 15px; }
+.vy-cta { position: absolute; left: 56px; bottom: 52px; display: inline-flex; align-items: center; gap: 18px; height: 62px; padding: 0 30px 0 32px; background: var(--ink); color: #f7f2e9; font-size: 16px; font-weight: 500; letter-spacing: .01em; box-shadow: 0 14px 34px -12px rgba(26,20,12,.55); transition: background .35s ease, box-shadow .35s ease, transform .35s ease; }
+.vy-cta svg { color: #d8b273; transition: transform .35s ease; }
+.vy-cta:hover { color: #f7f2e9; background: #3a2c1f; box-shadow: 0 18px 40px -12px rgba(26,20,12,.6); transform: translateY(-1px); }
+.vy-cta:hover svg { transform: translateX(5px); }
 .vy-cta:focus-visible, .vy-place:focus-visible { outline: 2px solid #8a6a3f; outline-offset: 3px; }
 .vy-places { position: absolute; right: 56px; bottom: 52px; width: 300px; }
 .vy-places > .vy-small { font-size: 13px; margin-bottom: 8px; }
@@ -216,26 +222,26 @@ textarea.note { border: 1px solid var(--line); background: transparent; padding:
 .vy-narrow { display: none; }
 
 @media (max-width: 759px) {
-  .vy-wash { background: linear-gradient(to bottom, rgba(244,239,231,.75) 0%, rgba(244,239,231,0) 26%), linear-gradient(to top, rgba(244,239,231,.96) 0%, rgba(244,239,231,.7) 34%, rgba(244,239,231,0) 56%); }
-  .vy-signature { right: 20px; top: 54px; bottom: auto; width: 84px; }
+  .vy-wash { background: linear-gradient(to bottom, rgba(244,239,231,.8) 0%, rgba(244,239,231,.45) 22%, rgba(244,239,231,0) 34%), linear-gradient(to top, rgba(244,239,231,.95) 0%, rgba(244,239,231,.6) 26%, rgba(244,239,231,0) 40%); }
+  .vy-signature { right: 20px; bottom: 214px; width: 76px; }
   .vy-nav { left: 20px; right: 20px; top: 18px; }
   .vy-mark { font-size: 28px; }
   .vy-links { gap: 20px; font-size: 14px; }
   .vy-small { font-size: 13px; }
-  .vy-head { left: 20px; right: 20px; top: 66px; width: auto; font-size: 40px; line-height: 1; }
-  .vy-copy { left: 20px; right: 20px; width: auto; bottom: 148px; }
+  .vy-head { left: 20px; right: 20px; bottom: 150px; font-size: 26px; }
+  .vy-copy { left: 20px; right: 20px; width: auto; top: 66px; }
   .vy-sea { font-size: 52px; margin-top: 6px; }
   .vy-body { font-size: 15px; margin-top: 8px; }
   .vy-wide { display: none; }
   .vy-narrow { display: inline; }
-  .vy-cta { left: 20px; right: 20px; bottom: 24px; justify-content: center; }
+  .vy-cta { left: 20px; right: 20px; bottom: 22px; height: 58px; justify-content: center; }
   .vy-places { left: 20px; right: 20px; bottom: 88px; width: auto; display: flex; gap: 6px; }
   .vy-place { flex: 1; flex-direction: column-reverse; align-items: stretch; gap: 6px; height: 44px; border: none; }
   .vy-place-name { font-family: "Inter Tight", var(--sans); font-size: 12px; }
   .vy-bar { width: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .vy-float { animation: none; }
+  .vy-float, .vy-wind { animation: none; }
 }
 
 /* Waitlist form: not on /soon for now, kept for when sign-ups open */
