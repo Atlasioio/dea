@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { SiteNav } from "@/components/SiteNav";
+import { SoundToggle } from "@/components/SoundToggle";
 import { SITE } from "@/config/site";
 import { EMBLEMS, formatSek, fromPrice } from "@/lib/catalog";
 import { SEAS, seaArt } from "@/lib/seas";
@@ -13,6 +14,7 @@ import { SEAS, seaArt } from "@/lib/seas";
 const LOOP = 12;
 const TURN = 9.4; // the panes start turning
 const TURN_LEN = LOOP - TURN;
+let introPlayed = false;
 const INTRO = 3.8; // first visit: framed painting -> full screen -> the page appears
 const PLACES = EMBLEMS.filter((e) => SEAS[e.slug]).map((e) => {
   const s = SEAS[e.slug];
@@ -74,13 +76,9 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
 
   useEffect(() => {
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let seen = false;
-    try {
-      seen = window.sessionStorage.getItem("dea-intro") === "1";
-      window.sessionStorage.setItem("dea-intro", "1");
-    } catch {
-      // storage unavailable: just play the intro
-    }
+    // plays on every load of the home page; coming back to it from another page skips it
+    const seen = introPlayed;
+    introPlayed = true;
     if (still || seen) introRef.current = INTRO;
     let raf = 0;
     let last = performance.now();
@@ -295,7 +293,10 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
       {variant === "soon" ? (
         <header className="site-nav site-nav-over">
           <span className="site-mark">Dea</span>
-          <span className="site-links">Opens {SITE.launchLabel}</span>
+          <span className="site-links">
+            <SoundToggle />
+            <span>Opens {SITE.launchLabel}</span>
+          </span>
         </header>
       ) : (
         <SiteNav over />
