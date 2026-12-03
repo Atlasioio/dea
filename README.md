@@ -21,7 +21,7 @@ The site works without Shopify. Checkout shows a "not connected" message until y
 | `/origins` | The Origins collection, filterable by form |
 | `/emblems/[slug]` | Product page and configurator (country, form, metal, size, engraving). `?form=silhouette` preselects a form |
 | `/bag` | Bag, gift options, and the button that hands off to Shopify checkout |
-| `/soon` | Launching-soon page: the emblems on a slow loop (hover or tap to hold one), a countdown and a “Reserve my ring” button |
+| `/` and `/soon` | The Voyage: each emblem's sea, painted, then seen through fluted glass, then drawn in ink, flowing on to the next place. `/soon` shows the opening date and “Reserve my ring” |
 
 The catalogue (emblems, stories, images, forms, prices) lives in `src/lib/catalog.ts`.
 
