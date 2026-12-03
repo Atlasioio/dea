@@ -20,7 +20,7 @@ const nameOf = (slug: string) => {
 export default function AtelierPage() {
   const hero = PAINTINGS.find((p) => p.slug === "albania") ?? PAINTINGS[0];
 
-  const easel = PAINTINGS.find((p) => p.slug === "italy") ?? PAINTINGS[1];
+  const easel = hero;
 
   return (
     <div className="atelier">
