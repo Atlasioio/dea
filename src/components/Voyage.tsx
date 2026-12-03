@@ -304,9 +304,11 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
 
       <div className="vy-copy" style={{ opacity: textOp, transform: `translateY(${(1 - textOp) * 12}px)` }}>
         <div className="vy-small vy-muted">
-          <span className="vy-native">{shown.native}</span> · {shown.country} · {shown.coord}
+          The {shown.sea}, {shown.coord}
         </div>
-        <div className="vy-sea">{shown.sea}</div>
+        <div className="vy-sea">
+          {shown.country} <span className="vy-native">{shown.native}</span>
+        </div>
         <p className="vy-body">{shown.title}, folded in 18k gold. <span className="vy-wide">{shown.line}</span></p>
       </div>
 
@@ -333,8 +335,7 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
           return (
             <button key={p.slug} type="button" className="vy-place" aria-current={on || undefined} onClick={() => setClock({ i: k, t: 0 })}>
               <span className="vy-place-name">
-                <span className="vy-wide">{p.sea}</span>
-                <span className="vy-narrow">{p.country}</span>
+                {p.country}
               </span>
               <span className="vy-bar">
                 <span style={{ width: `${k === i ? clamp(t / TURN) * 100 : 0}%` }} />

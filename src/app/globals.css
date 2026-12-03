@@ -226,7 +226,7 @@ textarea.note { border: 1px solid var(--line); background: transparent; padding:
 .vy-head { position: absolute; left: var(--vx); bottom: 168px; margin: 0; max-width: 11em; font-family: var(--is); font-weight: 400; font-size: clamp(40px, 3.7vw, 60px); line-height: 1; letter-spacing: -0.01em; }
 .vy-head em { font-style: italic; }
 .vy-copy { position: absolute; left: var(--vx); top: clamp(104px, 15vh, 160px); width: min(540px, 40vw); }
-.vy-native { font-family: var(--is); font-style: italic; font-size: 1.2em; color: var(--ink); }
+.vy-native { margin-left: .12em; font-style: italic; font-size: .42em; letter-spacing: 0; color: rgba(26,23,20,.62); vertical-align: .12em; white-space: nowrap; }
 .vy-sea { font-family: var(--is); font-size: clamp(56px, 5.6vw, 84px); line-height: .95; margin-top: 10px; letter-spacing: -0.01em; }
 .vy-body { margin: 18px 0 0; font-size: 17px; line-height: 1.55; max-width: 420px; }
 .vy-act { position: absolute; left: var(--vx); bottom: 72px; display: flex; align-items: center; gap: 28px; }
