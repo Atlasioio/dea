@@ -292,7 +292,7 @@ textarea.note { border: 1px solid var(--line); background: transparent; padding:
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 
 
-/* ---------- Origins page (/origins): the atlas ---------- */
+/* ---------- Shop: the rings ---------- */
 .atlas, .atlas-help { --display: var(--serif); color: var(--ink); }
 .atlas-label { font-family: var(--sans); font-weight: 500; font-size: 12px; line-height: 16px; letter-spacing: 0.18em; text-transform: uppercase; }
 .atlas-gold { color: var(--gold); }
@@ -316,27 +316,24 @@ textarea.note { border: 1px solid var(--line); background: transparent; padding:
 .atlas-arrow:hover { background: var(--ink); color: var(--ivory); }
 .atlas-tab:focus-visible, .atlas-arrow:focus-visible, .atlas-card:focus-visible, .atlas-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
-.atlas-strip { position: relative; margin-top: 44px; padding-bottom: 96px; }
-.atlas-line { position: absolute; left: 0; right: 0; top: 30px; height: 1px; background: var(--line); }
-.atlas-track {
-  display: flex; gap: 32px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: var(--edge);
-  padding: 0 var(--edge); scrollbar-width: none;
-}
-.atlas-track::-webkit-scrollbar { display: none; }
-.atlas-card { position: relative; flex: none; width: 320px; display: flex; flex-direction: column; scroll-snap-align: start; }
-.atlas-place { height: 24px; margin-top: 0; white-space: nowrap; }
-.atlas-pin { display: block; width: 9px; height: 9px; margin-top: 2px; border-radius: 50%; background: var(--gold); }
-.atlas-pin-open { background: none; box-shadow: inset 0 0 0 1px var(--gold); }
-.atlas-photo { position: relative; display: block; height: 400px; margin-top: 18px; overflow: hidden; background: var(--plate); }
+.atlas-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 64px clamp(24px, 3vw, 44px); padding: 40px var(--edge) 104px; }
+.atlas-card { display: flex; flex-direction: column; }
+.atlas-card-link { display: flex; flex-direction: column; color: inherit; margin-bottom: 14px; }
+.atlas-card-link:hover { color: inherit; }
+.atlas-place { height: 24px; margin: 0 0 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.atlas-photo { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: var(--plate); }
 .atlas-photo img { object-fit: cover; transition: transform 1.6s ease; }
-.atlas-card:hover .atlas-photo img { transform: scale(1.04); }
-.atlas-more { height: 400px; margin-top: 18px; box-sizing: border-box; padding: 32px; background: var(--sand); display: flex; flex-direction: column; justify-content: flex-end; }
-.atlas-link { display: inline-flex; align-items: center; gap: 12px; height: 44px; margin-top: 16px; font-size: 15px; color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
-.atlas-link svg { transition: transform 0.25s ease; }
-.atlas-link:hover svg { transform: translateX(4px); }
+.atlas-card-link:hover .atlas-photo img { transform: scale(1.04); }
+.atlas-buy { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); }
+.atlas-price { display: block; font-size: 16px; font-weight: 500; }
+.atlas-btn { min-height: 48px; padding: 0 22px; white-space: nowrap; }
+.atlas-ship { margin-top: 10px; font-size: 13px; }
+.atlas-next { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 32px; padding: 32px 36px; background: var(--sand); }
+.atlas-next .atlas-title { font-size: 28px; }
+.btn-dea-outline { background: none; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.btn-dea-outline:hover { background: var(--ink); color: #f7f2e9; box-shadow: inset 0 0 0 1px var(--ink); }
 
-.atlas-help { border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; padding: 64px var(--edge); }
-.atlas-help .atlas-link { margin-top: 0; }
+.atlas-help { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; padding: 24px var(--edge) 112px; }
 
 @media (max-width: 900px) {
   .atlas-intro { padding-top: 16px; }
@@ -346,18 +343,22 @@ textarea.note { border: 1px solid var(--line); background: transparent; padding:
   .atlas-label { font-size: 11px; line-height: 14px; }
   .atlas-tabs { gap: 24px; overflow-x: auto; }
   .atlas-arrows { display: none; }
-  .atlas-strip { margin-top: 20px; padding-bottom: 56px; }
-  .atlas-line { top: 26px; }
-  .atlas-track { gap: 16px; }
-  .atlas-card { width: 280px; }
-  .atlas-photo, .atlas-more { height: 340px; margin-top: 14px; }
+  .atlas-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 16px; padding-top: 24px; padding-bottom: 72px; }
+  .atlas-buy { flex-direction: column; align-items: stretch; gap: 10px; }
+  .atlas-btn { min-height: 44px; padding: 0 12px; font-size: 14px; }
+  .atlas-ship { display: none; }
+  .atlas-buy .atlas-small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .atlas-next { padding: 24px; }
+  .atlas-next .atlas-title { font-size: 22px; }
+  .atlas-place { font-size: 12px; }
   .atlas-title { font-size: 22px; }
   .atlas-native { margin-top: 14px; font-size: 14px; }
   .atlas-small { font-size: 13px; }
 }
+@media (max-width: 1100px) and (min-width: 901px) { .atlas-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) {
   .atlas-photo img { transition: none; }
-  .atlas-card:hover .atlas-photo img { transform: none; }
+  .atlas-card-link:hover .atlas-photo img { transform: none; }
 }
 
 /* ---------- Shared: buttons, links, the frame ---------- */

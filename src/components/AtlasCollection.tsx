@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { SITE } from "@/config/site";
 import { EMBLEMS, FORMS, formatSek, fromPrice, type FormKey } from "@/lib/catalog";
 
@@ -13,17 +13,10 @@ const nameOf = (symbolShort: string, country: string) => {
   return `The ${animal.charAt(0).toUpperCase()}${animal.slice(1)} of ${country}`;
 };
 
-const Arrow = ({ dir }: { dir: "prev" | "next" }) => (
-  <svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true">
-    {dir === "next" ? <path d="M0 5h14M10 1l4 4-4 4" /> : <path d="M16 5H2M6 1L2 5l4 4" />}
-  </svg>
-);
-
-// The rings in the shop: every emblem pinned to its place along one line, with a
-// form filter and a closing card that invites the next place.
+// The rings in the shop: a grid of emblems with their place, price and a way to buy,
+// a form filter, and a closing card that invites the next place.
 export function AtlasCollection() {
   const [filter, setFilter] = useState<Filter>("all");
-  const track = useRef<HTMLDivElement>(null);
 
   const items = EMBLEMS.filter((e) => filter === "all" || e.images[filter]).map((e) => {
     const forms = FORMS.filter((f) => e.images[f.key]);
@@ -35,22 +28,13 @@ export function AtlasCollection() {
       title: nameOf(e.symbolShort, e.country),
       native: e.native,
       place: `${e.city} · ${e.coord}`,
-      meta: `${forms.map((f) => f.name).join(" · ")} · ${
-        filter === "all" ? `From ${formatSek(fromPrice(e))}` : formatSek(FORMS.find((f) => f.key === filter)!.priceSek)
-      }`,
+      forms: forms.length > 1 ? `${forms.length} forms · ${forms.map((f) => f.name).join(", ")}` : forms[0].name,
+      price: filter === "all" ? `From ${formatSek(fromPrice(e))}` : formatSek(FORMS.find((f) => f.key === filter)!.priceSek),
     };
   });
 
-  const scroll = (dir: 1 | -1) => {
-    const el = track.current;
-    if (!el) return;
-    const card = el.querySelector<HTMLElement>(".atlas-card");
-    el.scrollBy({ left: dir * ((card?.offsetWidth ?? 320) + 32), behavior: "smooth" });
-  };
-
   const pick = (f: Filter) => {
     setFilter(f);
-    track.current?.scrollTo({ left: 0 });
   };
 
   const suggest = `mailto:${SITE.contactEmail}?subject=${encodeURIComponent("A place for Dea")}`;
@@ -69,44 +53,41 @@ export function AtlasCollection() {
               </button>
             ))}
           </div>
-          <div className="atlas-arrows">
-            <button type="button" className="atlas-arrow" aria-label="Previous emblems" onClick={() => scroll(-1)}>
-              <Arrow dir="prev" />
-            </button>
-            <button type="button" className="atlas-arrow" aria-label="More emblems" onClick={() => scroll(1)}>
-              <Arrow dir="next" />
-            </button>
-          </div>
         </div>
       </section>
 
-      <section className="atlas-strip" aria-label="Emblems by place">
-        <div className="atlas-line" aria-hidden="true" />
-        <div className="atlas-track" ref={track}>
-          {items.map((it, i) => (
-            <Link key={`${it.slug}-${filter}`} href={it.href} className="atlas-card">
+      <section className="atlas-grid" aria-label="Rings">
+        {items.map((it, i) => (
+          <article key={`${it.slug}-${filter}`} className="atlas-card">
+            <Link href={it.href} className="atlas-card-link">
               <span className="atlas-small atlas-place">{it.place}</span>
-              <span className="atlas-pin" aria-hidden="true" />
               <span className="atlas-photo">
-                <Image src={it.image} alt={`${it.title}, an 18k gold ring`} fill sizes="(max-width: 900px) 280px, 320px" priority={i < 4} />
+                <Image src={it.image} alt={`${it.title}, an 18k gold ring`} fill sizes="(max-width: 700px) 50vw, (max-width: 1100px) 45vw, 30vw" priority={i < 3} />
               </span>
               <span className="atlas-native">{it.native}</span>
               <span className="atlas-title">{it.title}</span>
-              <span className="atlas-small">{it.meta}</span>
             </Link>
-          ))}
-          <div className="atlas-card">
-            <span className="atlas-small atlas-place">Next</span>
-            <span className="atlas-pin atlas-pin-open" aria-hidden="true" />
-            <div className="atlas-more">
-              <span className="atlas-title">More places are being folded.</span>
-              <span className="atlas-small">Tell us the emblem you would wear, and we may make it next.</span>
-              <a href={suggest} className="atlas-link">
-                Suggest a place <Arrow dir="next" />
-              </a>
+            <div className="atlas-buy">
+              <div>
+                <span className="atlas-price">{it.price}</span>
+                <span className="atlas-small">{it.forms}</span>
+              </div>
+              <Link href={it.href} className="btn-dea atlas-btn" aria-label={`Choose size and buy: ${it.title}`}>
+                Choose size
+              </Link>
             </div>
+            <span className="atlas-small atlas-ship">Made to order in 18k gold · Free engraving · 30-day returns</span>
+          </article>
+        ))}
+        <aside className="atlas-next">
+          <div>
+            <span className="atlas-title">More places are being folded.</span>
+            <span className="atlas-small">Tell us the emblem you would wear, and we may make it next.</span>
           </div>
-        </div>
+          <a href={suggest} className="painting-link">
+            Suggest a place
+          </a>
+        </aside>
       </section>
     </div>
   );
