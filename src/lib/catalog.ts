@@ -66,7 +66,7 @@ export const EMBLEMS: Emblem[] = [
     story:
       "Albanians call their homeland Shqipëria, a name popularly tied to shqiponjë, the eagle. The double-headed eagle has stood for the country for centuries, on old banners and on today’s flag.",
     images: {
-      origami: "/images/fold-al.jpg",
+      origami: "/images/emblem-al.jpg",
       silhouette: "/images/al-sil-leather.jpg",
       flow: "/images/al-flow-leather.jpg",
     },
@@ -84,7 +84,7 @@ export const EMBLEMS: Emblem[] = [
     storyTitle: "Why the moose?",
     story:
       "Sweden has no official national animal, yet everyone knows its quiet king of the forest. The älg is calm, strong and never far from home.",
-    images: { origami: "/images/fold-se.jpg", silhouette: "/images/se-sil-leather.jpg" },
+    images: { origami: "/images/emblem-se.jpg", silhouette: "/images/se-sil-leather.jpg" },
   },
   {
     slug: "china",
@@ -99,7 +99,7 @@ export const EMBLEMS: Emblem[] = [
     storyTitle: "Why the dragon?",
     story:
       "In Chinese tradition the lóng brings rain, strength and good fortune. It is often shown chasing a flaming pearl, the wisdom it never stops seeking.",
-    images: { origami: "/images/fold-cn.jpg", flow: "/images/cn-flow-leather.jpg" },
+    images: { origami: "/images/emblem-cn.jpg", flow: "/images/cn-flow-leather.jpg" },
   },
   {
     slug: "japan",
@@ -114,7 +114,7 @@ export const EMBLEMS: Emblem[] = [
     storyTitle: "Why the crane?",
     story:
       "In Japan the tsuru stands for long life and good fortune. Folding a thousand paper cranes is said to grant a single wish.",
-    images: { origami: "/images/fold-jp.jpg", silhouette: "/images/jp-sil-leather.jpg" },
+    images: { origami: "/images/emblem-jp.jpg", silhouette: "/images/jp-sil-leather.jpg" },
   },
   {
     slug: "greece",
@@ -129,7 +129,7 @@ export const EMBLEMS: Emblem[] = [
     storyTitle: "Why the owl?",
     story:
       "The little owl was the emblem of Athena and of Athens, struck on the city’s silver coins 2,500 years ago. It still means wisdom today.",
-    images: { origami: "/images/fold-gr.jpg" },
+    images: { origami: "/images/emblem-gr.jpg" },
   },
   {
     slug: "italy",
@@ -144,7 +144,7 @@ export const EMBLEMS: Emblem[] = [
     storyTitle: "Why the star?",
     story:
       "Italy’s oldest national symbol is not an animal but a star. The Stella d’Italia goes back to ancient Greece, when Venus, the evening star in the west, came to stand for the Italian peninsula. Today it sits at the heart of the emblem of Italy.",
-    images: { origami: "/images/fold-it.jpg" },
+    images: { origami: "/images/emblem-it.jpg" },
   },
 ];
 

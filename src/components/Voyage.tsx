@@ -13,6 +13,7 @@ import { SEAS, seaArt } from "@/lib/seas";
 const LOOP = 12;
 const TURN = 9.4; // the panes start turning
 const TURN_LEN = LOOP - TURN;
+const INTRO = 3.8; // first visit: framed painting -> full screen -> the page appears
 const PLACES = EMBLEMS.filter((e) => SEAS[e.slug]).map((e) => {
   const s = SEAS[e.slug];
   const animal = e.symbolShort.replace(/^the\s+/i, "");
@@ -62,12 +63,25 @@ const SIGNATURE =
 export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
   const root = useRef<HTMLElement>(null);
   const hold = useRef(false);
+  const introRef = useRef(0);
+  const intro0 = useRef(true);
   const [size, setSize] = useState({ w: 1440, h: 900 });
   const [clock, setClock] = useState({ i: 0, t: 0 });
+  // The first visit opens on Albania as a framed painting that grows to fill the screen.
+  // The intro has its own clock, so Albania's own time only starts once it is done.
+  const [intro, setIntro] = useState(0);
   const uid = useId().replace(/:/g, "");
 
   useEffect(() => {
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let seen = false;
+    try {
+      seen = window.sessionStorage.getItem("dea-intro") === "1";
+      window.sessionStorage.setItem("dea-intro", "1");
+    } catch {
+      // storage unavailable: just play the intro
+    }
+    if (still || seen) introRef.current = INTRO;
     let raf = 0;
     let last = performance.now();
     const frame = (now: number) => {
@@ -78,7 +92,13 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
         const w = el.clientWidth, h = el.clientHeight;
         setSize((s) => (s.w === w && s.h === h ? s : { w, h }));
       }
-      if (!still) {
+      if (introRef.current < INTRO && !still) {
+        introRef.current = Math.min(INTRO, introRef.current + dt);
+        setIntro(introRef.current);
+      } else if (introRef.current >= INTRO && intro0.current) {
+        intro0.current = false;
+        setIntro(INTRO);
+      } else if (!still) {
         // hovering the list keeps the current place; a turn already under way still finishes
         setClock(({ i, t }) => {
           if (hold.current && t < TURN - 0.8) return { i, t };
@@ -116,9 +136,26 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
   const px = Math.round((W - pw) / 2), py = Math.round((H - ph) / 2);
   const fw = phone ? 30 : 48;
   const panes = Math.ceil(W / fw);
-  const ringH = phone ? Math.min(W * 0.72, H * 0.33) : Math.max(320, Math.min(H * 0.56, 560));
+  const ringH = phone ? Math.min(W * 0.72, H * 0.33) : Math.max(320, Math.min(H * 0.56, 700));
   const ringX = phone ? W / 2 : W * 0.56;
   const ringY = phone ? H * 0.29 : H * 0.12;
+
+  // intro: a framed painting on paper, then it grows to fill the screen
+  const q = intro / INTRO;
+  const grow = ease(clamp((q - 0.3) / 0.5));
+  const framed = q < 1;
+  const fW0 = phone ? W * 0.8 : Math.min(W * 0.44, H * 0.56 * 1.5), fH0 = fW0 / 1.5;
+  const fX0 = (W - fW0) / 2, fY0 = (H - fH0) / 2 - (phone ? 0 : H * 0.02);
+  const lerp = (a: number, b: number) => a + (b - a) * grow;
+  const clipT = lerp(fY0, 0), clipL = lerp(fX0, 0), clipR = lerp(W - fX0 - fW0, 0), clipB = lerp(H - fY0 - fH0, 0);
+  const sc0 = fW0 / pw;
+  const scl = lerp(sc0, 1);
+  const shiftY = lerp(fY0 + fH0 / 2 - H / 2, 0);
+  const paintIn = smooth(clamp(q / 0.22));
+  const frameOp = paintIn * (1 - smooth(clamp((q - 0.32) / 0.18)));
+  const ui = smooth(clamp((q - 0.78) / 0.22));
+  const clipStyle = framed ? { clipPath: `inset(${clipT}px ${clipR}px ${clipB}px ${clipL}px)`, opacity: paintIn } : undefined;
+  const paintStyle = framed ? { transform: `translateY(${shiftY}px) scale(${scl})` } : undefined;
 
   const slice = (src: string, k: number) => (
     // eslint-disable-next-line @next/next/no-img-element
@@ -147,7 +184,17 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
         </filter>
       </svg>
 
-      <div className="vy-layer" aria-hidden="true">
+      {framed && (
+        <div className="vy-layer vy-intro" aria-hidden="true">
+          <span
+            className="vy-intro-frame"
+            style={{ left: fX0, top: fY0, width: fW0, height: fH0, opacity: frameOp, transform: `translateY(${(1 - paintIn) * 16}px)` }}
+          />
+        </div>
+      )}
+
+      <div className="vy-layer" aria-hidden="true" style={clipStyle}>
+      <div className="vy-layer vy-art" style={paintStyle}>
         {!turning ? (
           <>
             {/* at rest: the painting, and a rippling copy of its water only */}
@@ -202,6 +249,9 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
         )}
       </div>
 
+      </div>
+
+      <div className="vy-ui" style={framed ? { opacity: ui } : undefined}>
       {/* a faint movement of air across the sky, and a few far-off birds */}
       <div className="vy-layer vy-wind" aria-hidden="true" style={{ opacity: settle }} />
       {FLOCKS[here.file] && (
@@ -252,7 +302,9 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
       )}
 
       <div className="vy-copy" style={{ opacity: textOp, transform: `translateY(${(1 - textOp) * 12}px)` }}>
-        <div className="vy-small vy-muted">{shown.country} · {shown.coord}</div>
+        <div className="vy-small vy-muted">
+          <span className="vy-native">{shown.native}</span> · {shown.country} · {shown.coord}
+        </div>
         <div className="vy-sea">{shown.sea}</div>
         <p className="vy-body">{shown.title}, folded in 18k gold. <span className="vy-wide">{shown.line}</span></p>
       </div>
@@ -279,6 +331,7 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
             </button>
           );
         })}
+      </div>
       </div>
     </section>
   );

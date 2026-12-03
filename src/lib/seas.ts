@@ -15,5 +15,5 @@ export const seaArt = (file: string) => ({
   painting: `/sea/paint-${file}.jpg`,
   ink: `/sea/dither-${file}.png`,
   water: `/sea/water-${file}.png`,
-  ring: `/sea/fold-${file}.png`,
+  ring: `/sea/emblem-${file}.png`,
 });
