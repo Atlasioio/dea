@@ -18,7 +18,9 @@ const nameOf = (slug: string) => {
 };
 
 export default function AtelierPage() {
-  const hero = PAINTINGS.find((p) => p.slug === "italy") ?? PAINTINGS[0];
+  const hero = PAINTINGS.find((p) => p.slug === "albania") ?? PAINTINGS[0];
+
+  const easel = PAINTINGS.find((p) => p.slug === "italy") ?? PAINTINGS[1];
 
   return (
     <div className="atelier">
@@ -38,7 +40,7 @@ export default function AtelierPage() {
             <a href={SITE.painterHref} className="btn-dea" target="_blank" rel="noopener">
               Visit the painter’s studio
             </a>
-            <Link href="/shop/paintings" className="painting-link">
+            <Link href="/shop/paintings" className="btn-dea btn-dea-outline">
               Buy the paintings
             </Link>
           </div>
@@ -67,7 +69,7 @@ export default function AtelierPage() {
         <article>
           <div className="at-photo at-photo-paint">
             <span className="frame">
-              <Image src={PAINTINGS[4].image} alt={`${PAINTINGS[4].title}, painted by hand in oil`} width={1200} height={800} sizes="(max-width: 900px) 100vw, 40vw" />
+              <Image src={easel.image} alt={`${easel.title}, painted by hand in oil`} width={1200} height={800} sizes="(max-width: 900px) 100vw, 40vw" />
             </span>
           </div>
           <span className="shop-kicker">The easel</span>
@@ -77,12 +79,12 @@ export default function AtelierPage() {
             Stockholm’s islands. Each one in oil, by hand, and it becomes the picture that travels with its ring.
           </p>
           <div className="at-links">
+            <Link href="/shop/paintings" className="btn-dea btn-dea-outline">
+              Buy the paintings
+            </Link>
             <a href={SITE.painterHref} className="painting-link" target="_blank" rel="noopener">
               See more of the artwork
             </a>
-            <Link href="/shop/paintings" className="painting-link">
-              Buy the paintings
-            </Link>
           </div>
         </article>
       </section>

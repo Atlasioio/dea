@@ -342,8 +342,8 @@ textarea.note { border: 1px solid var(--line); background: transparent; padding:
 .atlas-ship { margin-top: 10px; font-size: 13px; }
 .atlas-next { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 32px; padding: 32px 36px; background: var(--sand); }
 .atlas-next .atlas-title { font-size: 28px; }
-.btn-dea-outline { background: none; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
-.btn-dea-outline:hover { background: var(--ink); color: #f7f2e9; box-shadow: inset 0 0 0 1px var(--ink); }
+.btn-dea.btn-dea-outline { background: none; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); transform: none; }
+.btn-dea.btn-dea-outline:hover { background: var(--ink); color: #f7f2e9; box-shadow: inset 0 0 0 1px var(--ink); }
 
 .atlas-help { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; padding: 24px var(--edge) 112px; }
 
@@ -418,7 +418,8 @@ textarea.note { border: 1px solid var(--line); background: transparent; padding:
 .at-photo-paint .frame { width: 100%; }
 .at-heading { margin: 4px 0 0; font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 3.4vw, 50px); line-height: 1.04; }
 .at-body { margin: 0; max-width: 34em; font-size: 16px; line-height: 1.65; color: var(--body); }
-.at-links { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 8px; }
+.at-links { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 8px; }
+.at-links .btn-dea { min-height: 56px; }
 .at-pairs { padding: 112px var(--edge); }
 .at-pairs-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 40px; margin-bottom: 44px; }
 .at-pair-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px 32px; }
