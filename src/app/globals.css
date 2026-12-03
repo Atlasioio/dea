@@ -342,16 +342,20 @@ textarea.note { border: 1px solid var(--line); background: transparent; padding:
 
 .atlas-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 64px clamp(24px, 3vw, 44px); padding: 40px var(--edge) 104px; }
 .atlas-card { display: flex; flex-direction: column; }
-.atlas-card-link { display: flex; flex-direction: column; color: inherit; margin-bottom: 14px; }
+.atlas-card-link { display: flex; flex-direction: column; color: inherit; margin-bottom: 16px; }
 .atlas-card-link:hover { color: inherit; }
-.atlas-place { height: 24px; margin: 0 0 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .atlas-photo { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: var(--plate); }
 .atlas-photo img { object-fit: cover; transition: transform 1.6s ease; }
 .atlas-card-link:hover .atlas-photo img { transform: scale(1.04); }
-.atlas-buy { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); }
-.atlas-price { display: block; font-size: 16px; font-weight: 500; }
-.atlas-btn { min-height: 48px; padding: 0 22px; white-space: nowrap; }
-.atlas-ship { margin-top: 10px; font-size: 13px; }
+.atlas-price { font-size: 16px; white-space: nowrap; }
+.atlas-name-row { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; margin-top: 16px; }
+.atlas-name-row .atlas-title { font-size: 28px; line-height: 1.1; }
+.atlas-meta { margin-top: 4px; }
+.atlas-meta .atlas-native { display: inline; margin: 0; font-family: var(--serif); font-style: italic; font-size: 15px; color: inherit; }
+.atlas-btn { width: 100%; box-sizing: border-box; min-height: 48px; margin-top: auto; font-size: 14px; box-shadow: none; }
+/* its sea: radii are concentric, the tag's = the thumbnail's + the padding between them */
+.atlas-sea { --pad: 5px; --r: 7px; position: absolute; left: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 10px; padding: var(--pad) 14px var(--pad) var(--pad); border-radius: calc(var(--r) + var(--pad)); background: rgba(251,248,242,.92); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); font-size: 12px; color: var(--ink); box-shadow: 0 6px 16px -10px rgba(26,20,12,.45); }
+.atlas-sea img { display: block; width: 40px; height: 28px; object-fit: cover; border-radius: var(--r); }
 .atlas-next { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 32px; padding: 32px 36px; background: var(--sand); }
 .atlas-next .atlas-title { font-size: 28px; }
 .btn-dea.btn-dea-outline { background: none; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); transform: none; }
@@ -368,13 +372,14 @@ textarea.note { border: 1px solid var(--line); background: transparent; padding:
   .atlas-tabs { gap: 24px; overflow-x: auto; }
   .atlas-arrows { display: none; }
   .atlas-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 16px; padding-top: 24px; padding-bottom: 72px; }
-  .atlas-buy { flex-direction: column; align-items: stretch; gap: 10px; }
-  .atlas-btn { min-height: 44px; padding: 0 12px; font-size: 14px; }
-  .atlas-ship { display: none; }
-  .atlas-buy .atlas-small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .atlas-btn { min-height: 44px; }
+  .atlas-name-row { flex-direction: column; gap: 2px; }
+  .atlas-name-row .atlas-title { font-size: 22px; }
+  .atlas-meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .atlas-sea { left: 8px; bottom: 8px; gap: 6px; padding-right: 10px; font-size: 11px; }
+  .atlas-sea img { width: 30px; height: 22px; }
   .atlas-next { padding: 24px; }
   .atlas-next .atlas-title { font-size: 22px; }
-  .atlas-place { font-size: 12px; }
   .atlas-title { font-size: 22px; }
   .atlas-native { margin-top: 14px; font-size: 14px; }
   .atlas-small { font-size: 13px; }
@@ -522,3 +527,14 @@ textarea.note { border: 1px solid var(--line); background: transparent; padding:
 @keyframes wash-in { from { opacity: 0; } to { opacity: .55; } }
 @media (max-width: 759px) { .page-wash { height: 460px; } }
 @media (prefers-reduced-motion: reduce) { .page-wash img { animation: none; } }
+
+/* ---------- The shore at the top of the shop ---------- */
+.page-shore { position: absolute; left: 0; right: 0; top: 0; height: clamp(380px, 40vw, 640px); overflow: hidden; z-index: 0; pointer-events: none; -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%); mask-image: linear-gradient(to bottom, #000 62%, transparent 100%); }
+.page-shore img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; animation: wash-in-full 1.4s ease both; }
+.page-shore::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(244,239,231,0) 45%, rgba(244,239,231,.55) 72%, #f4efe7 100%); }
+@keyframes wash-in-full { from { opacity: 0; transform: scale(1.02); } to { opacity: 1; transform: none; } }
+.page-shore ~ main .shop-head { padding-top: clamp(150px, 19vw, 300px); }
+.page-shore ~ .site-nav .site-mark, .page-shore ~ .site-nav .site-links { color: #fbf8f2; text-shadow: 0 1px 10px rgba(10,40,50,.35); transition: color .4s ease, text-shadow .4s ease; }
+html[data-scrolled] .page-shore ~ .site-nav .site-mark, html[data-scrolled] .page-shore ~ .site-nav .site-links { color: var(--ink); text-shadow: none; }
+@media (max-width: 759px) { .page-shore { height: 340px; } .page-shore ~ main .shop-head { padding-top: 150px; } }
+@media (prefers-reduced-motion: reduce) { .page-shore img { animation: none; } }

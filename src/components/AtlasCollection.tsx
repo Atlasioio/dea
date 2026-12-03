@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { SITE } from "@/config/site";
+import { SEAS, seaArt } from "@/lib/seas";
 import { EMBLEMS, FORMS, formatSek, fromPrice, type FormKey } from "@/lib/catalog";
 
 type Filter = "all" | FormKey;
@@ -27,8 +28,11 @@ export function AtlasCollection() {
       image: e.images[form]!,
       title: nameOf(e.symbolShort, e.country),
       native: e.native,
+      country: e.country,
+      sea: SEAS[e.slug]?.sea,
+      painting: SEAS[e.slug] ? seaArt(SEAS[e.slug].file).painting : undefined,
       place: `${e.city} · ${e.coord}`,
-      forms: forms.length > 1 ? `${forms.length} forms · ${forms.map((f) => f.name).join(", ")}` : forms[0].name,
+      forms: forms.map((f) => f.name).join(", "),
       price: filter === "all" ? `From ${formatSek(fromPrice(e))}` : formatSek(FORMS.find((f) => f.key === filter)!.priceSek),
     };
   });
@@ -60,23 +64,27 @@ export function AtlasCollection() {
         {items.map((it, i) => (
           <article key={`${it.slug}-${filter}`} className="atlas-card">
             <Link href={it.href} className="atlas-card-link">
-              <span className="atlas-small atlas-place">{it.place}</span>
               <span className="atlas-photo">
                 <Image src={it.image} alt={`${it.title}, an 18k gold ring`} fill sizes="(max-width: 700px) 50vw, (max-width: 1100px) 45vw, 30vw" priority={i < 3} />
+                {it.painting && (
+                  <span className="atlas-sea">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={it.painting} alt="" />
+                    {it.sea}
+                  </span>
+                )}
               </span>
-              <span className="atlas-native">{it.native}</span>
-              <span className="atlas-title">{it.title}</span>
-            </Link>
-            <div className="atlas-buy">
-              <div>
+              <span className="atlas-name-row">
+                <span className="atlas-title">{it.title}</span>
                 <span className="atlas-price">{it.price}</span>
-                <span className="atlas-small">{it.forms}</span>
-              </div>
-              <Link href={it.href} className="btn-dea atlas-btn" aria-label={`Choose size and buy: ${it.title}`}>
-                Choose size
-              </Link>
-            </div>
-            <span className="atlas-small atlas-ship">Made to order in 18k gold · Free engraving · 30-day returns</span>
+              </span>
+              <span className="atlas-small atlas-meta">
+                {it.country} · <span className="atlas-native">{it.native}</span> · {it.forms}
+              </span>
+            </Link>
+            <Link href={it.href} className="btn-dea atlas-btn" aria-label={`Choose size and buy: ${it.title}`}>
+              Choose size
+            </Link>
           </article>
         ))}
         <aside className="atlas-next">
