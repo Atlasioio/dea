@@ -3,7 +3,7 @@
 export type Sea = { sea: string; coord: string; line: string; file: string };
 
 export const SEAS: Record<string, Sea> = {
-  albania: { sea: "Ionian Sea", coord: "40.10° N, 19.74° E", line: "The double-headed eagle, watching east and west.", file: "al" },
+  albania: { sea: "Ionian Sea", coord: "40.10° N, 19.74° E", line: "The fearless queen of the mountain sky.", file: "al" },
   sweden: { sea: "Baltic Sea", coord: "59.30° N, 18.90° E", line: "The quiet king of the northern forest.", file: "se" },
   china: { sea: "East China Sea", coord: "30.00° N, 122.10° E", line: "Bringer of rain, strength and good fortune.", file: "cn" },
   japan: { sea: "Sagami Bay", coord: "35.20° N, 139.40° E", line: "A thousand years of luck, folded in gold.", file: "jp" },
@@ -15,5 +15,5 @@ export const seaArt = (file: string) => ({
   painting: `/sea/paint-${file}.jpg`,
   ink: `/sea/dither-${file}.png`,
   water: `/sea/water-${file}.png`,
-  ring: `/sea/ring-${file}.png`,
+  ring: `/sea/fold-${file}.png`,
 });

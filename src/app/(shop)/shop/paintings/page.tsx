@@ -15,11 +15,11 @@ export default function PaintingsPage() {
       <ShopHeader active="paintings" />
       <section className="paintings-intro">
         <p>
-          Every emblem has a sea, and our painter paints each one by hand in oil. Bring one home as a signed print,
+          Every emblem has a sea, and our family painter paints each one by hand in oil. Bring one home as a signed print,
           or ask about the original.
         </p>
-        <a href={SITE.artworkHref} className="painting-link">
-          See more of the artwork
+        <a href={SITE.painterHref} className="painting-link" target="_blank" rel="noopener">
+          Visit the painter’s studio
         </a>
       </section>
       <section className="paintings">

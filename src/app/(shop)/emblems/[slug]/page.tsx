@@ -54,7 +54,7 @@ export default async function EmblemPage({ params }: PageProps<"/emblems/[slug]"
             <hr className="rule" />
             <span className="shop-kicker">Its sea</span>
             <p className="at-body">
-              {painting.title}, painted by hand in oil by our painter. Hang it at home beside the ring, as a signed
+              {painting.title}, painted by hand in oil by our family painter. Hang it at home beside the ring, as a signed
               print.
             </p>
             <div className="painting-buy">

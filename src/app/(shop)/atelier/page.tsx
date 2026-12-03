@@ -32,8 +32,16 @@ export default function AtelierPage() {
           </h1>
           <p className="at-lede">
             Every emblem at Dea is made twice. Once in 18k gold, at the goldsmith’s bench. And once in oil: the sea
-            beside its place, painted by hand by our painter, a member of the Dea family.
+            beside its place, painted by hand by our family painter.
           </p>
+          <div className="at-links" style={{ marginTop: 28 }}>
+            <a href={SITE.painterHref} className="btn-dea" target="_blank" rel="noopener">
+              Visit the painter’s studio
+            </a>
+            <Link href="/shop/paintings" className="painting-link">
+              Buy the paintings
+            </Link>
+          </div>
         </div>
         <div className="at-hero-art">
           <span className="frame">
@@ -65,11 +73,11 @@ export default function AtelierPage() {
           <span className="shop-kicker">The easel</span>
           <h2 className="at-heading">The sea beside every place.</h2>
           <p className="at-body">
-            For every emblem, our painter paints its sea: the Ionian below Albania’s cliffs, the Baltic among
+            For every emblem, our family painter paints its sea: the Ionian below Albania’s cliffs, the Baltic among
             Stockholm’s islands. Each one in oil, by hand, and it becomes the picture that travels with its ring.
           </p>
           <div className="at-links">
-            <a href={SITE.artworkHref} className="painting-link">
+            <a href={SITE.painterHref} className="painting-link" target="_blank" rel="noopener">
               See more of the artwork
             </a>
             <Link href="/shop/paintings" className="painting-link">

@@ -1,4 +1,4 @@
-// The paintings: one sea per emblem, painted by hand in oil by our painter.
+// The paintings: one sea per emblem, painted by hand in oil by our family painter.
 // Prints are sold through the bag; originals are one of a kind, so they go by enquiry.
 import { EMBLEMS, getEmblem } from "./catalog";
 import { SEAS, seaArt } from "./seas";
