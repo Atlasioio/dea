@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const SRC = "/sea/sea-ambience.mp3";
+const SRC = "/sea/sea-ambience-v2.mp3";
 const VOLUME = 0.5;
 const PREF = "dea-sound";
 
