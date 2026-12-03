@@ -61,7 +61,7 @@ export const EMBLEMS: Emblem[] = [
     symbolShort: "the eagle",
     city: "Tirana",
     coord: "41.33° N, 19.82° E",
-    caption: "The fearless queen of the mountain sky.",
+    caption: "In the land of eagles, she is queen.",
     storyTitle: "Why the eagle?",
     story:
       "Albanians call their homeland Shqipëria, a name popularly tied to shqiponjë, the eagle. The double-headed eagle has stood for the country for centuries, on old banners and on today’s flag.",
