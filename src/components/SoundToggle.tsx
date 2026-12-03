@@ -20,8 +20,9 @@ export function SoundToggle() {
     cancelAnimationFrame(fade.current);
     const from = a.volume, start = performance.now();
     const step = (now: number) => {
-      const k = Math.min(1, (now - start) / ms);
-      a.volume = from + (to - from) * k;
+      // the frame time can be a hair earlier than `start`, so keep k (and the volume) within 0..1
+      const k = Math.max(0, Math.min(1, (now - start) / ms));
+      a.volume = Math.max(0, Math.min(1, from + (to - from) * k));
       if (k < 1) fade.current = requestAnimationFrame(step);
       else done?.();
     };
