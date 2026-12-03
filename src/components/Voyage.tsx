@@ -7,11 +7,12 @@ import { SITE } from "@/config/site";
 import { EMBLEMS, formatSek, fromPrice } from "@/lib/catalog";
 import { SEAS, seaArt } from "@/lib/seas";
 
-// One continuous loop per place (18 s): the painted sea, whose water moves ->
-// the ripples settle into fluted glass -> the glass melts, the painting fades to
-// parchment and the ink draws in -> the ink redraws as the next place -> colour
-// returns. The ring stays in one place throughout.
-const LOOP = 18;
+// Each place rests for a while: the painted sea, its water moving, gulls crossing.
+// Then the painting turns, pane by pane like louvres, into the next place.
+// The ring stays in one place throughout.
+const LOOP = 12;
+const TURN = 9.4; // the panes start turning
+const TURN_LEN = LOOP - TURN;
 const PLACES = EMBLEMS.filter((e) => SEAS[e.slug]).map((e) => {
   const s = SEAS[e.slug];
   const animal = e.symbolShort.replace(/^the\s+/i, "");
@@ -24,19 +25,36 @@ const PLACES = EMBLEMS.filter((e) => SEAS[e.slug]).map((e) => {
   };
 });
 const N = PLACES.length;
-const SCENES = ["The sea", "Through glass", "In ink"];
-const JUMP = [0, 7, 12.9];
 
 const clamp = (v: number) => Math.max(0, Math.min(1, v));
 const ease = (v: number) => (v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2);
-const mix = (a: number[], b: number[], k: number, alpha = 1) =>
-  `rgba(${a.map((v, j) => Math.round(v + (b[j] - v) * k)).join(",")},${alpha})`;
+const smooth = (v: number) => v * v * (3 - 2 * v);
 
 const Arrow = () => (
   <svg width="18" height="10" viewBox="0 0 18 10" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true">
     <path d="M0 5h16M12 1l4 4-4 4" />
   </svg>
 );
+
+// A few gulls, painted with the brush: they cross the sky once while the sea is in colour.
+// [start delay s, height as share of H, size, speed, flap rate, flap phase]
+const BIRDS = [
+  [0.8, 0.2, 1, 1, 2.1, 0],
+  [1.3, 0.25, 0.78, 1, 2.4, 1.7],
+  [2, 0.165, 0.62, 0.98, 2.7, 3.1],
+  [2.6, 0.3, 0.5, 1.12, 2.9, 0.8],
+] as const;
+const BIRD_TIME = 7; // seconds to cross the frame at speed 1
+
+function birdPath(flap: number) {
+  // two tapered brush strokes: thick at the body, thin at the tips, which rise and fall with the flap
+  const ty = 7 - 6.5 * flap, cy = 3 - 5 * flap;
+  return (
+    `M0 ${ty} Q 6 ${cy - 3.2}, 13 9.4 Q 7 ${cy - 0.6}, 0 ${ty} Z ` +
+    `M26 ${ty + 0.6} Q 20 ${cy - 3}, 13 9.4 Q 19 ${cy - 0.4}, 26 ${ty + 0.6} Z ` +
+    `M11.6 9.2 Q 13 11.4, 14.6 9.2 Z`
+  );
+}
 
 const SIGNATURE =
   "M10 33 C 3 24, 9 5, 21 7 C 32 9, 24 29, 13 35 C 25 30, 31 15, 35 20 C 38 25, 34 31, 39 28 C 44 25, 46 17, 50 21 C 53 26, 50 31, 55 28 C 61 24, 62 13, 67 17 C 71 21, 65 32, 71 30 C 77 28, 81 10, 87 5 C 91 2, 88 23, 85 32 C 91 24, 97 21, 101 25 C 105 29, 109 24, 115 21 C 119 19, 121 22, 119 24 M 17 38 C 44 33, 85 36, 128 27";
@@ -60,8 +78,12 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
         const w = el.clientWidth, h = el.clientHeight;
         setSize((s) => (s.w === w && s.h === h ? s : { w, h }));
       }
-      if (!hold.current && !still) {
-        setClock(({ i, t }) => (t + dt >= LOOP ? { i: (i + 1) % N, t: 0 } : { i, t: t + dt }));
+      if (!still) {
+        // hovering the list keeps the current place; a turn already under way still finishes
+        setClock(({ i, t }) => {
+          if (hold.current && t < TURN - 0.8) return { i, t };
+          return t + dt >= LOOP ? { i: (i + 1) % N, t: 0 } : { i, t: t + dt };
+        });
       }
       raf = requestAnimationFrame(frame);
     };
@@ -73,35 +95,35 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
   const phone = W < 760;
   const { i, t } = clock;
   const nx = (i + 1) % N;
-  const seg = (a: number, b: number) => ease(clamp((t - a) / (b - a)));
-  const m1 = seg(4, 6.8), m2 = seg(10, 12.8), m3a = seg(15, 16.4), m3b = seg(16, 18);
-  const late = t >= 15;
-  const glass = clamp(m1 - m2);
-  const inkAmt = late ? 1 - m3b : m2;
-  const swell = t > 4 && t < 6.8 ? 1 + 1.6 * Math.sin(Math.PI * m1) : 1;
-  const ripple = (late ? m3b : 1 - m1 * 0.85) * (phone ? 16 : 22) * swell;
-  const out = (m: number) => clamp(1 - 2 * m), inn = (m: number) => clamp(2 * m - 1);
-  const w0 = late ? inn(m3b) : out(m1);
-  const w1 = inn(m1) * out(m2);
-  const w2 = late ? out(m3b) * Math.abs(1 - 2 * m3a) : inn(m2);
-  const weights = [w0, w1, late ? 1 - m3b : m2];
-  const scene = weights.indexOf(Math.max(...weights));
-  const shown = PLACES[t >= 15.7 ? nx : i];
-  const painted = PLACES[t >= 16 ? nx : i];
-  const ink = mix([26, 23, 20], [31, 53, 80], inkAmt);
-  const muted = mix([26, 23, 20], [31, 53, 80], inkAmt, 0.72);
-  const faint = mix([26, 23, 20], [31, 53, 80], inkAmt, 0.45);
-  const fade = (v: number) => ({ opacity: v, transform: `translateY(${(1 - v) * 14}px)` });
+  const here = PLACES[i], next = PLACES[nx];
 
-  // The painting covers the frame at 3:2, cut into vertical strips that bend into fluted glass.
+  // turn = 0 at rest, 0..1 while the panes turn
+  const turn = clamp((t - TURN) / TURN_LEN);
+  const turning = turn > 0;
+  const settle = clamp(t / 1.1) * (1 - clamp((t - (TURN - 0.7)) / 0.7)); // life on the resting painting
+  const textOut = smooth(clamp((turn - 0.12) / 0.26));
+  const textIn = smooth(clamp((turn - 0.62) / 0.3));
+  const shown = turn >= 0.5 ? next : here;
+  const textOp = turn >= 0.5 ? textIn : 1 - textOut;
+  // the old ring leaves before the new one arrives, so the two never blur together
+  const ringOut = smooth(clamp((turn - 0.16) / 0.26));
+  const ringIn = smooth(clamp((turn - 0.5) / 0.32));
+  const sigDraw = clamp((t - 0.7) / 1.8);
+  const ripple = phone ? 16 : 22;
+
+  // The painting covers the frame at 3:2.
   const pw = W / H > 1.5 ? W : H * 1.5, ph = pw / 1.5;
-  const px = (W - pw) / 2, py = (H - ph) / 2;
-  const fw = phone ? 26 : 40;
-  const strips = Math.ceil(W / fw) + 1;
+  const px = Math.round((W - pw) / 2), py = Math.round((H - ph) / 2);
+  const fw = phone ? 30 : 48;
+  const panes = Math.ceil(W / fw);
   const ringH = phone ? Math.min(W * 0.82, H * 0.38) : Math.max(320, Math.min(H * 0.56, 560));
   const ringX = phone ? W / 2 : W * 0.53;
   const ringY = phone ? H * 0.2 : H * 0.12;
-  const sigDraw = late ? clamp((t - 16.3) / 1.7) : 1;
+
+  const slice = (src: string, k: number) => (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={src} alt="" style={{ left: px - k * fw, top: py, width: pw, height: ph }} />
+  );
 
   const cta =
     variant === "soon"
@@ -109,7 +131,7 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
       : { href: `/emblems/${shown.slug}`, label: `Make it yours · ${shown.price}` };
 
   return (
-    <section ref={root} className="vy" aria-label="The emblems and their seas" style={{ color: ink }}>
+    <section ref={root} className="vy" aria-label="The emblems and their seas">
       <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
         <filter id={`tide-${uid}`} x="0" y="0" width="100%" height="100%">
           <feTurbulence type="fractalNoise" baseFrequency="0.004 0.028" numOctaves={2} seed={4}>
@@ -125,71 +147,91 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
         </filter>
       </svg>
 
-      {/* painting: strips + a rippling copy of the water only */}
-      <div
-        className="vy-layer"
-        style={{ filter: `saturate(${1 - inkAmt}) sepia(${0.3 * inkAmt}) brightness(${1 + 0.3 * inkAmt})` }}
-        aria-hidden="true"
-      >
-        {Array.from({ length: strips }, (_, k) => {
-          const a = clamp(glass * 1.45 - (k / strips) * 0.45);
-          return (
-            <div key={k} className="vy-strip" style={{ left: k * fw, width: fw }}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={painted.painting}
-                alt=""
-                style={{
-                  left: px - k * fw, top: py, width: pw, height: ph,
-                  transformOrigin: `${k * fw - px + fw / 2}px 50%`,
-                  transform: `scaleX(${1 + 0.32 * a})`,
-                  filter: `blur(${1.4 * a}px)`,
-                }}
-              />
-              <span className="vy-flute" style={{ opacity: a }} />
-            </div>
-          );
-        })}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          className="vy-water"
-          src={painted.painting}
-          alt=""
-          style={{
-            left: px, top: py, width: pw, height: ph, opacity: clamp(1 - glass * 1.6),
-            filter: `url(#tide-${uid})`, WebkitMaskImage: `url(${painted.water})`, maskImage: `url(${painted.water})`,
-          }}
-        />
+      <div className="vy-layer" aria-hidden="true">
+        {!turning ? (
+          <>
+            {/* at rest: the painting, and a rippling copy of its water only */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="vy-paint" src={here.painting} alt="" style={{ left: px, top: py, width: pw, height: ph }} />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              className="vy-paint vy-water"
+              src={here.painting}
+              alt=""
+              style={{
+                left: px, top: py, width: pw, height: ph, opacity: settle,
+                filter: `url(#tide-${uid})`, WebkitMaskImage: `url(${here.water})`, maskImage: `url(${here.water})`,
+              }}
+            />
+          </>
+        ) : (
+          <div className="vy-panes">
+            {/* what you glimpse between the panes: the next place, in shadow */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="vy-paint vy-behind" src={next.painting} alt="" style={{ left: px, top: py, width: pw, height: ph }} />
+            {Array.from({ length: panes }, (_, k) => {
+              // a wave from left to right; each pane turns half a revolution
+              const d = (k / Math.max(1, panes - 1)) * 0.46;
+              const a = ease(clamp((turn - d) / 0.54));
+              const deg = 180 * a;
+              const lift = Math.sin(Math.PI * a); // 0 flat, 1 edge-on
+              const front = deg < 90;
+              const light = front ? a * 2 : (1 - a) * 2; // 0 flat, 1 edge-on
+              return (
+                <div
+                  key={k}
+                  className="vy-pane"
+                  style={{
+                    left: k * fw,
+                    width: fw + 1,
+                    transform: `translateZ(${-lift * fw * 0.55}px) rotateY(${deg}deg)`,
+                  }}
+                >
+                  <div className="vy-face">
+                    {slice(here.painting, k)}
+                    <span className="vy-sheen" style={{ opacity: front ? light : 0 }} />
+                  </div>
+                  <div className="vy-face vy-back">
+                    {slice(next.painting, k)}
+                    <span className="vy-sheen" style={{ opacity: front ? 0 : light }} />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
       </div>
 
-      <div className="vy-layer vy-paper" style={{ opacity: inkAmt * 0.9 }} aria-hidden="true" />
-      {PLACES.map((p, k) => {
-        const op = k === i ? (late ? 1 - m3a : m2) : k === nx && late ? Math.min(m3a, 1 - m3b) : 0;
-        return op > 0.001 ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img key={p.slug} className="vy-ink" src={p.ink} alt="" aria-hidden="true" style={{ opacity: op }} />
-        ) : null;
-      })}
-      <div className="vy-layer vy-wash0" style={{ opacity: w0 }} aria-hidden="true" />
-      <div className="vy-layer vy-wash1" style={{ opacity: w1 }} aria-hidden="true" />
-      <div className="vy-layer vy-wash2" style={{ opacity: inkAmt }} aria-hidden="true" />
+      {/* gulls crossing the sky, right to left */}
+      <svg className="vy-birds" width={W} height={H} aria-hidden="true" style={{ opacity: settle }}>
+        {BIRDS.map(([delay, y, s, speed, rate, phase], k) => {
+          const p = ((t - delay) * speed) / BIRD_TIME;
+          if (turning || p <= 0 || p >= 1) return null;
+          const scale = s * (phone ? 1 : 1.35);
+          const x = W + 40 - p * (W + 120);
+          const bob = Math.sin(t * 0.9 + k) * 6;
+          const flap = Math.sin((t * rate + phase) * Math.PI);
+          return <path key={k} d={birdPath(flap)} transform={`translate(${x} ${y * H + bob - p * 22}) scale(${scale})`} strokeWidth={0.7} />;
+        })}
+      </svg>
 
-      <svg className="vy-signature" viewBox="0 0 130 40" aria-hidden="true" style={{ opacity: (1 - inkAmt) * (1 - 0.5 * glass) }}>
+      <div className="vy-layer vy-wash" aria-hidden="true" />
+
+      <svg className="vy-signature" viewBox="0 0 130 40" aria-hidden="true" style={{ opacity: turning ? 0 : Math.min(1, settle * 3) }}>
         <path d={SIGNATURE} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - sigDraw} />
       </svg>
 
       {/* the ring, always in the same place */}
       <div className="vy-ring" style={{ left: ringX, top: ringY, height: ringH }}>
-        <div className="vy-glow" style={{ width: ringH * 1.1, height: ringH * 1.1, marginLeft: -ringH * 0.55, opacity: inkAmt }} />
         {PLACES.map((p, k) => {
-          const op = k === i ? (late ? out(m3a) : 1) : k === nx && late ? inn(m3a) : 0;
-          const sc = k === i && late ? 1 - 0.08 * m3a : k === nx && late ? 0.92 + 0.08 * m3a : 1;
+          const op = k === i ? 1 - ringOut : k === nx && turning ? ringIn : 0;
+          const sc = k === i ? 1 - 0.04 * ringOut : 0.96 + 0.04 * ringIn;
           return op > 0.001 ? (
             <div key={p.slug} className="vy-ring-one" style={{ opacity: op, transform: `translateX(-50%) scale(${sc})` }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img className="vy-float" src={p.ring} alt={`${p.title}, an 18k gold ring`} />
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="vy-reflection" src={p.ring} alt="" style={{ opacity: 0.32 * (late ? m3b : 1 - m1), filter: `url(#echo-${uid}) blur(1px)` }} />
+              <img className="vy-reflection" src={p.ring} alt="" style={{ opacity: 0.3 * settle, filter: `url(#echo-${uid}) blur(1px)` }} />
             </div>
           ) : null;
         })}
@@ -203,55 +245,40 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
         ) : (
           <nav className="vy-links">
             <Link href="/origins">Origins</Link>
+            <Link href="/atelier">Atelier</Link>
             <BagLink />
           </nav>
         )}
       </header>
 
-      <div className="vy-copy" style={fade(w0)}>
-        <div className="vy-small" style={{ color: muted }}>{shown.country} · {shown.coord}</div>
+      <h1 className="vy-head">Every place has an <em>emblem.</em></h1>
+
+      <div className="vy-copy" style={{ opacity: textOp, transform: `translateY(${(1 - textOp) * 12}px)` }}>
+        <div className="vy-small vy-muted">{shown.country} · {shown.coord}</div>
         <div className="vy-sea">{shown.sea}</div>
         <p className="vy-body">{shown.title}, folded in 18k gold. <span className="vy-wide">{shown.line}</span></p>
       </div>
-      <div className="vy-scene" style={fade(w1)}>
-        <h1 className="vy-head">Every place has an <em>emblem.</em></h1>
-        <div className="vy-copy">
-          <div className="vy-small" style={{ color: muted }}>Seen through the {shown.sea}</div>
-          <div className="vy-title">{shown.title}</div>
-        </div>
-      </div>
-      <div className="vy-scene" style={fade(w2)}>
-        <div className="vy-head vy-ink-head">
-          <div className="vy-fr">The only colour is <em>gold.</em></div>
-          <p className="vy-body vy-wide">Every emblem comes from a place and the sea beside it. We draw the place in ink, and make the emblem in 18k gold.</p>
-        </div>
-        <div className="vy-copy">
-          <div className="vy-small" style={{ color: muted }}>{shown.sea} · {shown.coord}</div>
-          <div className="vy-title vy-fr">{shown.title}</div>
-        </div>
-      </div>
 
-      <Link href={cta.href} className="vy-cta" style={{ background: ink }}>
+      <Link href={cta.href} className="vy-cta">
         {cta.label} <Arrow />
       </Link>
 
       <div className="vy-places" onMouseEnter={() => (hold.current = true)} onMouseLeave={() => (hold.current = false)}>
-        <div className="vy-small vy-wide" style={{ color: muted }}>{SCENES[scene]}</div>
-        {PLACES.map((p, k) => (
-          <div key={p.slug} className="vy-place">
-            <button type="button" className="vy-place-name" style={{ color: k === (t >= 15.7 ? nx : i) ? ink : faint }} onClick={() => setClock({ i: k, t: 0 })}>
-              <span className="vy-wide">{p.sea}</span>
-              <span className="vy-narrow">{p.country}</span>
+        <div className="vy-small vy-wide vy-muted">Which is yours?</div>
+        {PLACES.map((p, k) => {
+          const on = k === (turn >= 0.5 ? nx : i);
+          return (
+            <button key={p.slug} type="button" className="vy-place" aria-current={on || undefined} onClick={() => setClock({ i: k, t: 0 })}>
+              <span className="vy-place-name">
+                <span className="vy-wide">{p.sea}</span>
+                <span className="vy-narrow">{p.country}</span>
+              </span>
+              <span className="vy-bar">
+                <span style={{ width: `${k === i ? clamp(t / TURN) * 100 : 0}%` }} />
+              </span>
             </button>
-            <span className="vy-segs">
-              {[0, 1, 2].map((j) => (
-                <button key={j} type="button" className="vy-seg" aria-label={`${p.sea}, ${SCENES[j].toLowerCase()}`} onClick={() => setClock({ i: k, t: JUMP[j] })}>
-                  <span style={{ width: `${k === i ? clamp((t - j * 6) / 6) * 100 : 0}%`, background: ink }} />
-                </button>
-              ))}
-            </span>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </section>
   );

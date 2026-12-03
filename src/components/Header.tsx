@@ -8,7 +8,7 @@ export function Header() {
         <nav className="nav nav-left" aria-label="Shop">
           <Link href="/origins">Origins</Link>
           <Link href="/origins">Rings</Link>
-          <Link href="/#atelier">The Atelier</Link>
+          <Link href="/atelier">The Atelier</Link>
         </nav>
         <Link href="/" className="wordmark" aria-label="Dea, home">
           DEA
