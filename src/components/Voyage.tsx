@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
-import { BagLink } from "@/components/BagLink";
+import { SiteNav } from "@/components/SiteNav";
 import { SITE } from "@/config/site";
 import { EMBLEMS, formatSek, fromPrice } from "@/lib/catalog";
 import { SEAS, seaArt } from "@/lib/seas";
@@ -242,18 +242,14 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
       </div>
 
       {/* words */}
-      <header className="vy-nav">
-        <Link href="/" className="vy-mark">Dea</Link>
-        {variant === "soon" ? (
-          <span className="vy-small">Opens {SITE.launchLabel}</span>
-        ) : (
-          <nav className="vy-links">
-            <Link href="/origins">Origins</Link>
-            <Link href="/atelier">Atelier</Link>
-            <BagLink />
-          </nav>
-        )}
-      </header>
+      {variant === "soon" ? (
+        <header className="site-nav site-nav-over">
+          <span className="site-mark">Dea</span>
+          <span className="site-links">Opens {SITE.launchLabel}</span>
+        </header>
+      ) : (
+        <SiteNav over />
+      )}
 
       <div className="vy-copy" style={{ opacity: textOp, transform: `translateY(${(1 - textOp) * 12}px)` }}>
         <div className="vy-small vy-muted">{shown.country} · {shown.coord}</div>

@@ -3,8 +3,9 @@
 import { createContext, useContext, useMemo, useSyncExternalStore } from "react";
 import type { FormKey, MetalKey } from "./catalog";
 
-export type CartItem = {
+export type RingItem = {
   id: string;
+  kind?: "ring";
   emblem: string;
   form: FormKey;
   metal: MetalKey;
@@ -12,6 +13,17 @@ export type CartItem = {
   engraving: string;
   priceSek: number;
 };
+
+// A signed fine-art print of the painting for an emblem's place.
+export type PrintItem = {
+  id: string;
+  kind: "print";
+  emblem: string;
+  priceSek: number;
+};
+
+export type CartItem = RingItem | PrintItem;
+export type NewCartItem = Omit<RingItem, "id"> | Omit<PrintItem, "id">;
 
 export type GiftOptions = {
   isGift: boolean;
@@ -84,7 +96,7 @@ function getServerSnapshot() {
 }
 
 type CartContextValue = CartState & {
-  add: (item: Omit<CartItem, "id">) => void;
+  add: (item: NewCartItem) => void;
   remove: (id: string) => void;
   setGift: (gift: GiftOptions) => void;
   subtotal: number;
@@ -93,9 +105,9 @@ type CartContextValue = CartState & {
 const CartContext = createContext<CartContextValue | null>(null);
 
 const actions = {
-  add(item: Omit<CartItem, "id">) {
+  add(item: NewCartItem) {
     const id = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
-    update({ items: [...state.items, { ...item, id }] });
+    update({ items: [...state.items, { ...item, id } as CartItem] });
   },
   remove(id: string) {
     update({ items: state.items.filter((i) => i.id !== id) });

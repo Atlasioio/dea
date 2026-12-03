@@ -5,7 +5,9 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Configurator } from "@/components/Configurator";
 import { ConfiguratorFromUrl } from "@/components/ConfiguratorFromUrl";
-import { EMBLEMS, LIFESTYLE, formatSek, fromPrice, getEmblem } from "@/lib/catalog";
+import { AddPrintButton } from "@/components/AddPrintButton";
+import { EMBLEMS, formatSek, fromPrice, getEmblem } from "@/lib/catalog";
+import { getPainting } from "@/lib/paintings";
 
 export function generateStaticParams() {
   return EMBLEMS.map((g) => ({ slug: g.slug }));
@@ -24,11 +26,12 @@ export default async function EmblemPage({ params }: PageProps<"/emblems/[slug]"
   if (!emblem) notFound();
 
   const others = EMBLEMS.filter((g) => g.slug !== emblem.slug);
+  const painting = getPainting(emblem.slug);
 
   return (
     <>
       <div className="wrap breadcrumb">
-        <Link href="/origins">Origins collection</Link>
+        <Link href="/shop">Rings</Link>
         <span style={{ padding: "0 8px" }}>/</span>
         <span style={{ color: "var(--ink)" }}>{emblem.country}</span>
       </div>
@@ -39,26 +42,36 @@ export default async function EmblemPage({ params }: PageProps<"/emblems/[slug]"
         </Suspense>
       </div>
 
-      <section className="split" style={{ background: "var(--sand)" }}>
-        <div className="plate" style={{ minHeight: 560, background: "#2b2118" }}>
-          <Image src={LIFESTYLE.atelier} alt="A goldsmith finishing a faceted gold piece at the bench" fill sizes="(max-width: 960px) 100vw, 50vw" />
-        </div>
-        <div className="band-copy">
-          <span className="eyebrow">The meaning</span>
-          <h2 className="display h-lg">{emblem.storyTitle}</h2>
-          <p className="prose">{emblem.story}</p>
-          <p className="prose">
-            Each emblem is folded into gold and finished facet by facet at the bench, so a symbol your grandparents
-            knew can travel with you.
-          </p>
-        </div>
-      </section>
+      {painting && (
+        <section className="pdp-sea">
+          <span className="frame">
+            <Image src={painting.image} alt={`${painting.title}, painted by hand in oil`} width={1200} height={800} sizes="(max-width: 900px) 100vw, 55vw" />
+          </span>
+          <div className="pdp-sea-copy">
+            <span className="shop-kicker">The meaning</span>
+            <h2 className="at-heading">{emblem.storyTitle}</h2>
+            <p className="at-body">{emblem.story}</p>
+            <hr className="rule" />
+            <span className="shop-kicker">Its sea</span>
+            <p className="at-body">
+              {painting.title}, painted by hand in oil by our painter. Hang it at home beside the ring, as a signed
+              print.
+            </p>
+            <div className="painting-buy">
+              <AddPrintButton slug={emblem.slug} />
+              <Link href="/shop/paintings" className="painting-link">
+                All paintings
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="wrap section stack" style={{ gap: 40 }}>
         <div className="row-between">
           <h2 className="display h-md">The other emblems</h2>
-          <Link href="/origins" className="link-underline">
-            View the collection
+          <Link href="/shop" className="painting-link">
+            All rings
           </Link>
         </div>
         <div className="emblem-row" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))" }}>

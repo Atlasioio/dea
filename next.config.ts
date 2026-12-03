@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
     return [
       // Old links from before "guardians" became "emblems".
       { source: "/guardians/:slug", destination: "/emblems/:slug", permanent: true },
+      // The Origins page became the shop's Rings tab.
+      { source: "/origins", destination: "/shop", permanent: true },
       ...(prelaunch ? [{ source: "/", destination: "/soon", permanent: false }] : []),
     ];
   },

@@ -9,8 +9,10 @@ export const SITE = {
   launchLabel: "8 March 2027",
   // Where "Reserve my ring" on /soon leads. For now it opens the shop's home
   // page. If you turn on PRELAUNCH (which sends "/" to /soon), point this at
-  // "/origins" instead so it doesn't loop back.
+  // "/shop" instead so it doesn't loop back.
   reserveHref: "/",
+  // "See more artwork" on the Atelier page. A placeholder until the painter's portfolio is live.
+  artworkHref: "#",
   social: {
     instagram: "",
     tiktok: "",

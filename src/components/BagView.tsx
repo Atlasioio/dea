@@ -6,6 +6,7 @@ import { useActionState } from "react";
 import { startCheckout, type CheckoutState } from "@/app/actions/checkout";
 import { useCart } from "@/lib/cart";
 import { formatSek, getForm, getEmblem, getMetal } from "@/lib/catalog";
+import { PRINT, getPainting } from "@/lib/paintings";
 
 const LANGUAGES = ["English", "Svenska", "Shqip", "中文", "日本語", "Ελληνικά", "Italiano"];
 
@@ -30,14 +31,18 @@ export function BagView() {
       <div className="stack" style={{ alignItems: "center", textAlign: "center", gap: 20, paddingBlock: "120px 160px" }}>
         <h1 className="display h-lg">Your bag is empty</h1>
         <p className="lede">Begin with the emblem of a place that’s yours.</p>
-        <Link href="/origins" className="btn btn-primary">
+        <Link href="/shop" className="btn btn-primary">
           Find your emblem
         </Link>
       </div>
     );
   }
 
-  const payload = items.map(({ emblem, form, metal, size, engraving }) => ({ emblem, form, metal, size, engraving }));
+  const payload = items.map((i) =>
+    i.kind === "print"
+      ? { kind: "print", emblem: i.emblem }
+      : { kind: "ring", emblem: i.emblem, form: i.form, metal: i.metal, size: i.size, engraving: i.engraving },
+  );
 
   return (
     <div className="bag">
@@ -55,6 +60,43 @@ export function BagView() {
           {items.map((item) => {
             const g = getEmblem(item.emblem);
             if (!g) return null;
+            if (item.kind === "print") {
+              const p = getPainting(item.emblem);
+              if (!p) return null;
+              return (
+                <article key={item.id} className="bag-item">
+                  <div className="bag-thumb">
+                    <span className="frame frame-sm">
+                      <Image src={p.image} alt={`${p.title}, a painting of ${p.country}’s sea`} width={300} height={200} />
+                    </span>
+                  </div>
+                  <div className="stack" style={{ flex: "1 1 280px", gap: 18 }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", gap: 16, alignItems: "baseline" }}>
+                      <div>
+                        <span className="eyebrow">Painting · {p.country}</span>
+                        <h2 className="serif" style={{ margin: "8px 0 0", fontWeight: 400, fontSize: 32, lineHeight: 1.1 }}>
+                          {p.title}
+                        </h2>
+                      </div>
+                      <span style={{ fontSize: 16, fontWeight: 400, whiteSpace: "nowrap" }}>{formatSek(item.priceSek)}</span>
+                    </div>
+                    <dl className="spec">
+                      <dt>Edition</dt>
+                      <dd>Fine-art print</dd>
+                      <dt>Size</dt>
+                      <dd>{PRINT.size}</dd>
+                      <dt>Paper</dt>
+                      <dd>{PRINT.note}</dd>
+                    </dl>
+                    <div style={{ display: "flex", gap: 24, fontSize: 13 }}>
+                      <button onClick={() => remove(item.id)} style={{ border: 0, background: "none", padding: 0, textDecoration: "underline", textUnderlineOffset: 4 }}>
+                        Remove
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              );
+            }
             const form = getForm(item.form);
             return (
               <article key={item.id} className="bag-item">
@@ -64,7 +106,7 @@ export function BagView() {
                 <div className="stack" style={{ flex: "1 1 280px", gap: 18 }}>
                   <div style={{ display: "flex", justifyContent: "space-between", gap: 16, alignItems: "baseline" }}>
                     <div>
-                      <span className="eyebrow">Origins · {g.country}</span>
+                      <span className="eyebrow">Ring · {g.country}</span>
                       <h2 className="serif" style={{ margin: "8px 0 0", fontWeight: 400, fontSize: 32, lineHeight: 1.1 }}>
                         {g.title}
                       </h2>

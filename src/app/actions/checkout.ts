@@ -1,13 +1,15 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { SHOPIFY_VARIANTS } from "@/config/shopify-variants";
+import { SHOPIFY_PRINT_VARIANT, SHOPIFY_VARIANTS } from "@/config/shopify-variants";
 import { ENGRAVING_MAX, FORMS, METALS, SIZES, getEmblem, type FormKey, type MetalKey } from "@/lib/catalog";
+import { getPainting } from "@/lib/paintings";
 import { createCheckout, shopifyConfigured, type CartLineInput } from "@/lib/shopify";
 
 export type CheckoutState = { error: string | null };
 
 type IncomingItem = {
+  kind?: "ring" | "print";
   emblem: string;
   form: FormKey;
   metal: MetalKey;
@@ -44,6 +46,17 @@ export async function startCheckout(_prev: CheckoutState, formData: FormData): P
 
   const lines: CartLineInput[] = [];
   for (const item of items) {
+    if (item.kind === "print") {
+      const painting = getPainting(item.emblem);
+      if (!painting) {
+        return { error: "One of the pieces in your bag is no longer available. Please remove it and try again." };
+      }
+      if (!SHOPIFY_PRINT_VARIANT) {
+        return { error: "Painting prints aren’t linked to Shopify yet (see src/config/shopify-variants.ts)." };
+      }
+      lines.push({ merchandiseId: SHOPIFY_PRINT_VARIANT, quantity: 1, attributes: [{ key: "Painting", value: `${painting.title}, ${painting.country}` }] });
+      continue;
+    }
     const emblem = getEmblem(item.emblem);
     const formOk = FORMS.some((f) => f.key === item.form);
     const metalOk = METALS.some((m) => m.key === item.metal);

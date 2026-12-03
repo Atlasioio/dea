@@ -1,0 +1,19 @@
+import Link from "next/link";
+import { BagLink } from "./BagLink";
+
+// The one navigation bar on every page. On the home page it floats over the painting;
+// everywhere else it sits on paper at the top of the page.
+export function SiteNav({ over = false }: { over?: boolean }) {
+  return (
+    <header className={over ? "site-nav site-nav-over" : "site-nav"}>
+      <Link href="/" className="site-mark" aria-label="Dea, home">
+        Dea
+      </Link>
+      <nav className="site-links" aria-label="Main">
+        <Link href="/shop">Shop</Link>
+        <Link href="/atelier">Atelier</Link>
+        <BagLink />
+      </nav>
+    </header>
+  );
+}

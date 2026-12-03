@@ -19,3 +19,7 @@ export const SHOPIFY_VARIANTS: Record<`${FormKey}:${MetalKey}`, string> = {
   "flow:rose": "",
   "flow:white": "",
 };
+
+// The fine-art print of a painting (one product, one variant). Which sea it is
+// travels to Shopify as a line-item property.
+export const SHOPIFY_PRINT_VARIANT = "";

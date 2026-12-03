@@ -19,7 +19,7 @@ const Arrow = ({ dir }: { dir: "prev" | "next" }) => (
   </svg>
 );
 
-// The Origins page: every emblem pinned to its place along one line, with a
+// The rings in the shop: every emblem pinned to its place along one line, with a
 // form filter and a closing card that invites the next place.
 export function AtlasCollection() {
   const [filter, setFilter] = useState<Filter>("all");
@@ -58,34 +58,24 @@ export function AtlasCollection() {
   return (
     <div className="atlas">
       <section className="atlas-intro">
-        <div>
-          <span className="atlas-label atlas-gold">The Origins collection</span>
-          <h1 className="atlas-display">
-            Every place
-            <br />
-            has an <em>emblem.</em>
-          </h1>
-        </div>
-        <div>
-          <p className="atlas-body">
-            Each emblem comes in up to three forms, all in 18k gold, with a hidden line engraved inside.
-          </p>
-          <div className="atlas-controls">
-            <div className="atlas-tabs" role="group" aria-label="Filter by form">
-              {(["all", ...FORMS.map((f) => f.key)] as Filter[]).map((f) => (
-                <button key={f} type="button" className="atlas-tab atlas-label" aria-pressed={filter === f} onClick={() => pick(f)}>
-                  {f === "all" ? "All" : FORMS.find((x) => x.key === f)!.name}
-                </button>
-              ))}
-            </div>
-            <div className="atlas-arrows">
-              <button type="button" className="atlas-arrow" aria-label="Previous emblems" onClick={() => scroll(-1)}>
-                <Arrow dir="prev" />
+        <p className="atlas-body">
+          Each emblem comes in up to three forms, all in 18k gold, with a hidden line engraved inside.
+        </p>
+        <div className="atlas-controls">
+          <div className="atlas-tabs" role="group" aria-label="Filter by form">
+            {(["all", ...FORMS.map((f) => f.key)] as Filter[]).map((f) => (
+              <button key={f} type="button" className="atlas-tab" aria-pressed={filter === f} onClick={() => pick(f)}>
+                {f === "all" ? "All forms" : FORMS.find((x) => x.key === f)!.name}
               </button>
-              <button type="button" className="atlas-arrow" aria-label="More emblems" onClick={() => scroll(1)}>
-                <Arrow dir="next" />
-              </button>
-            </div>
+            ))}
+          </div>
+          <div className="atlas-arrows">
+            <button type="button" className="atlas-arrow" aria-label="Previous emblems" onClick={() => scroll(-1)}>
+              <Arrow dir="prev" />
+            </button>
+            <button type="button" className="atlas-arrow" aria-label="More emblems" onClick={() => scroll(1)}>
+              <Arrow dir="next" />
+            </button>
           </div>
         </div>
       </section>
@@ -111,7 +101,7 @@ export function AtlasCollection() {
             <div className="atlas-more">
               <span className="atlas-title">More places are being folded.</span>
               <span className="atlas-small">Tell us the emblem you would wear, and we may make it next.</span>
-              <a href={suggest} className="atlas-link atlas-label">
+              <a href={suggest} className="atlas-link">
                 Suggest a place <Arrow dir="next" />
               </a>
             </div>

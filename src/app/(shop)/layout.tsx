@@ -1,11 +1,10 @@
-import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { SiteNav } from "@/components/SiteNav";
 
 export default function ShopLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <div className="announce">Complimentary engraving · Delivered in the Dea box · Lifetime care</div>
-      <Header />
+      <SiteNav />
       <main>{children}</main>
       <Footer />
     </>

@@ -1,0 +1,32 @@
+import type { Metadata } from "next";
+import { PaintingCard } from "@/components/PaintingCard";
+import { ShopHeader } from "@/components/ShopHeader";
+import { SITE } from "@/config/site";
+import { PAINTINGS } from "@/lib/paintings";
+
+export const metadata: Metadata = {
+  title: "Paintings",
+  description: "The sea beside each emblem’s place, painted by hand in oil. Signed prints, and the originals by enquiry.",
+};
+
+export default function PaintingsPage() {
+  return (
+    <>
+      <ShopHeader active="paintings" />
+      <section className="paintings-intro">
+        <p>
+          Every emblem has a sea, and our painter paints each one by hand in oil. Bring one home as a signed print,
+          or ask about the original.
+        </p>
+        <a href={SITE.artworkHref} className="painting-link">
+          See more of the artwork
+        </a>
+      </section>
+      <section className="paintings">
+        {PAINTINGS.map((p, i) => (
+          <PaintingCard key={p.slug} painting={p} priority={i < 2} />
+        ))}
+      </section>
+    </>
+  );
+}

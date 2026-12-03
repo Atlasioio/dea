@@ -79,7 +79,7 @@ export function Configurator({ emblem, initialForm }: { emblem: Emblem; initialF
 
       <aside className="pdp-panel">
         <div className="stack" style={{ gap: 10 }}>
-          <span className="eyebrow">Origins · {emblem.country}</span>
+          <span className="eyebrow">The first collection · {emblem.country}</span>
           <h1 className="display" style={{ fontSize: 50, lineHeight: 1.02 }}>
             {emblem.title}
           </h1>
