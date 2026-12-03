@@ -262,6 +262,8 @@ textarea.note { border: 1px solid var(--line); background: transparent; padding:
   .vy-sea { font-size: 52px; margin-top: 6px; }
   .vy-body { font-size: 15px; margin-top: 8px; }
   .vy-wide { display: none; }
+  /* on phones the line gets its own quiet row, in the serif */
+  .vy-line { display: block; margin-top: 4px; font-family: var(--is); font-style: italic; font-size: 18px; line-height: 1.25; color: rgba(26,23,20,.72); }
   .vy-narrow { display: inline; }
   .vy-act { left: 20px; right: 20px; bottom: 22px; gap: 16px; }
   .vy-cta { flex: 1; height: 58px; justify-content: center; }

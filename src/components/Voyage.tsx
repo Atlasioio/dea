@@ -136,7 +136,7 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
   const panes = Math.ceil(W / fw);
   const ringH = phone ? Math.min(W * 0.72, H * 0.33) : Math.max(320, Math.min(H * 0.56, 700));
   const ringX = phone ? W / 2 : W * 0.56;
-  const ringY = phone ? H * 0.29 : H * 0.12;
+  const ringY = phone ? Math.max(H * 0.3, 224) : H * 0.12;
 
   // intro: a framed painting on paper, then it grows to fill the screen
   const q = intro / INTRO;
@@ -309,7 +309,7 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
         <div className="vy-sea">
           {shown.country} <span className="vy-native">{shown.native}</span>
         </div>
-        <p className="vy-body">{shown.title}, folded in 18k gold. <span className="vy-wide">{shown.line}</span></p>
+        <p className="vy-body">{shown.title}, folded in 18k gold. <span className="vy-line">{shown.line}</span></p>
       </div>
 
       <h1 className="vy-head">Every place has an <em>emblem.</em></h1>
