@@ -19,7 +19,7 @@ export default function PaintingsPage() {
           or ask about the original.
         </p>
         <a href={SITE.painterHref} className="painting-link" target="_blank" rel="noopener">
-          Visit the painter’s studio
+          More of the painter’s work
         </a>
       </section>
       <section className="paintings">

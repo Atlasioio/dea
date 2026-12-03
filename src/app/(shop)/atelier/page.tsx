@@ -37,12 +37,12 @@ export default function AtelierPage() {
             beside its place, painted by hand by our family painter.
           </p>
           <div className="at-links" style={{ marginTop: 28 }}>
-            <a href={SITE.painterHref} className="btn-dea" target="_blank" rel="noopener">
-              Visit the painter’s studio
-            </a>
-            <Link href="/shop/paintings" className="btn-dea btn-dea-outline">
-              Buy the paintings
+            <Link href="/shop" className="btn-dea">
+              Find your emblem
             </Link>
+            <a href="#story" className="btn-dea btn-dea-outline">
+              Read our story
+            </a>
           </div>
         </div>
         <div className="at-hero-art">
@@ -54,7 +54,7 @@ export default function AtelierPage() {
         </div>
       </section>
 
-      <section className="at-two">
+      <section className="at-two" id="story">
         <article>
           <div className="at-photo">
             <Image src={LIFESTYLE.atelier} alt="A goldsmith finishing a faceted gold emblem at the bench" fill sizes="(max-width: 900px) 100vw, 45vw" />
@@ -83,7 +83,7 @@ export default function AtelierPage() {
               Buy the paintings
             </Link>
             <a href={SITE.painterHref} className="painting-link" target="_blank" rel="noopener">
-              See more of the artwork
+              More of the painter’s work
             </a>
           </div>
         </article>
