@@ -5,21 +5,24 @@ import { useCart } from "@/lib/cart";
 import { formatSek } from "@/lib/catalog";
 import { PRINT } from "@/lib/paintings";
 
-export function AddPrintButton({ slug, label = "Add the print" }: { slug: string; label?: string }) {
+export function AddPrintButton({ slug, label = "Add the print", outline = false }: { slug: string; label?: string; outline?: boolean }) {
   const { add } = useCart();
   const [added, setAdded] = useState(false);
   return (
-    <button
-      type="button"
-      className="btn-dea"
-      aria-live="polite"
-      onClick={() => {
-        add({ kind: "print", emblem: slug, priceSek: PRINT.priceSek });
-        setAdded(true);
-        window.setTimeout(() => setAdded(false), 2400);
-      }}
-    >
-      {added ? "Added to your bag" : `${label} · ${formatSek(PRINT.priceSek)}`}
-    </button>
+    <span className="print-buy">
+      <button
+        type="button"
+        className={outline ? "btn-dea btn-dea-outline" : "btn-dea"}
+        aria-live="polite"
+        onClick={() => {
+          add({ kind: "print", emblem: slug, priceSek: PRINT.priceSek });
+          setAdded(true);
+          window.setTimeout(() => setAdded(false), 2400);
+        }}
+      >
+        {added ? "Added to your bag" : label}
+      </button>
+      <span className="print-price">{formatSek(PRINT.priceSek)}</span>
+    </span>
   );
 }

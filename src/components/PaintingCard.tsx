@@ -17,11 +17,17 @@ export function PaintingCard({ painting, priority = false }: { painting: Paintin
         <div>
           <h2 className="painting-title">{painting.title}</h2>
           <p className="painting-small">
-            {painting.country} · {ORIGINAL.medium}, {ORIGINAL.size}
+            {painting.country}, {ORIGINAL.medium.toLowerCase()}, {ORIGINAL.size}
           </p>
         </div>
-        <Link href={`/emblems/${painting.slug}`} className="painting-small painting-link">
-          Its ring
+        <Link href={`/emblems/${painting.slug}`} className="painting-ring">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={painting.ring} alt="" />
+          <span>
+            <span className="painting-ring-kicker">Its ring</span>
+            <span className="painting-ring-name">{painting.ringName}</span>
+          </span>
+          <svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4" /></svg>
         </Link>
       </div>
       <div className="painting-buy">
@@ -30,7 +36,7 @@ export function PaintingCard({ painting, priority = false }: { painting: Paintin
           Ask about the original
         </a>
       </div>
-      <p className="painting-small">{PRINT.note}, {PRINT.size}.</p>
+      <p className="painting-small">Print: {PRINT.note.toLowerCase()}, {PRINT.size}.</p>
     </article>
   );
 }

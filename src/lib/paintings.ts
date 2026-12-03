@@ -18,12 +18,15 @@ export type Painting = {
   title: string;
   image: string;
   ring: string;
+  ringName: string; // e.g. "The Eagle of Albania"
 };
 
 export const PAINTINGS: Painting[] = EMBLEMS.filter((e) => SEAS[e.slug]).map((e) => {
   const s = SEAS[e.slug];
   const art = seaArt(s.file);
-  return { slug: e.slug, country: e.country, sea: s.sea, title: `The ${s.sea}`, image: art.painting, ring: art.ring };
+  const animal = e.symbolShort.replace(/^the\s+/i, "");
+  const ringName = `The ${animal.charAt(0).toUpperCase()}${animal.slice(1)} of ${e.country}`;
+  return { slug: e.slug, country: e.country, sea: s.sea, title: `The ${s.sea}`, image: art.painting, ring: art.ring, ringName };
 });
 
 export function getPainting(slug: string) {

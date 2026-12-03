@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useCallback, useState } from "react";
+import { AddedToast } from "./AddedToast";
 import { useCart } from "@/lib/cart";
 import {
   ENGRAVING_MAX,
@@ -27,7 +27,6 @@ const CHECK = (
 );
 
 export function Configurator({ emblem, initialForm }: { emblem: Emblem; initialForm?: string }) {
-  const router = useRouter();
   const { add } = useCart();
 
   const startForm = FORMS.find((f) => f.key === initialForm && emblem.images[f.key])?.key ?? "origami";
@@ -37,6 +36,8 @@ export function Configurator({ emblem, initialForm }: { emblem: Emblem; initialF
   const [engraving, setEngraving] = useState("");
   const [view, setView] = useState<View>("piece");
   const [sizeError, setSizeError] = useState(false);
+  const [toast, setToast] = useState(0);
+  const closeToast = useCallback(() => setToast(0), []);
 
   const formInfo = FORMS.find((f) => f.key === form)!;
   const metalInfo = METALS.find((m) => m.key === metal)!;
@@ -56,7 +57,7 @@ export function Configurator({ emblem, initialForm }: { emblem: Emblem; initialF
       return;
     }
     add({ emblem: emblem.slug, form, metal, size, engraving: engraving.trim(), priceSek: formInfo.priceSek });
-    router.push("/bag");
+    setToast((n) => n + 1);
   }
 
   return (
@@ -223,8 +224,8 @@ export function Configurator({ emblem, initialForm }: { emblem: Emblem; initialF
         </div>
 
         <div className="stack" style={{ gap: 10 }}>
-          <button className="btn btn-primary btn-block" onClick={addToBag}>
-            Add to bag · {formatSek(formInfo.priceSek)}
+          <button className="btn-dea btn-block" onClick={addToBag}>
+            Add to bag
           </button>
           <a href="mailto:hello@dea.example" className="btn btn-block">
             Book a private appointment
@@ -237,6 +238,14 @@ export function Configurator({ emblem, initialForm }: { emblem: Emblem; initialF
           <li>{CHECK}Lifetime care and cleaning · 30-day returns</li>
         </ul>
       </aside>
+      {toast > 0 && (
+        <AddedToast
+          key={toast}
+          emblem={emblem}
+          ringName={`${emblem.title}, ${formInfo.name.toLowerCase()} in ${metalInfo.name}, size ${size}`}
+          onClose={closeToast}
+        />
+      )}
     </div>
   );
 }
