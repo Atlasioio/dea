@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useCart } from "@/lib/cart";
 import { SEAS } from "@/lib/seas";
 
@@ -12,6 +12,25 @@ export function PageWash() {
   const path = usePathname();
   const { items } = useCart();
   const [scrolled, setScrolled] = useState(false);
+  const back = useRef(false);
+
+  // Next.js scrolls a new page so its content sits at the top, which skips past the painted
+  // sea above it. Open each page at the very top instead (back and forward keep their place).
+  useEffect(() => {
+    const onPop = () => (back.current = true);
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+  useEffect(() => {
+    if (back.current) {
+      back.current = false;
+      return;
+    }
+    if (window.location.hash) return;
+    window.scrollTo({ top: 0, behavior: "instant" });
+    const id = requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: "instant" }));
+    return () => cancelAnimationFrame(id);
+  }, [path]);
 
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 8);

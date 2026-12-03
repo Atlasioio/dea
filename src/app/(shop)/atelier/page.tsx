@@ -56,7 +56,7 @@ export default function AtelierPage() {
 
       <section className="at-two" id="story">
         <article>
-          <div className="at-photo">
+          <div className="at-photo at-bench">
             <Image src={LIFESTYLE.atelier} alt="A goldsmith finishing a faceted gold emblem at the bench" fill sizes="(max-width: 900px) 100vw, 45vw" />
           </div>
           <span className="shop-kicker">The bench</span>
@@ -67,11 +67,9 @@ export default function AtelierPage() {
           </p>
         </article>
         <article>
-          <div className="at-photo at-photo-paint">
-            <span className="frame">
-              <Image src={easel.image} alt={`${easel.title}, painted by hand in oil`} width={1200} height={800} sizes="(max-width: 900px) 100vw, 40vw" />
-            </span>
-          </div>
+          <span className="frame at-easel">
+            <Image src={easel.image} alt={`${easel.title}, painted by hand in oil`} width={1200} height={800} sizes="(max-width: 900px) 100vw, 40vw" />
+          </span>
           <span className="shop-kicker">The easel</span>
           <h2 className="at-heading">The sea beside every place.</h2>
           <p className="at-body">
