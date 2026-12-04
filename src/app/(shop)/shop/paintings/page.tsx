@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PaintingCard } from "@/components/PaintingCard";
 import { ShopHeader } from "@/components/ShopHeader";
 import { SITE } from "@/config/site";
-import { PAINTINGS } from "@/lib/paintings";
+import { ORIGINAL, PAINTINGS, PRINT } from "@/lib/paintings";
 
 export const metadata: Metadata = {
   title: "Paintings",
@@ -15,8 +15,9 @@ export default function PaintingsPage() {
       <ShopHeader active="paintings" />
       <section className="paintings-intro">
         <p>
-          Every emblem has a sea, and our family painter paints each one by hand in oil. Bring one home as a signed print,
-          or ask about the original.
+          Every emblem has a sea, and our family painter paints each one by hand in oil. Bring one home as a signed print
+          ({PRINT.size}, giclée on cotton rag, edition of 100), or ask about the original ({ORIGINAL.medium.toLowerCase()},{" "}
+          {ORIGINAL.size}).
         </p>
         <a href={SITE.painterHref} className="painting-link" target="_blank" rel="noopener">
           More of the painter’s work

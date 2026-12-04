@@ -13,7 +13,7 @@ export function WaitlistForm() {
   if (state.status === "done") {
     return (
       <div className="waitlist-done" role="status">
-        <span className="serif" style={{ fontSize: 34, lineHeight: 1.1 }}>
+        <span className="t-h3">
           {state.returning ? "You’re already on the list." : "You’re on the list."}
         </span>
         <span className="prose">We’ll write once, when the doors open, so you can choose your emblem first.</span>
@@ -51,7 +51,7 @@ export function WaitlistForm() {
           {state.message}
         </p>
       ) : (
-        <p id="wl-note" className="muted" style={{ margin: 0, fontSize: 13 }}>
+        <p id="wl-note" className="muted t-small" style={{ margin: 0 }}>
           One email when we open. Nothing else, ever.
         </p>
       )}

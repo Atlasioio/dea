@@ -386,8 +386,6 @@ textarea.note { border: 1px solid var(--line); background: transparent; padding:
 .atlas-meta .atlas-native { display: inline; margin: 0; font-family: var(--serif); font-style: italic; font-size: 15px; color: inherit; }
 .atlas-btn { width: 100%; box-sizing: border-box; min-height: 48px; margin-top: auto; font-size: 14px; box-shadow: none; }
 /* its sea: radii are concentric, the tag's = the thumbnail's + the padding between them */
-.atlas-sea { --pad: 5px; --r: 7px; position: absolute; left: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 10px; padding: var(--pad) 14px var(--pad) var(--pad); border-radius: calc(var(--r) + var(--pad)); background: rgba(251,248,242,.92); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); font-size: 12px; color: var(--ink); box-shadow: 0 6px 16px -10px rgba(26,20,12,.45); }
-.atlas-sea img { display: block; width: 40px; height: 28px; object-fit: cover; border-radius: var(--r); }
 .atlas-next { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 32px; padding: 32px 36px; background: var(--sand); }
 .atlas-next .atlas-title { font-size: 28px; }
 .btn-dea.btn-dea-outline { background: none; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); transform: none; }
@@ -408,8 +406,6 @@ textarea.note { border: 1px solid var(--line); background: transparent; padding:
   .atlas-name-row { flex-direction: column; gap: 2px; }
   .atlas-name-row .atlas-title { font-size: 22px; }
   .atlas-meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .atlas-sea { left: 8px; bottom: 8px; gap: 6px; padding-right: 10px; font-size: 11px; }
-  .atlas-sea img { width: 30px; height: 22px; }
   .atlas-next { padding: 24px; }
   .atlas-next .atlas-title { font-size: 22px; }
   .atlas-title { font-size: 22px; }
@@ -577,3 +573,99 @@ textarea.note { border: 1px solid var(--line); background: transparent; padding:
 html[data-scrolled] .page-shore ~ .site-nav .site-mark, html[data-scrolled] .page-shore ~ .site-nav .site-links { color: var(--ink); text-shadow: none; }
 @media (max-width: 759px) { .page-shore { height: 340px; } .page-shore ~ main .shop-head { padding-top: 150px; } }
 @media (prefers-reduced-motion: reduce) { .page-shore img { animation: none; } }
+
+/* =====================================================================================
+   Type scale. One set of sizes for every inner page, taken from the home page.
+   Serif (Instrument Serif 400, italic for accents) for names and headings,
+   sans (Inter Tight 400/500) for everything you read or press.
+   ===================================================================================== */
+:root {
+  --t-display: clamp(48px, 5.6vw, 84px); --lh-display: .95;
+  --t-h1: clamp(36px, 3.7vw, 60px); --lh-h1: 1;
+  --t-h2: clamp(28px, 2.8vw, 40px); --lh-h2: 1.08;
+  --t-h3: clamp(22px, 1.95vw, 28px); --lh-h3: 1.12;
+  --t-h4: 20px; --lh-h4: 1.2;
+  --t-body: 16px; --lh-body: 1.6;
+  --t-ui: 15px; --lh-ui: 1.35;
+  --t-small: 13px; --lh-small: 1.5;
+}
+body { line-height: 1.5; }
+.t-display { font-family: var(--serif); font-weight: 400; font-size: var(--t-display); line-height: var(--lh-display); letter-spacing: -0.01em; margin: 0; }
+.t-h1 { font-family: var(--serif); font-weight: 400; font-size: var(--t-h1); line-height: var(--lh-h1); letter-spacing: -0.01em; margin: 0; }
+.t-h2 { font-family: var(--serif); font-weight: 400; font-size: var(--t-h2); line-height: var(--lh-h2); margin: 0; }
+.t-h3 { font-family: var(--serif); font-weight: 400; font-size: var(--t-h3); line-height: var(--lh-h3); margin: 0; }
+.t-h4 { font-family: var(--serif); font-weight: 400; font-size: var(--t-h4); line-height: var(--lh-h4); }
+.t-body { font-family: var(--sans); font-size: var(--t-body); line-height: var(--lh-body); color: var(--body); }
+.t-ui { font-family: var(--sans); font-size: var(--t-ui); line-height: var(--lh-ui); }
+.t-label { font-family: var(--sans); font-size: var(--t-ui); line-height: var(--lh-ui); font-weight: 500; }
+.t-small { font-family: var(--sans); font-size: var(--t-small); line-height: var(--lh-small); color: var(--muted); }
+.t-price { font-family: var(--sans); font-size: var(--t-body); font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink); }
+.t-price-lg { font-size: var(--t-h4); }
+
+/* existing classes, mapped onto the scale */
+.shop-tabs a, .at-display { font-size: var(--t-display); line-height: var(--lh-display); letter-spacing: -0.01em; }
+.display.h-lg { font-size: var(--t-h1); line-height: var(--lh-h1); }
+.h-md, .at-heading, .atlas-heading { font-size: var(--t-h2); line-height: var(--lh-h2); }
+.atlas-title, .atlas-name-row .atlas-title, .painting-title, .at-pair-title { font-size: var(--t-h3); line-height: var(--lh-h3); }
+.buybar-name, .painting-ring-name, .toast-offer-title { font-size: var(--t-h4); line-height: var(--lh-h4); }
+.opt-head .val, .field input, textarea.note { font-size: var(--t-h4); }
+.atlas-price, .buybar-price, .print-price, .vy-price { font-weight: 500; font-variant-numeric: tabular-nums; }
+.atlas-price, .buybar-price, .print-price { font-size: var(--t-body); }
+.shop-kicker, .eyebrow, .breadcrumb, .atlas-small, .painting-small, .buybar-meta, .toast-ring, .toast-kicker, .toast-small, .painting-ring-kicker, .notice, .checks, .footer-legal { font-size: var(--t-small); line-height: var(--lh-small); }
+.atlas-native, .atlas-meta .atlas-native { font-size: 1.15em; }
+.label, .footer-head { font-size: var(--t-ui); font-weight: 500; }
+.btn, .btn-dea, .atlas-btn, .toast-btn { font-size: var(--t-ui); letter-spacing: .01em; }
+.pill, .size, .chip, .spec, .summary dl, .footer-col, .site-links, .atlas-tab, .painting-link { font-size: var(--t-ui); }
+.at-lede, .atlas-body, .shop-note, .lede, .prose, .at-body, .at-list, .paintings-intro p { font-size: var(--t-body); line-height: var(--lh-body); }
+@media (max-width: 900px) {
+  .shop-tabs a { font-size: var(--t-display); }
+  .atlas-name-row .atlas-title, .painting-title, .at-pair-title { font-size: var(--t-h3); }
+}
+
+/* =====================================================================================
+   Shop, after the review: one object per card, square corners, price under the name,
+   the sea on hover, a lighter header.
+   ===================================================================================== */
+.page-shore { height: clamp(300px, 30vw, 460px); }
+.page-shore ~ main .shop-head { padding-top: clamp(120px, 13vw, 200px); }
+.page-shore ~ .site-nav .site-mark, .page-shore ~ .site-nav .site-links { color: var(--ink); text-shadow: 0 0 14px rgba(244,239,231,.7); }
+.shop-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 40px; padding: 48px var(--edge) 0; }
+.shop-tabs { display: flex; gap: 32px; margin-top: 10px; }
+.shop-tabs a { font-size: var(--t-h1); line-height: var(--lh-h1); }
+.shop-head .atlas-tabs { padding-bottom: 2px; }
+.atlas-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 72px 32px; padding: 40px var(--edge) 96px; }
+@media (min-width: 1500px) { .atlas-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.atlas-card { display: flex; flex-direction: column; color: inherit; }
+.atlas-card:hover { color: inherit; }
+.atlas-photo { aspect-ratio: 1 / 1; background: #ece3d5; margin-bottom: 18px; }
+.atlas-photo img { transition: opacity .6s ease, transform 1.4s cubic-bezier(.2,.8,.2,1); }
+.atlas-card:hover .atlas-photo > img { transform: none; }
+.atlas-sea { position: absolute; inset: 0; opacity: 0; transition: opacity .6s ease; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+.atlas-sea-paint { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.atlas-sea-ring { position: absolute; left: 50%; top: 12%; height: 76%; width: auto; transform: translateX(-50%); filter: drop-shadow(0 18px 18px rgba(30,22,10,.4)); }
+.atlas-card:hover .atlas-sea, .atlas-card:focus-visible .atlas-sea { opacity: 1; }
+.atlas-title { display: block; }
+.atlas-price { display: block; margin-top: 6px; }
+.atlas-meta { display: block; margin-top: 2px; }
+.atlas-choose { display: inline-flex; gap: 8px; margin-top: 14px; font-size: var(--t-ui); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; text-decoration-color: rgba(26,23,20,.35); transition: text-decoration-color .3s; }
+.atlas-card:hover .atlas-choose { text-decoration-color: var(--ink); }
+.atlas-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 6px; }
+.atlas-help { align-items: flex-end; padding: 24px var(--edge) 112px; border-top: 1px solid var(--line); padding-top: 56px; margin: 0 var(--edge); padding-inline: 0; }
+@media (max-width: 900px) {
+  .atlas-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 16px; }
+  .atlas-choose { display: none; }
+  .shop-head { align-items: flex-start; }
+}
+@media (hover: none) { .atlas-sea { display: none; } }
+
+/* paintings: lighter frames, one line of details */
+.paintings .frame { --mould: 4px; box-shadow: inset 0 0 0 1px rgba(60,44,28,.08), 0 0 0 4px #3a2d21, 0 0 0 5px #a8854d, 0 24px 36px -24px rgba(30,20,10,.45); margin: 5px; }
+.painting-meta { align-items: baseline; margin-top: 16px; }
+.painting-ringlink { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(26,23,20,.3); }
+.painting-ringlink:hover { color: var(--ink); }
+.paintings-intro p { max-width: 44em; }
+
+/* ring page: picture to the page edge, options to the right */
+.pdp { justify-content: space-between; }
+/* bag: the summary sits on solid paper, not over the painted wash */
+.summary, .bag-summary { background: var(--ivory); }

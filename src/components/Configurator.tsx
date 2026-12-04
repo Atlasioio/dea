@@ -87,9 +87,6 @@ export function Configurator({ emblem, initialForm }: { emblem: Emblem; initialF
       <section className="pdp-gallery" aria-label="Images">
         <div className="plate ratio-1">
           <Image key={current.src} src={current.src} alt={current.alt} fill priority sizes="(max-width: 1000px) 100vw, 60vw" />
-          <span className="label muted" style={{ position: "absolute", left: 24, bottom: 20, fontWeight: 400 }}>
-            {current.caption}
-          </span>
         </div>
         <div className="pdp-thumbs">
           {views.map((v) => (
@@ -103,15 +100,15 @@ export function Configurator({ emblem, initialForm }: { emblem: Emblem; initialF
       <aside className="pdp-panel">
         <div className="stack" style={{ gap: 10 }}>
           <span className="eyebrow">The first collection · {emblem.country}</span>
-          <h1 className="display" style={{ fontSize: 50, lineHeight: 1.02 }}>
+          <h1 className="t-h1">
             {emblem.title}
           </h1>
-          <p className="serif italic muted" style={{ fontSize: 20, margin: 0 }}>
+          <p className="italic muted t-h4" style={{ margin: 0 }}>
             {formInfo.name} ring, hand-finished in {metalInfo.name}
           </p>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", paddingTop: 6 }}>
-            <span style={{ fontSize: 18, fontWeight: 400 }}>{formatSek(formInfo.priceSek)}</span>
-            <span className="muted" style={{ fontSize: 12 }}>
+            <span className="t-price t-price-lg">{formatSek(formInfo.priceSek)}</span>
+            <span className="muted t-small">
               Made to order · incl. VAT
             </span>
           </div>
@@ -132,7 +129,7 @@ export function Configurator({ emblem, initialForm }: { emblem: Emblem; initialF
                 <span className="img" style={{ boxShadow: g.slug === emblem.slug ? "0 0 0 1px var(--ink)" : undefined }}>
                   <Image src={g.images.origami!} alt="" fill sizes="64px" style={{ objectFit: "cover" }} />
                 </span>
-                <span style={{ fontSize: 11, color: g.slug === emblem.slug ? "var(--ink)" : "var(--muted)", fontWeight: 400 }}>{g.country}</span>
+                <span className="t-small" style={{ color: g.slug === emblem.slug ? "var(--ink)" : "var(--muted)" }}>{g.country}</span>
               </Link>
             ))}
           </div>
@@ -160,10 +157,10 @@ export function Configurator({ emblem, initialForm }: { emblem: Emblem; initialF
                   <span className="img">
                     <Image src={img ?? emblem.images.origami!} alt="" fill sizes="140px" style={{ objectFit: "cover" }} />
                   </span>
-                  <span className="serif" style={{ fontSize: 18, fontWeight: 400 }}>
+                  <span className="t-h4">
                     {f.name}
                   </span>
-                  <span className="muted" style={{ fontSize: 12 }}>
+                  <span className="muted t-small">
                     {img ? `${f.note} · ${formatSek(f.priceSek)}` : "Coming soon"}
                   </span>
                 </button>
@@ -186,7 +183,7 @@ export function Configurator({ emblem, initialForm }: { emblem: Emblem; initialF
             ))}
           </div>
           {metal !== "yellow" && (
-            <span className="muted" style={{ fontSize: 12 }}>
+            <span className="muted t-small">
               Photos show yellow gold. Your piece is made in {metalInfo.name}.
             </span>
           )}
@@ -197,7 +194,7 @@ export function Configurator({ emblem, initialForm }: { emblem: Emblem; initialF
             <span className="label" id="size-label">
               Size (EU)
             </span>
-            <span className="muted" style={{ fontSize: 12 }}>
+            <span className="muted t-small">
               Free ring sizer on request
             </span>
           </div>
@@ -236,11 +233,11 @@ export function Configurator({ emblem, initialForm }: { emblem: Emblem; initialF
               placeholder="A word, a name, a date"
               onChange={(e) => setEngraving(e.target.value)}
             />
-            <span className="muted" style={{ fontSize: 11 }}>
+            <span className="muted t-small">
               {engraving.length} / {ENGRAVING_MAX}
             </span>
           </div>
-          <span className="muted" style={{ fontSize: 12 }}>
+          <span className="muted t-small">
             Only the wearer will ever see it.
           </span>
         </div>

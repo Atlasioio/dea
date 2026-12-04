@@ -5,7 +5,8 @@ import Link from "next/link";
 import { useState } from "react";
 import { SITE } from "@/config/site";
 import { SEAS, seaArt } from "@/lib/seas";
-import { EMBLEMS, FORMS, formatSek, fromPrice, type FormKey } from "@/lib/catalog";
+import { EMBLEMS, FORMS, formatSek, type FormKey } from "@/lib/catalog";
+import { ShopHeader } from "./ShopHeader";
 
 type Filter = "all" | FormKey;
 
@@ -33,7 +34,9 @@ export function AtlasCollection() {
       painting: SEAS[e.slug] ? seaArt(SEAS[e.slug].file).painting : undefined,
       place: `${e.city} · ${e.coord}`,
       forms: forms.map((f) => f.name).join(", "),
-      price: filter === "all" ? `From ${formatSek(fromPrice(e))}` : formatSek(FORMS.find((f) => f.key === filter)!.priceSek),
+      // the price of the form the card opens, so it matches the ring page
+      price: formatSek(FORMS.find((f) => f.key === form)!.priceSek),
+      ring: SEAS[e.slug] ? seaArt(SEAS[e.slug].file).ring : undefined,
     };
   });
 
@@ -43,59 +46,58 @@ export function AtlasCollection() {
 
   const suggest = `mailto:${SITE.contactEmail}?subject=${encodeURIComponent("A place for Dea")}`;
 
+  const tabs = (
+    <div className="atlas-tabs" role="group" aria-label="Filter by form">
+      {(["all", ...FORMS.map((f) => f.key)] as Filter[]).map((f) => (
+        <button key={f} type="button" className="atlas-tab" aria-pressed={filter === f} onClick={() => pick(f)}>
+          {f === "all" ? "All forms" : FORMS.find((x) => x.key === f)!.name}
+        </button>
+      ))}
+    </div>
+  );
+
   return (
     <div className="atlas">
-      <section className="atlas-intro">
-        <p className="atlas-body">
-          Each emblem comes in up to three forms, all in 18k gold, with a hidden line engraved inside.
-        </p>
-        <div className="atlas-controls">
-          <div className="atlas-tabs" role="group" aria-label="Filter by form">
-            {(["all", ...FORMS.map((f) => f.key)] as Filter[]).map((f) => (
-              <button key={f} type="button" className="atlas-tab" aria-pressed={filter === f} onClick={() => pick(f)}>
-                {f === "all" ? "All forms" : FORMS.find((x) => x.key === f)!.name}
-              </button>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ShopHeader active="rings" right={tabs} />
 
       <section className="atlas-grid" aria-label="Rings">
         {items.map((it, i) => (
-          <article key={`${it.slug}-${filter}`} className="atlas-card">
-            <Link href={it.href} className="atlas-card-link">
-              <span className="atlas-photo">
-                <Image src={it.image} alt={`${it.title}, an 18k gold ring`} fill sizes="(max-width: 700px) 50vw, (max-width: 1100px) 45vw, 30vw" priority={i < 3} />
-                {it.painting && (
-                  <span className="atlas-sea">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={it.painting} alt="" />
-                    {it.sea}
-                  </span>
-                )}
-              </span>
-              <span className="atlas-name-row">
-                <span className="atlas-title">{it.title}</span>
-                <span className="atlas-price">{it.price}</span>
-              </span>
-              <span className="atlas-small atlas-meta">
-                {it.country} · <span className="atlas-native">{it.native}</span> · {it.forms}
-              </span>
-            </Link>
-            <Link href={it.href} className="btn-dea atlas-btn" aria-label={`Choose size and buy: ${it.title}`}>
-              Choose size
-            </Link>
-          </article>
+          <Link key={`${it.slug}-${filter}`} href={it.href} className="atlas-card">
+            <span className="atlas-photo">
+              <Image src={it.image} alt={`${it.title}, an 18k gold ring`} fill sizes="(max-width: 700px) 50vw, (max-width: 1500px) 32vw, 24vw" priority={i < 3} />
+              {/* on hover: the ring over the painting of its sea */}
+              {it.painting && it.ring && (
+                <span className="atlas-sea" aria-hidden="true">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img className="atlas-sea-paint" src={it.painting} alt="" />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img className="atlas-sea-ring" src={it.ring} alt="" />
+                </span>
+              )}
+            </span>
+            <span className="t-h3 atlas-title">{it.title}</span>
+            <span className="t-price atlas-price">{it.price}</span>
+            <span className="t-small atlas-meta">
+              {it.country} · {it.sea}
+            </span>
+            <span className="atlas-choose">
+              Choose size <span aria-hidden="true">→</span>
+            </span>
+          </Link>
         ))}
-        <aside className="atlas-next">
-          <div>
-            <span className="atlas-title">More places are being folded.</span>
-            <span className="atlas-small">Tell us the emblem you would wear, and we may make it next.</span>
-          </div>
-          <a href={suggest} className="painting-link">
-            Suggest a place
-          </a>
-        </aside>
+      </section>
+
+      <section className="atlas-help">
+        <div>
+          <h2 className="t-h2">Not sure which emblem is yours?</h2>
+          <p className="t-small" style={{ margin: "8px 0 0" }}>
+            A Dea advisor can help, by video or in person. Or <a href={suggest} className="painting-link">suggest a place</a> for
+            the next emblem.
+          </p>
+        </div>
+        <a href={`mailto:${SITE.contactEmail}?subject=${encodeURIComponent("A private appointment")}`} className="btn-dea btn-dea-outline">
+          Book a private appointment
+        </a>
       </section>
     </div>
   );

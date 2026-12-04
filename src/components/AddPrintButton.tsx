@@ -5,7 +5,7 @@ import { useCart } from "@/lib/cart";
 import { formatSek } from "@/lib/catalog";
 import { PRINT } from "@/lib/paintings";
 
-export function AddPrintButton({ slug, label = "Add the print", outline = false }: { slug: string; label?: string; outline?: boolean }) {
+export function AddPrintButton({ slug, label = "Add the print", outline = false, showPrice = true }: { slug: string; label?: string; outline?: boolean; showPrice?: boolean }) {
   const { add } = useCart();
   const [added, setAdded] = useState(false);
   return (
@@ -22,7 +22,7 @@ export function AddPrintButton({ slug, label = "Add the print", outline = false 
       >
         {added ? "Added to your bag" : label}
       </button>
-      <span className="print-price">{formatSek(PRINT.priceSek)}</span>
+      {showPrice && <span className="t-price print-price">{formatSek(PRINT.priceSek)}</span>}
     </span>
   );
 }

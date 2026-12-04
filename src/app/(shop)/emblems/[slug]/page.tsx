@@ -80,10 +80,10 @@ export default async function EmblemPage({ params }: PageProps<"/emblems/[slug]"
               <span className="plate ratio-45">
                 <Image src={g.images.origami!} alt={`${g.symbol} ring`} fill sizes="(max-width: 1000px) 33vw, 20vw" />
               </span>
-              <span className="serif" style={{ fontSize: 22, fontWeight: 400 }}>
+              <span className="t-h4">
                 {g.title}
               </span>
-              <span className="muted" style={{ fontSize: 12, marginTop: -4 }}>
+              <span className="muted t-small" style={{ marginTop: -4 }}>
                 {g.country} · From {formatSek(fromPrice(g))}
               </span>
             </Link>

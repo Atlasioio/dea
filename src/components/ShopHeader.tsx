@@ -1,11 +1,12 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 
-// The top of the shop: rings first, paintings second, and a word on what's to come.
-export function ShopHeader({ active }: { active: "rings" | "paintings" }) {
+// The top of the shop: rings first, paintings second, and (on the right) the page's own controls.
+export function ShopHeader({ active, right }: { active: "rings" | "paintings"; right?: ReactNode }) {
   return (
     <section className="shop-head">
       <div>
-        <span className="shop-kicker">The first collection</span>
+        <span className="t-small">The first collection. Necklaces and earrings will follow.</span>
         <nav className="shop-tabs" aria-label="Shop">
           <Link href="/shop" aria-current={active === "rings" ? "page" : undefined}>
             Rings
@@ -15,10 +16,7 @@ export function ShopHeader({ active }: { active: "rings" | "paintings" }) {
           </Link>
         </nav>
       </div>
-      <p className="shop-note">
-        Dea begins with rings: one emblem for each place, in 18k gold, each with its sea painted by hand.
-        Necklaces, earrings and more will follow in later collections.
-      </p>
+      {right}
     </section>
   );
 }

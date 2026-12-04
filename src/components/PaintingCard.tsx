@@ -2,7 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { SITE } from "@/config/site";
 import { AddPrintButton } from "./AddPrintButton";
-import { ORIGINAL, PRINT, type Painting } from "@/lib/paintings";
+import { formatSek } from "@/lib/catalog";
+import { PRINT, type Painting } from "@/lib/paintings";
 
 // One painting, framed, with its print to buy and its original to ask about.
 export function PaintingCard({ painting, priority = false }: { painting: Painting; priority?: boolean }) {
@@ -15,28 +16,22 @@ export function PaintingCard({ painting, priority = false }: { painting: Paintin
       </span>
       <div className="painting-meta">
         <div>
-          <h2 className="painting-title">{painting.title}</h2>
-          <p className="painting-small">
-            {painting.country}, {ORIGINAL.medium.toLowerCase()}, {ORIGINAL.size}
+          <h2 className="t-h3 painting-title">{painting.title}</h2>
+          <p className="t-small" style={{ margin: "4px 0 0" }}>
+            {painting.country} ·{" "}
+            <Link href={`/emblems/${painting.slug}`} className="painting-ringlink">
+              Its ring: {painting.ringName} →
+            </Link>
           </p>
         </div>
-        <Link href={`/emblems/${painting.slug}`} className="painting-ring">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={painting.ring} alt="" />
-          <span>
-            <span className="painting-ring-kicker">Its ring</span>
-            <span className="painting-ring-name">{painting.ringName}</span>
-          </span>
-          <svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4" /></svg>
-        </Link>
+        <span className="t-price">{formatSek(PRINT.priceSek)}</span>
       </div>
       <div className="painting-buy">
-        <AddPrintButton slug={painting.slug} />
+        <AddPrintButton slug={painting.slug} showPrice={false} />
         <a href={enquire} className="painting-link">
           Ask about the original
         </a>
       </div>
-      <p className="painting-small">Print: {PRINT.note.toLowerCase()}, {PRINT.size}.</p>
     </article>
   );
 }

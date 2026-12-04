@@ -48,10 +48,10 @@ export function BagView() {
     <div className="bag">
       <section className="bag-main">
         <div style={{ display: "flex", alignItems: "baseline", gap: 16 }}>
-          <h1 className="display" style={{ fontSize: 60, lineHeight: 1 }}>
+          <h1 className="t-h1">
             Your bag
           </h1>
-          <span className="muted" style={{ fontSize: 14 }}>
+          <span className="muted t-small">
             {items.length} {items.length === 1 ? "piece" : "pieces"}
           </span>
         </div>
@@ -74,11 +74,11 @@ export function BagView() {
                     <div style={{ display: "flex", justifyContent: "space-between", gap: 16, alignItems: "baseline" }}>
                       <div>
                         <span className="eyebrow">Painting · {p.country}</span>
-                        <h2 className="serif" style={{ margin: "8px 0 0", fontWeight: 400, fontSize: 32, lineHeight: 1.1 }}>
+                        <h2 className="t-h3" style={{ margin: "8px 0 0" }}>
                           {p.title}
                         </h2>
                       </div>
-                      <span style={{ fontSize: 16, fontWeight: 400, whiteSpace: "nowrap" }}>{formatSek(item.priceSek)}</span>
+                      <span className="t-price" style={{ whiteSpace: "nowrap" }}>{formatSek(item.priceSek)}</span>
                     </div>
                     <dl className="spec">
                       <dt>Edition</dt>
@@ -88,7 +88,7 @@ export function BagView() {
                       <dt>Paper</dt>
                       <dd>{PRINT.note}</dd>
                     </dl>
-                    <div style={{ display: "flex", gap: 24, fontSize: 13 }}>
+                    <div className="t-small" style={{ display: "flex", gap: 24 }}>
                       <button onClick={() => remove(item.id)} style={{ border: 0, background: "none", padding: 0, textDecoration: "underline", textUnderlineOffset: 4 }}>
                         Remove
                       </button>
@@ -107,11 +107,11 @@ export function BagView() {
                   <div style={{ display: "flex", justifyContent: "space-between", gap: 16, alignItems: "baseline" }}>
                     <div>
                       <span className="eyebrow">Ring · {g.country}</span>
-                      <h2 className="serif" style={{ margin: "8px 0 0", fontWeight: 400, fontSize: 32, lineHeight: 1.1 }}>
+                      <h2 className="t-h3" style={{ margin: "8px 0 0" }}>
                         {g.title}
                       </h2>
                     </div>
-                    <span style={{ fontSize: 16, fontWeight: 400, whiteSpace: "nowrap" }}>{formatSek(item.priceSek)}</span>
+                    <span className="t-price" style={{ whiteSpace: "nowrap" }}>{formatSek(item.priceSek)}</span>
                   </div>
                   <dl className="spec">
                     <dt>Form</dt>
@@ -121,11 +121,11 @@ export function BagView() {
                     <dt>Size</dt>
                     <dd>EU {item.size}</dd>
                     <dt>Hidden line</dt>
-                    <dd className="serif italic" style={{ fontSize: 19 }}>
+                    <dd className="italic t-h4">
                       {item.engraving ? `“${item.engraving}”` : "—"}
                     </dd>
                   </dl>
-                  <div style={{ display: "flex", gap: 24, fontSize: 13 }}>
+                  <div className="t-small" style={{ display: "flex", gap: 24 }}>
                     <Link href={`/emblems/${g.slug}?form=${item.form}`} style={{ textDecoration: "underline", textUnderlineOffset: 4 }}>
                       Edit
                     </Link>
@@ -140,18 +140,18 @@ export function BagView() {
         </div>
 
         <section className="stack" style={{ gap: 22 }}>
-          <h2 className="display" style={{ fontSize: 36 }}>
+          <h2 className="t-h3">
             Make it a gift
           </h2>
           <button className="toggle" aria-pressed={gift.isGift} onClick={() => setGift({ ...gift, isGift: !gift.isGift })}>
             <span className="box">{gift.isGift && TICK}</span>
             <span style={{ flex: 1 }}>
-              <span style={{ display: "block", fontSize: 15, fontWeight: 400 }}>This is a gift</span>
-              <span className="muted" style={{ display: "block", fontSize: 13, marginTop: 2 }}>
+              <span className="t-ui" style={{ display: "block" }}>This is a gift</span>
+              <span className="muted t-small" style={{ display: "block", marginTop: 2 }}>
                 Prices are hidden and we add a handwritten note.
               </span>
             </span>
-            <span style={{ fontSize: 13 }}>Complimentary</span>
+            <span className="t-small">Complimentary</span>
           </button>
           {gift.isGift && (
             <>
@@ -183,7 +183,7 @@ export function BagView() {
       </section>
 
       <aside className="summary">
-        <h2 className="serif" style={{ margin: 0, fontWeight: 400, fontSize: 30 }}>
+        <h2 className="t-h3" style={{ margin: 0 }}>
           Summary
         </h2>
         <dl>
@@ -206,8 +206,8 @@ export function BagView() {
         </dl>
         <hr className="rule" style={{ background: "#d3c8b8" }} />
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
-          <span style={{ fontSize: 14, fontWeight: 400 }}>Total, incl. VAT</span>
-          <span className="serif" style={{ fontSize: 30, fontWeight: 400 }}>
+          <span className="t-ui">Total, incl. VAT</span>
+          <span className="t-price t-price-lg">
             {formatSek(subtotal)}
           </span>
         </div>
@@ -223,7 +223,7 @@ export function BagView() {
             </p>
           )}
         </form>
-        <span className="muted" style={{ fontSize: 12, textAlign: "center" }}>
+        <span className="muted t-small" style={{ textAlign: "center" }}>
           Klarna · Swish · Card · Apple Pay
         </span>
       </aside>
