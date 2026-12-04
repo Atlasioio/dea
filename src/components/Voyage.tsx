@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { SiteNav } from "@/components/SiteNav";
+import { visit } from "@/lib/visit";
 import { SoundToggle } from "@/components/SoundToggle";
 import { SITE } from "@/config/site";
 import { EMBLEMS, formatSek, fromPrice } from "@/lib/catalog";
@@ -14,7 +15,6 @@ import { SEAS, seaArt } from "@/lib/seas";
 const LOOP = 12;
 const TURN = 9.4; // the panes start turning
 const TURN_LEN = LOOP - TURN;
-let introPlayed = false;
 const INTRO = 3.8; // first visit: framed painting -> full screen -> the page appears
 const PLACES = EMBLEMS.filter((e) => SEAS[e.slug]).map((e) => {
   const s = SEAS[e.slug];
@@ -77,8 +77,8 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
   useEffect(() => {
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     // plays on every load of the home page; coming back to it from another page skips it
-    const seen = introPlayed;
-    introPlayed = true;
+    // a refresh or a first visit plays it; coming back to the home page from another page doesn't
+    const seen = visit.leftHome;
     if (still || seen) introRef.current = INTRO;
     let raf = 0;
     let last = performance.now();

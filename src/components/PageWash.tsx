@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useCart } from "@/lib/cart";
 import { SEAS } from "@/lib/seas";
+import { visit } from "@/lib/visit";
 
 // The painted sea at the top of every inner page, like morning light, fading into the paper
 // as you scroll. Each page has its own sea: a ring's page shows its own, the bag shows the sea
@@ -16,6 +17,9 @@ export function PageWash() {
 
   // Next.js scrolls a new page so its content sits at the top, which skips past the painted
   // sea above it. Open each page at the very top instead (back and forward keep their place).
+  useEffect(() => {
+    visit.leftHome = true;
+  }, []);
   useEffect(() => {
     const onPop = () => (back.current = true);
     window.addEventListener("popstate", onPop);

@@ -1,18 +1,22 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { visit } from "@/lib/visit";
 
 const SRC = "/sea/sea-ambience-v2.mp3";
 const VOLUME = 0.5;
-const PREF = "dea-sound";
 
 // The sea, playing softly on the home page: waves, gulls and a little wind.
-// Browsers only allow sound after the visitor has interacted with the page, so if
-// autoplay is blocked it starts on the first click, tap or key press instead.
+// It is on whenever the page is opened or reloaded. Browsers only let a page make sound
+// once the visitor has clicked, tapped or pressed a key, so until then it is "on" but waiting,
+// and it starts on that first touch. Turning it off holds while browsing, until a reload.
+const UNLOCK = ["pointerdown", "keydown", "touchend", "click"] as const;
+
 export function SoundToggle() {
   const audio = useRef<HTMLAudioElement | null>(null);
   const fade = useRef(0);
-  const [on, setOn] = useState(false);
+  const [wanted, setWanted] = useState(() => !visit.soundOff);
+  const [playing, setPlaying] = useState(false);
 
   const ramp = (to: number, ms: number, done?: () => void) => {
     const a = audio.current;
@@ -29,17 +33,23 @@ export function SoundToggle() {
     fade.current = requestAnimationFrame(step);
   };
 
+  const unlock = useRef<(e: Event) => void>(() => {});
+  const stopListening = () => UNLOCK.forEach((ev) => window.removeEventListener(ev, unlock.current, true));
+
   const start = () => {
     const a = audio.current;
-    if (!a) return Promise.resolve(false);
+    if (!a) return;
     a.volume = 0;
-    return a.play().then(
+    a.play().then(
       () => {
-        setOn(true);
+        stopListening();
+        setPlaying(true);
         ramp(VOLUME, 2400);
-        return true;
       },
-      () => false,
+      () => {
+        // blocked until the first interaction: try again then
+        UNLOCK.forEach((ev) => window.addEventListener(ev, unlock.current, true));
+      },
     );
   };
 
@@ -48,30 +58,15 @@ export function SoundToggle() {
     a.loop = true;
     a.preload = "auto";
     audio.current = a;
-
-    let wanted = true;
-    try {
-      wanted = window.localStorage.getItem(PREF) !== "off";
-    } catch {
-      // no storage: default to sound on
-    }
-
-    const events = ["pointerdown", "keydown", "touchend"] as const;
-    const onFirst = (e: Event) => {
+    unlock.current = (e: Event) => {
       // a press on the toggle itself is handled by the toggle
       if ((e.target as Element | null)?.closest?.(".sound-toggle")) return;
-      events.forEach((ev) => window.removeEventListener(ev, onFirst));
+      stopListening();
       start();
     };
-
-    if (wanted) {
-      start().then((ok) => {
-        if (!ok) events.forEach((ev) => window.addEventListener(ev, onFirst));
-      });
-    }
-
+    if (!visit.soundOff) start();
     return () => {
-      events.forEach((ev) => window.removeEventListener(ev, onFirst));
+      stopListening();
       cancelAnimationFrame(fade.current);
       a.pause();
       a.src = "";
@@ -83,13 +78,16 @@ export function SoundToggle() {
   const toggle = () => {
     const a = audio.current;
     if (!a) return;
-    if (on) {
-      setOn(false);
+    if (wanted) {
+      setWanted(false);
+      setPlaying(false);
+      visit.soundOff = true;
+      stopListening();
       ramp(0, 600, () => a.pause());
-      try { window.localStorage.setItem(PREF, "off"); } catch {}
     } else {
+      setWanted(true);
+      visit.soundOff = false;
       start();
-      try { window.localStorage.setItem(PREF, "on"); } catch {}
     }
   };
 
@@ -97,9 +95,10 @@ export function SoundToggle() {
     <button
       type="button"
       className="sound-toggle"
-      data-on={on || undefined}
-      aria-pressed={on}
-      aria-label={on ? "Sound of the sea: on. Turn off" : "Sound of the sea: off. Turn on"}
+      data-on={wanted || undefined}
+      data-playing={playing || undefined}
+      aria-pressed={wanted}
+      aria-label={wanted ? "Sound of the sea: on. Turn off" : "Sound of the sea: off. Turn on"}
       onClick={toggle}
     >
       <span className="sound-bars" aria-hidden="true">
@@ -108,7 +107,7 @@ export function SoundToggle() {
         <i />
         <i />
       </span>
-      <span className="sound-word">{on ? "Sound on" : "Sound off"}</span>
+      <span className="sound-word">{wanted ? "Sound on" : "Sound off"}</span>
     </button>
   );
 }
