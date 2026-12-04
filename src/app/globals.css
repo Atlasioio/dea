@@ -128,13 +128,43 @@ html[data-scrolled] .site-nav:not(.site-nav-over) { padding-block: 18px; backgro
 
 /* ---------- Product ---------- */
 .breadcrumb { font-size: 14px; color: var(--muted); padding-block: 24px; font-weight: 400; }
-.pdp { display: flex; flex-wrap: wrap; gap: clamp(32px, 4.5vw, 64px); align-items: flex-start; padding-bottom: 96px; }
-.pdp-gallery { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+/* the ring and its options side by side; the picture is sized so it (and its thumbnails) fit
+   the screen height, and stays in view while the options scroll beside it */
+.pdp { display: grid; grid-template-columns: minmax(0, min(680px, calc((100svh - 170px) / 1.33))) minmax(340px, 460px); justify-content: center; gap: clamp(32px, 4.5vw, 72px); align-items: start; padding-bottom: 96px; }
+.pdp-gallery { position: sticky; top: 96px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
 .pdp-thumbs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .thumb { padding: 0; border: 1px solid transparent; background: var(--plate); aspect-ratio: 4 / 5; position: relative; overflow: hidden; }
 .thumb[aria-pressed="true"] { border-color: var(--ink); }
-.pdp-panel { flex: 1 1 380px; max-width: 460px; display: flex; flex-direction: column; gap: 28px; }
-@media (min-width: 1000px) { .pdp-panel { position: sticky; top: 104px; } }
+.pdp-panel { min-width: 0; display: flex; flex-direction: column; gap: 28px; }
+@media (max-width: 899px) {
+  .pdp { grid-template-columns: minmax(0, 1fr); }
+  .pdp-gallery { position: static; width: min(100%, 520px); margin: 0 auto; }
+}
+
+/* sticky buy bar along the bottom of the ring page */
+.buybar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 0 var(--edge) 16px; pointer-events: none; transform: translateY(110%); opacity: 0; transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .3s ease; }
+.buybar[data-show] { transform: none; opacity: 1; pointer-events: auto; }
+.buybar-in { max-width: 860px; margin: 0 auto; display: flex; align-items: center; gap: 16px; padding: 10px 10px 10px 12px; background: rgba(251,248,242,.94); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 0 0 1px rgba(26,23,20,.08), 0 18px 40px -18px rgba(26,20,12,.45); }
+.buybar-img { width: 52px; height: 52px; object-fit: cover; flex: none; }
+.buybar-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.buybar-name { font-family: var(--serif); font-size: 21px; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.buybar-meta { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.buybar-price { font-size: 16px; white-space: nowrap; }
+.buybar-btn { min-height: 52px; padding: 0 28px; box-shadow: none; white-space: nowrap; }
+/* on wider screens the bar rides along the bottom of the options column only */
+@media (min-width: 900px) {
+  .buybar { position: sticky; bottom: 16px; left: auto; right: auto; height: 0; padding: 0; margin-top: -28px; }
+  .buybar-in { position: absolute; left: 0; right: 0; bottom: 0; max-width: none; }
+  .buybar-meta { font-size: 12px; }
+  .buybar-btn { padding: 0 20px; }
+}
+@media (max-width: 600px) {
+  .buybar { padding: 0 10px 10px; }
+  .buybar-img, .buybar-meta { display: none; }
+  .buybar-name { font-size: 18px; }
+  .buybar-btn { padding: 0 18px; min-height: 48px; }
+}
+@media (prefers-reduced-motion: reduce) { .buybar { transition: none; } }
 .rule { height: 1px; background: var(--line); border: 0; margin: 0; width: 100%; }
 .opt-head { display: flex; gap: 10px; align-items: baseline; }
 .opt-head .val { font-family: var(--serif); font-style: italic; font-size: 17px; color: var(--muted); }

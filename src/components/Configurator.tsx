@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { AddedToast } from "./AddedToast";
 import { useCart } from "@/lib/cart";
 import {
@@ -51,9 +51,31 @@ export function Configurator({ emblem, initialForm }: { emblem: Emblem; initialF
   ];
   const current = views.find((v) => v.key === view)!;
 
+  // The sticky bar: shown while the panel's own "Add to bag" is out of view, until the
+  // story below the configurator (its sea, the meaning) comes into view.
+  const buyRef = useRef<HTMLDivElement>(null);
+  const sizeRef = useRef<HTMLDivElement>(null);
+  const [buyVisible, setBuyVisible] = useState(true);
+  const [pastPdp, setPastPdp] = useState(false);
+  useEffect(() => {
+    const buy = buyRef.current;
+    const after = document.querySelector(".pdp-sea, .pdp-after");
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.target === buy) setBuyVisible(e.isIntersecting);
+        else setPastPdp(e.isIntersecting || e.boundingClientRect.top < 0);
+      }
+    });
+    if (buy) io.observe(buy);
+    if (after) io.observe(after);
+    return () => io.disconnect();
+  }, []);
+  const showBar = !buyVisible && !pastPdp;
+
   function addToBag() {
     if (!size) {
       setSizeError(true);
+      sizeRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
     add({ emblem: emblem.slug, form, metal, size, engraving: engraving.trim(), priceSek: formInfo.priceSek });
@@ -170,7 +192,7 @@ export function Configurator({ emblem, initialForm }: { emblem: Emblem; initialF
           )}
         </div>
 
-        <div className="stack" style={{ gap: 10 }}>
+        <div className="stack" style={{ gap: 10 }} ref={sizeRef}>
           <div style={{ display: "flex", justifyContent: "space-between" }}>
             <span className="label" id="size-label">
               Size (EU)
@@ -223,7 +245,7 @@ export function Configurator({ emblem, initialForm }: { emblem: Emblem; initialF
           </span>
         </div>
 
-        <div className="stack" style={{ gap: 10 }}>
+        <div className="stack" style={{ gap: 10 }} ref={buyRef}>
           <button className="btn-dea btn-block" onClick={addToBag}>
             Add to bag
           </button>
@@ -237,6 +259,23 @@ export function Configurator({ emblem, initialForm }: { emblem: Emblem; initialF
           <li>{CHECK}Delivered in the signature Dea box</li>
           <li>{CHECK}Lifetime care and cleaning · 30-day returns</li>
         </ul>
+        <div className="buybar" data-show={showBar || undefined} aria-hidden={!showBar}>
+          <div className="buybar-in">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={pieceImage} alt="" className="buybar-img" />
+            <div className="buybar-text">
+              <span className="buybar-name">{emblem.title}</span>
+              <span className="buybar-meta">
+                {formInfo.name}, {metalInfo.name}
+                {size ? `, size ${size}` : ""}
+              </span>
+            </div>
+            <span className="buybar-price">{formatSek(formInfo.priceSek)}</span>
+            <button className="btn-dea buybar-btn" onClick={addToBag} tabIndex={showBar ? 0 : -1}>
+              {size ? "Add to bag" : "Choose size"}
+            </button>
+          </div>
+        </div>
       </aside>
       {toast > 0 && (
         <AddedToast
