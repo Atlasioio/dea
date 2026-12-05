@@ -261,15 +261,15 @@ export function Configurator({ emblem, initialForm }: { emblem: Emblem; initialF
         <div className="buybar" data-show={showBar || undefined} aria-hidden={!showBar}>
           <div className="buybar-in">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={pieceImage} alt="" className="buybar-img" />
+            <img src={file ? `/sea/emblem-${file}.png` : pieceImage} alt="" className="buybar-img" />
+            {/* one quiet typeface: the name, then its price and gold beneath */}
             <div className="buybar-text">
               <span className="buybar-name">{emblem.title}</span>
               <span className="buybar-meta">
-                {metalInfo.name}
-                {size ? `, size ${size}` : ""}
+                {formatSek(formInfo.priceSek)} · {metalInfo.name}
+                {size ? <span className="buybar-size"> · size {size}</span> : null}
               </span>
             </div>
-            <span className="buybar-price">{formatSek(formInfo.priceSek)}</span>
             <button className="btn-dea buybar-btn" onClick={addToBag} tabIndex={showBar ? 0 : -1}>
               {size ? "Add to bag" : "Choose size"}
             </button>
