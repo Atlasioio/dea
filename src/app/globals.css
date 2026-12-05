@@ -1179,3 +1179,42 @@ main[data-slide="left"] :is(.atlas-grid, .atlas-help, .paintings-intro, .paintin
 p, li, .t-body, .t-small, .muted { text-wrap: pretty; }
 h1, h2, h3, .display { text-wrap: balance; }
 .shop-note { color: rgba(26,23,20,.78); }
+
+/* ---------- Frames: a thin pale-oak moulding, a cream mat and a soft shadow, everywhere ---------- */
+:root { --oak: #d9c6a5; --oak-edge: #bfa67e; --mat: #faf6ee; }
+.frame { --mould: clamp(5px, .5vw, 7px); background: var(--mat); box-shadow: inset 0 0 0 1px rgba(90,66,36,.08), 0 0 0 var(--mould) var(--oak), 0 0 0 calc(var(--mould) + 1px) var(--oak-edge), 0 40px 70px -44px rgba(60,40,20,.32); }
+.frame-sm { --mould: 4px; }
+.frame-xs { --mould: 3px; box-shadow: inset 0 0 0 1px rgba(90,66,36,.08), 0 0 0 3px var(--oak), 0 0 0 4px var(--oak-edge), 0 10px 18px -12px rgba(60,40,20,.3); }
+.paintings .frame { --mould: 4px; box-shadow: inset 0 0 0 1px rgba(90,66,36,.08), 0 0 0 4px var(--oak), 0 0 0 5px var(--oak-edge), 0 30px 50px -34px rgba(60,40,20,.3); }
+.ab-intro-frame { border: 6px solid var(--oak); background: var(--mat); box-shadow: 0 0 0 1px var(--oak-edge), 0 40px 70px -40px rgba(60,40,20,.32); }
+.vy-intro-frame { background: var(--mat); box-shadow: inset 0 0 0 1px rgba(90,66,36,.08), 0 0 0 7px var(--oak), 0 0 0 8px var(--oak-edge), 0 40px 70px -40px rgba(60,40,20,.32); }
+/* the About painting sits with more air around it */
+.ab-hero-art { max-width: 560px; justify-self: center; }
+
+/* menu links: no box after a click; keyboard focus shows as the gold hover colour */
+.nav-link:focus-visible { outline: none; color: var(--gold); }
+
+/* ---------- The add-to-bag moment ---------- */
+.fly-ring { position: fixed; z-index: 90; pointer-events: none; object-fit: contain; will-change: transform, opacity; filter: drop-shadow(0 14px 16px rgba(30,20,10,.28)); }
+.bag-swell { animation: bag-swell .7s cubic-bezier(.2,.8,.2,1); }
+.bag-swell .bag-count { animation: bag-count .7s cubic-bezier(.2,.8,.2,1); }
+@keyframes bag-swell { 0% { transform: scale(1); } 30% { transform: scale(1.18); } 100% { transform: scale(1); } }
+@keyframes bag-count { 0% { transform: scale(.6); } 40% { transform: scale(1.25); } 100% { transform: scale(1); } }
+.toast-hero { display: flex; align-items: center; gap: 16px; }
+.toast-ring-img { flex: none; display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: radial-gradient(circle at 50% 42%, #fbf8f2, #ebe3d6); animation: toast-ring-in .9s cubic-bezier(.2,.8,.2,1) both; }
+.toast-ring-img img { width: 64px; height: 64px; object-fit: contain; }
+.toast-hero-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.toast-name { font-family: var(--serif); font-size: 24px; line-height: 1.1; }
+.toast-line { margin-top: 2px; font-size: 13px; color: var(--muted); }
+.toast-line em { font-family: var(--serif); font-size: 16px; color: var(--ink); }
+.toast-hero .toast-close { align-self: flex-start; }
+.toast-hero-copy > * { animation: toast-word .7s cubic-bezier(.2,.8,.2,1) both; }
+.toast-hero-copy > :nth-child(2) { animation-delay: .08s; }
+.toast-hero-copy > :nth-child(3) { animation-delay: .16s; }
+.toast-hero-copy > :nth-child(4) { animation-delay: .24s; }
+@keyframes toast-ring-in { from { opacity: 0; transform: scale(.7) rotate(-10deg); } to { opacity: 1; transform: none; } }
+@keyframes toast-word { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .toast-ring-img, .toast-hero-copy > *, .bag-swell, .bag-swell .bag-count { animation: none; } }
+
+/* paintings: a calm outline button beside each one, not six dark ones */
+.painting-buy .btn-dea { min-height: 46px; padding: 0 24px; font-size: 14px; }

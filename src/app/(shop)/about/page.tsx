@@ -15,6 +15,8 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   const home = PAINTINGS.find((p) => p.slug === "albania")!;
   const here = PAINTINGS.find((p) => p.slug === "sweden")!;
+  // the easel shows a third sea, so the Ionian is not seen three times on one page
+  const easel = PAINTINGS.find((p) => p.slug === "japan") ?? home;
 
   return (
     <div className="about">
@@ -47,7 +49,7 @@ export default function AboutPage() {
             long after you have left it.
           </p>
           <p>
-            It began in Stockholm. A beautiful city, with the quiet light of the Baltic. But home was somewhere else:
+            Stockholm is a beautiful city, with the quiet light of the Baltic. But home was somewhere else:
             Albania, its cliffs, and the Ionian below them, a turquoise you only find there.
           </p>
           <p>
@@ -125,7 +127,7 @@ export default function AboutPage() {
         </article>
         <article>
           <div className="at-photo ab-easel">
-            <Image src={home.image} alt={`${home.title}, painted by hand in oil`} fill sizes="(max-width: 900px) 100vw, 45vw" />
+            <Image src={easel.image} alt={`${easel.title}, painted by hand in oil`} fill sizes="(max-width: 900px) 100vw, 45vw" />
           </div>
           <span className="t-h4">At the easel</span>
           <p className="at-body">
@@ -216,16 +218,12 @@ export default function AboutPage() {
         </div>
         <ul className="ab-list">
           <li>
-            <span className="t-h4">Recycled 18k gold</span>
-            <span className="at-body">Every ring is finished by hand, never mass-produced.</span>
+            <span className="t-h4">Finished by hand</span>
+            <span className="at-body">In recycled 18k gold, never mass-produced.</span>
           </li>
           <li>
-            <span className="t-h4">A hidden line</span>
-            <span className="at-body">Engraved inside the band, free of charge.</span>
-          </li>
-          <li>
-            <span className="t-h4">Its legend, in its own language</span>
-            <span className="at-body">Each ring arrives in the oxblood Dea box, with a card telling its emblem’s story.</span>
+            <span className="t-h4">The Dea box</span>
+            <span className="at-body">Each ring arrives in oxblood leather, with a card telling its emblem’s story in its own language.</span>
           </li>
           <li>
             <span className="t-h4">Care for life</span>

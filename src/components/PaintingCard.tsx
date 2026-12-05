@@ -29,7 +29,7 @@ export async function PaintingCard({ painting, priority = false }: { painting: P
         <span className="t-price">{formatSek(printPrice)}</span>
       </div>
       <div className="painting-buy">
-        <AddPrintButton slug={painting.slug} showPrice={false} />
+        <AddPrintButton slug={painting.slug} showPrice={false} outline />
         <a href={enquire} className="painting-link">
           About the original
         </a>

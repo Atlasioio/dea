@@ -15,9 +15,9 @@ export default function PaintingsPage() {
       <ShopHeader active="paintings" />
       <section className="paintings-intro">
         <p>
-          Every emblem has a sea, and our family painter paints each one by hand in oil. Bring one home as a signed print
-          ({PRINT.size}, giclée on cotton rag, edition of 100). The originals are painted in{" "}
-          {ORIGINAL.medium.toLowerCase()}; write to us to learn more about them.
+          Every emblem has a sea, painted by hand in oil by our family painter. Each comes as a signed print,{" "}
+          {PRINT.size} on cotton rag, in an edition of 100. The originals are painted in {ORIGINAL.medium.toLowerCase()}, and
+          you are welcome to write to us about them.
         </p>
         <a href={SITE.painterHref} className="painting-link" target="_blank" rel="noopener">
           More of the painter’s work

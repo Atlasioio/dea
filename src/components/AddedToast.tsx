@@ -11,7 +11,21 @@ import { PRINT, getPainting } from "@/lib/paintings";
 const LIFE = 10000; // ms before it leaves on its own (paused while hovered or focused)
 
 // Shown after a ring goes in the bag: a confirmation, and the painting of the same sea as a print.
-export function AddedToast({ emblem, ringName, onClose }: { emblem: Emblem; ringName: string; onClose: () => void }) {
+export function AddedToast({
+  emblem,
+  ringName,
+  image,
+  details,
+  engraving,
+  onClose,
+}: {
+  emblem: Emblem;
+  ringName: string;
+  image: string;
+  details: string;
+  engraving: string;
+  onClose: () => void;
+}) {
   const printPrice = usePrices().print;
   const { items, add } = useCart();
   const painting = getPainting(emblem.slug);
@@ -54,16 +68,26 @@ export function AddedToast({ emblem, ringName, onClose }: { emblem: Emblem; ring
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      <div className="toast-head">
-        <span className="toast-tick" aria-hidden="true">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      {/* the ring you chose, held for a moment: its picture, its gold and size, and the line inside */}
+      <div className="toast-hero" aria-label={`Added to your bag: ${ringName}`}>
+        <span className="toast-ring-img" aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={image} alt="" />
         </span>
-        <span className="toast-title">Added to your bag</span>
+        <div className="toast-hero-copy">
+          <span className="toast-kicker">In your bag</span>
+          <span className="toast-name">{emblem.title}</span>
+          <span className="toast-small">{details}</span>
+          {engraving ? (
+            <span className="toast-line">
+              Inside, <em>“{engraving}”</em>
+            </span>
+          ) : null}
+        </div>
         <button type="button" className="toast-close" aria-label="Close" onClick={() => setLeaving(true)}>
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" /></svg>
         </button>
       </div>
-      <p className="toast-ring">{ringName}</p>
 
       {painting && !hasPrint && !printAdded && (
         <div className="toast-offer">

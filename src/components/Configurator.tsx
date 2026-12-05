@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AddedToast } from "./AddedToast";
+import { flyToBag } from "@/lib/fly";
 import { getPainting } from "@/lib/paintings";
 import { usePrices } from "@/lib/store-context";
 import { useCart } from "@/lib/cart";
@@ -78,14 +79,20 @@ export function Configurator({ emblem, initialForm }: { emblem: Emblem; initialF
   }, []);
   const showBar = !buyVisible && !pastPdp;
 
-  function addToBag() {
+  function addToBag(e: React.MouseEvent<HTMLElement>) {
     if (!size) {
       setSizeError(true);
       sizeRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
     add({ emblem: emblem.slug, form, metal, size, engraving: engraving.trim(), priceSek: price });
-    setToast((n) => n + 1);
+    // the ring lifts from its picture (or from the button, if the picture is out of view),
+    // drifts into the bag, and then the confirmation arrives
+    const pic = document.querySelector(".pdp-gallery .plate");
+    const r = pic?.getBoundingClientRect();
+    const from = r && r.bottom > 60 && r.top < window.innerHeight - 60 ? r : e.currentTarget.getBoundingClientRect();
+    setToast(0);
+    flyToBag(file ? `/sea/emblem-${file}.png` : pieceImage, from, () => setToast((n) => n + 1));
   }
 
   return (
@@ -288,6 +295,9 @@ export function Configurator({ emblem, initialForm }: { emblem: Emblem; initialF
           key={toast}
           emblem={emblem}
           ringName={`${emblem.title}, in ${metalInfo.name}, size ${size}`}
+          image={file ? `/sea/emblem-${file}.png` : pieceImage}
+          details={`${metalInfo.name} · Size ${size}`}
+          engraving={engraving.trim()}
           onClose={closeToast}
         />
       )}
