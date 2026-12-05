@@ -15,6 +15,9 @@ export type StoreData = {
   source: "shopify" | "local";
   rings: Record<string, StoreRing>;
   print: { price: number; variants: Record<string, string> };
+  // whether the bag can go to payment, and whether the newsletter can save sign-ups
+  canCheckout: boolean;
+  canSubscribe: boolean;
 };
 
 export type CheckoutLine =

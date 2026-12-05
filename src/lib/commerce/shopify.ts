@@ -20,7 +20,7 @@ async function readStore(): Promise<StoreData> {
   const query = `query DeaCatalog { ${handles.map((h) => `${alias(h)}: product(handle: "${h}") { ${FIELDS} }`).join("\n")} }`;
   const data = await storefront<Record<string, Product>>(query, {});
   const base = localStore();
-  const store: StoreData = { source: "shopify", rings: {}, print: { ...base.print } };
+  const store: StoreData = { source: "shopify", rings: {}, print: { ...base.print }, canCheckout: true, canSubscribe: false };
 
   for (const e of EMBLEMS) {
     const p = data[alias(RING_HANDLE(e.slug))];

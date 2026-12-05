@@ -21,6 +21,8 @@ export function localStore(): StoreData {
       ]),
     ),
     print: { price: PRINT.priceSek, variants: {} },
+    canCheckout: false,
+    canSubscribe: false,
   };
 }
 

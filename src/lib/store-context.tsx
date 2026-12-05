@@ -16,5 +16,5 @@ export function usePrices() {
   const store = useContext(Ctx);
   const ring = (slug: string, metal: MetalKey) => store.rings[slug]?.prices[metal] ?? localStore().rings[slug]?.prices[metal] ?? 0;
   const from = (slug: string) => Math.min(...Object.values(store.rings[slug]?.prices ?? localStore().rings[slug].prices));
-  return { ring, from, print: store.print.price, source: store.source };
+  return { ring, from, print: store.print.price, source: store.source, canCheckout: store.canCheckout, canSubscribe: store.canSubscribe };
 }

@@ -9,6 +9,7 @@ import { LIFESTYLE, formatSek, getEmblem, getMetal } from "@/lib/catalog";
 import { PRINT, getPainting } from "@/lib/paintings";
 import { PaymentBadges } from "./PaymentBadges";
 import { CheckoutSoon } from "./CheckoutSoon";
+import { usePrices } from "@/lib/store-context";
 
 const LANGUAGES = ["English", "Svenska", "Shqip", "中文", "日本語", "Ελληνικά", "Italiano"];
 
@@ -29,6 +30,14 @@ const initial: CheckoutState = { status: "idle" };
 export function BagView() {
   const { items, gift, remove, setGift, subtotal, ready } = useCart();
   const [state, action, pending] = useActionState(startCheckout, initial);
+  const { canCheckout } = usePrices();
+  // the "opens soon" window: opened at once when no shop is connected, or if the server says so
+  const [soon, setSoon] = useState(false);
+  const [seen, setSeen] = useState(state);
+  if (state !== seen) {
+    setSeen(state);
+    if (state.status === "offline") setSoon(true);
+  }
 
   // phones: a checkout bar stays at the bottom until the summary's own button is on screen
   const payRef = useRef<HTMLDivElement>(null);
@@ -197,12 +206,29 @@ export function BagView() {
           <span className="t-ui">Total, incl. VAT</span>
           <span className="t-price t-price-lg">{formatSek(subtotal)}</span>
         </div>
-        <form id="checkout" action={action} className="stack" style={{ gap: 12 }}>
+        <form
+          id="checkout"
+          action={action}
+          className="stack"
+          style={{ gap: 12 }}
+          onSubmit={(e) => {
+            if (!canCheckout) {
+              e.preventDefault();
+              setSoon(true);
+            }
+          }}
+        >
           <input type="hidden" name="items" value={JSON.stringify(payload)} />
           <input type="hidden" name="gift" value={JSON.stringify(gift)} />
           <div ref={payRef}>
             <button type="submit" className="btn-dea btn-block bag-pay" disabled={pending}>
-              {pending ? "Opening checkout…" : "Checkout"}
+              {pending ? (
+                <>
+                  <span className="bag-spin" aria-hidden="true" /> Opening secure checkout…
+                </>
+              ) : (
+                "Checkout"
+              )}
             </button>
           </div>
           {state.status === "error" && (
@@ -211,7 +237,7 @@ export function BagView() {
             </p>
           )}
         </form>
-        {state.status === "offline" ? <CheckoutSoon items={items} subtotal={subtotal} /> : <PaymentBadges />}
+        <PaymentBadges />
         <p className="bag-included">
           {TICK_DARK} Free insured delivery and 30-day returns.
         </p>
@@ -224,10 +250,12 @@ export function BagView() {
             <span className="t-price">{formatSek(subtotal)}</span>
           </div>
           <button type="submit" form="checkout" className="btn-dea bag-bar-btn" disabled={pending} tabIndex={payVisible ? -1 : 0}>
-            Checkout
+            {pending ? <span className="bag-spin" aria-label="Opening checkout" /> : "Checkout"}
           </button>
         </div>
       </div>
+
+      <CheckoutSoon open={soon} onClose={() => setSoon(false)} items={items} subtotal={subtotal} />
     </div>
   );
 }

@@ -19,7 +19,8 @@ export async function getStore() {
   "use cache";
   cacheLife({ stale: 300, revalidate: 300, expire: 86400 });
   cacheTag("shopify");
-  return commerce().getStore();
+  const shop = commerce();
+  return { ...(await shop.getStore()), canCheckout: shop.canCheckout, canSubscribe: shop.canSubscribe };
 }
 
 export type { StoreData, StoreRing, CheckoutLine, CheckoutGift } from "./types";
