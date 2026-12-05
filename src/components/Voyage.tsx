@@ -46,9 +46,14 @@ const Arrow = () => (
 // [x, y, size, drift (share of painting width, + is rightwards), flap phase]
 type Bird = readonly [number, number, number, number, number];
 // On phones: where in each painting the visible slice is centred, so the cliffs, Fuji or the evening star stay in view.
+// On phones, a place can have a painting composed for a tall screen.
+const TALL: Record<string, { src: string; water: string; ratio: number }> = {
+  al: { src: "/sea/paint-al-tall.jpg", water: "/sea/water-al-tall.png", ratio: 864 / 1536 },
+};
 const FOCUS: Record<string, number> = { al: 0.44, se: 0.43, cn: 0.38, jp: 0.66, es: 0.37, it: 0.68 };
 
 const FLOCKS: Record<string, readonly Bird[]> = {
+  "al-tall": [[0.62, 0.17, 0.5, -0.06, 0], [0.7, 0.19, 0.4, -0.055, 1.9]],
   al: [[0.7, 0.355, 0.42, -0.07, 0], [0.735, 0.37, 0.34, -0.065, 1.9], [0.69, 0.385, 0.3, -0.072, 3.3]],
   es: [[0.79, 0.16, 0.4, 0.05, 0.7], [0.83, 0.185, 0.32, 0.046, 2.4]],
   it: [[0.77, 0.165, 0.44, 0.045, 1.2], [0.81, 0.19, 0.36, 0.04, 0.2], [0.745, 0.2, 0.3, 0.05, 2.8]],
@@ -152,14 +157,18 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
   const sigDraw = clamp((t - 0.7) / 1.8);
   const ripple = phone ? 16 : 22;
 
-  // The painting covers the frame at 3:2. On a tall screen only a slice of it fits,
-  // so each painting says where that slice should be centred (0 = left edge, 1 = right edge).
-  const pw = W / H > 1.5 ? W : H * 1.5, ph = pw / 1.5;
-  const xAt = (file: string) => {
-    const f = phone ? FOCUS[file] ?? 0.5 : 0.5;
-    return Math.round(Math.min(0, Math.max(W - pw, W / 2 - f * pw)));
+  // Each painting covers the screen. On phones a place may have its own tall painting;
+  // otherwise the wide one is used, and its slice is centred where the painting says.
+  const art = (pl: typeof here) => {
+    const tall = phone ? TALL[pl.file] : undefined;
+    const ratio = tall ? tall.ratio : 1.5;
+    const w = W / H > ratio ? W : H * ratio, h = w / ratio;
+    const f = tall ? 0.5 : phone ? FOCUS[pl.file] ?? 0.5 : 0.5;
+    const x = Math.round(Math.min(0, Math.max(W - w, W / 2 - f * w)));
+    return { src: tall?.src ?? pl.painting, water: tall?.water ?? pl.water, w, h, x, y: Math.round((H - h) / 2), file: tall ? `${pl.file}-tall` : pl.file };
   };
-  const px = xAt(here.file), nxX = xAt(next.file), py = Math.round((H - ph) / 2);
+  const A = art(here), B = art(next);
+  const pw = A.w, ph = A.h, px = A.x, py = A.y;
   const fw = phone ? 30 : 48;
   const panes = Math.ceil(W / fw);
   const ringH = phone ? Math.min(W * 0.72, H * 0.33) : Math.max(320, Math.min(H * 0.56, 700));
@@ -170,7 +179,8 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
   const q = intro / INTRO;
   const grow = ease(clamp((q - 0.3) / 0.5));
   const framed = q < 1;
-  const fW0 = phone ? W * 0.8 : Math.min(W * 0.44, H * 0.56 * 1.5), fH0 = fW0 / 1.5;
+  const fRatio = pw / ph;
+  const fW0 = phone ? Math.min(W * (fRatio < 1 ? 0.62 : 0.8), H * 0.62 * fRatio) : Math.min(W * 0.44, H * 0.56 * 1.5), fH0 = fW0 / fRatio;
   const fX0 = (W - fW0) / 2, fY0 = (H - fH0) / 2 - (phone ? 0 : H * 0.02);
   const lerp = (a: number, b: number) => a + (b - a) * grow;
   const clipT = lerp(fY0, 0), clipL = lerp(fX0, 0), clipR = lerp(W - fX0 - fW0, 0), clipB = lerp(H - fY0 - fH0, 0);
@@ -185,9 +195,9 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
   const offX = -(px + pw / 2 - W / 2) * scl * (1 - grow);
   const paintStyle = framed ? { transform: `translate(${offX}px, ${shiftY}px) scale(${scl})` } : undefined;
 
-  const slice = (src: string, k: number, x: number) => (
+  const slice = (g: typeof A, k: number) => (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={src} alt="" style={{ left: x - k * fw, top: py, width: pw, height: ph }} />
+    <img src={g.src} alt="" style={{ left: g.x - k * fw, top: g.y, width: g.w, height: g.h }} />
   );
 
   const cta =
@@ -242,15 +252,15 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
           <>
             {/* at rest: the painting, and a rippling copy of its water only */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="vy-paint" src={here.painting} alt="" style={{ left: px, top: py, width: pw, height: ph }} />
+            <img className="vy-paint" src={A.src} alt="" style={{ left: px, top: py, width: pw, height: ph }} />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               className="vy-paint vy-water"
-              src={here.painting}
+              src={A.src}
               alt=""
               style={{
                 left: px, top: py, width: pw, height: ph, opacity: settle,
-                filter: `url(#tide-${uid})`, WebkitMaskImage: `url(${here.water})`, maskImage: `url(${here.water})`,
+                filter: `url(#tide-${uid})`, WebkitMaskImage: `url(${A.water})`, maskImage: `url(${A.water})`,
               }}
             />
           </>
@@ -258,7 +268,7 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
           <div className="vy-panes">
             {/* what you glimpse between the panes: the next place, in shadow */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="vy-paint vy-behind" src={next.painting} alt="" style={{ left: nxX, top: py, width: pw, height: ph }} />
+            <img className="vy-paint vy-behind" src={B.src} alt="" style={{ left: B.x, top: B.y, width: B.w, height: B.h }} />
             {Array.from({ length: panes }, (_, k) => {
               // a wave from left to right; each pane turns half a revolution
               const d = (k / Math.max(1, panes - 1)) * 0.46;
@@ -278,11 +288,11 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
                   }}
                 >
                   <div className="vy-face">
-                    {slice(here.painting, k, px)}
+                    {slice(A, k)}
                     <span className="vy-sheen" style={{ opacity: front ? light : 0 }} />
                   </div>
                   <div className="vy-face vy-back">
-                    {slice(next.painting, k, nxX)}
+                    {slice(B, k)}
                     <span className="vy-sheen" style={{ opacity: front ? 0 : light }} />
                   </div>
                 </div>
@@ -297,9 +307,9 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
       <div className="vy-ui" style={framed ? { opacity: ui } : undefined}>
       {/* a faint movement of air across the sky, and a few far-off birds */}
       <div className="vy-layer vy-wind" aria-hidden="true" style={{ opacity: settle }} />
-      {FLOCKS[here.file] && (
+      {FLOCKS[A.file] && (
         <svg className="vy-birds" width={W} height={H} aria-hidden="true" style={{ opacity: turning ? 0 : settle }}>
-          {FLOCKS[here.file].map(([fx, fy, s, drift, phase], k) => {
+          {FLOCKS[A.file].map(([fx, fy, s, drift, phase], k) => {
             const p = t / TURN;
             const scale = s * (phone ? 0.8 : 1);
             const x = px + pw * (fx + drift * p);

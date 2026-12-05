@@ -3,12 +3,12 @@
 import { useEffect, useState } from "react";
 import { useSound } from "@/lib/sound";
 
-const KEY = "dea.sound-invited";
+const KEY = "dea.sound-invite-closed";
 const LIFE = 9000;
 
-// The first time someone opens the home page, a small note appears under the speaker in the nav,
-// inviting them to hear the sea. Any tap starts the sound anyway; the note just says it out loud.
-// It goes once the sea is playing, after a few seconds, or when closed, and is not shown again.
+// Whenever the home page opens and the sea is not yet playing, a small note appears under the speaker,
+// inviting them to hear it. Any tap starts the sound anyway; the note just says it out loud.
+// It goes once the sea plays, after a few seconds, or when closed (then not again until the browser is reopened).
 export function SoundInvite({ ready }: { ready: boolean }) {
   const { wanted, playing, toggle } = useSound();
   const [show, setShow] = useState(false);
@@ -16,12 +16,11 @@ export function SoundInvite({ ready }: { ready: boolean }) {
 
   useEffect(() => {
     if (!ready || playing || !wanted) return;
-    let seen = false;
+    let closed = false;
     try {
-      seen = localStorage.getItem(KEY) === "1";
-      localStorage.setItem(KEY, "1");
+      closed = sessionStorage.getItem(KEY) === "1";
     } catch {}
-    if (seen) return;
+    if (closed) return;
     const place = () => {
       const el = document.querySelector(".site-nav .sound-toggle .sound-icon");
       if (!el) return;
@@ -58,7 +57,12 @@ export function SoundInvite({ ready }: { ready: boolean }) {
         </svg>
         Hear the sea
       </button>
-      <button type="button" className="sound-invite-x" aria-label="Not now" onClick={() => setShow(false)} tabIndex={visible ? 0 : -1}>
+      <button type="button" className="sound-invite-x" aria-label="Not now" onClick={() => {
+          setShow(false);
+          try {
+            sessionStorage.setItem(KEY, "1");
+          } catch {}
+        }} tabIndex={visible ? 0 : -1}>
         <svg viewBox="0 0 14 14" width="11" height="11" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" /></svg>
       </button>
     </div>
