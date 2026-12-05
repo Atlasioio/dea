@@ -171,7 +171,7 @@ export default function AboutPage() {
         <div className="ab-design-head">
           <span className="shop-kicker">How we design</span>
           <h2 className="at-heading" id="ab-design-head">
-            Simple to wear, <em>rich up close.</em>
+            Elegant to wear, <em>rich up close.</em>
           </h2>
           <p className="at-body">
             Our taste is minimal, clean and elegant. Every ring is fine enough to wear every day, so its emblem goes
@@ -183,7 +183,7 @@ export default function AboutPage() {
             <span className="ab-design-num">01</span>
             <span className="t-h4">The band</span>
             <span className="at-body">
-              Slim and simple, with a quiet texture that carries its sea: soft waves for the Ionian, hammered light for
+              Slim and elegant, with a quiet texture that carries its sea: soft waves for the Ionian, hammered light for
               the Baltic, a gentle twist for the East China Sea.
             </span>
           </li>
