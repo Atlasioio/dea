@@ -71,6 +71,8 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
   const intro0 = useRef(true);
   const [size, setSize] = useState({ w: 1440, h: 900 });
   const [clock, setClock] = useState({ i: 0, t: 0 });
+  // phones: the row of places scrolls sideways, and keeps the current place in view
+  const placesRef = useRef<HTMLDivElement>(null);
   // The first visit opens on Albania as a framed painting that grows to fill the screen.
   // The intro has its own clock, so Albania's own time only starts once it is done.
   const [intro, setIntro] = useState(0);
@@ -173,6 +175,15 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
     variant === "soon"
       ? { href: SITE.reserveHref, label: "Reserve my ring" }
       : { href: `/emblems/${shown.slug}`, label: "Make it yours" };
+
+  const selected = turn >= 0.5 ? nx : i;
+  useEffect(() => {
+    const row = placesRef.current;
+    if (!row || row.scrollWidth <= row.clientWidth + 2) return;
+    const pill = row.querySelectorAll<HTMLElement>(".vy-place")[selected];
+    if (!pill) return;
+    row.scrollTo({ left: pill.offsetLeft - (row.clientWidth - pill.offsetWidth) / 2, behavior: "smooth" });
+  }, [selected]);
 
   return (
     <section ref={root} className="vy" aria-label="The emblems and their seas">
@@ -338,7 +349,7 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
         )}
       </div>
 
-      <div className="vy-places" onMouseEnter={() => (hold.current = true)} onMouseLeave={() => (hold.current = false)}>
+      <div className="vy-places" ref={placesRef} onMouseEnter={() => (hold.current = true)} onMouseLeave={() => (hold.current = false)}>
         <div className="vy-small vy-wide vy-muted">Which is yours?</div>
         {PLACES.map((p, k) => {
           const on = k === (turn >= 0.5 ? nx : i);
