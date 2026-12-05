@@ -50,6 +50,7 @@ export function PageWash() {
   const ring = path.match(/^\/emblems\/([^/]+)/);
   if (ring && SEAS[ring[1]]) slug = ring[1];
   else if (path.startsWith("/shop/paintings")) slug = "italy";
+  else if (path.startsWith("/about")) slug = "sweden";
   else if (path.startsWith("/bag") && items[0] && SEAS[items[0].emblem]) slug = items[0].emblem;
 
   // the shop opens on the shore itself: sea at the top, waves washing in, sand fading into the page

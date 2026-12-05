@@ -17,6 +17,7 @@ export function Footer() {
         <div className="footer-col">
           <span className="footer-head">The house</span>
           <Link href="/atelier">Atelier</Link>
+          <Link href="/about">Our story</Link>
           <a href={`mailto:${SITE.contactEmail}`}>Contact</a>
           <span className="muted">Care and repairs</span>
         </div>

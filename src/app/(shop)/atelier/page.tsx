@@ -40,9 +40,9 @@ export default function AtelierPage() {
             <Link href="/shop" className="btn-dea">
               Find your emblem
             </Link>
-            <a href="#story" className="btn-dea btn-dea-outline">
+            <Link href="/about" className="btn-dea btn-dea-outline">
               Read our story
-            </a>
+            </Link>
           </div>
         </div>
         <div className="at-hero-art">
@@ -54,7 +54,7 @@ export default function AtelierPage() {
         </div>
       </section>
 
-      <section className="at-two" id="story">
+      <section className="at-two">
         <article>
           <div className="at-photo at-bench">
             <Image src={LIFESTYLE.atelier} alt="A goldsmith finishing a faceted gold emblem at the bench" fill sizes="(max-width: 900px) 100vw, 45vw" />

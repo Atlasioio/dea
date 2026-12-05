@@ -14,6 +14,7 @@ export function SiteNav({ over = false }: { over?: boolean }) {
         {over && <SoundToggle />}
         <Link href="/shop">Shop</Link>
         <Link href="/atelier">Atelier</Link>
+        <Link href="/about">About</Link>
         <BagLink />
       </nav>
     </header>

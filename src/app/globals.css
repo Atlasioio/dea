@@ -682,3 +682,38 @@ body { line-height: 1.5; }
 .atlas-card:hover .atlas-stage-veil, .atlas-card:focus-visible .atlas-stage-veil { background: rgba(244,239,231,.3); }
 .atlas-card:hover .atlas-photo > .atlas-stage-ring { transform: translateX(-50%) translateY(-4px); }
 @media (prefers-reduced-motion: reduce) { .atlas-stage-sea, .atlas-stage-veil, .atlas-stage-ring { transition: none; } }
+
+/* ---------- About: our story ---------- */
+.ab-hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(40px, 6vw, 96px); align-items: center; padding: 72px var(--edge) 104px; }
+.ab-portrait { margin: 0; max-width: 520px; justify-self: end; width: 100%; }
+.ab-letter { max-width: 680px; margin: 0 auto; padding: 32px var(--edge) 112px; box-sizing: content-box; }
+.ab-letter-body { margin-top: 22px; }
+.ab-letter-body p { margin: 0 0 1.2em; font-size: var(--t-body); line-height: var(--lh-body); color: var(--body); }
+.ab-letter-body .ab-first { font-family: var(--serif); font-size: clamp(24px, 2.4vw, 32px); line-height: 1.3; color: var(--ink); margin-bottom: 1em; }
+.ab-sign { margin: 28px 0 0; font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--ink); }
+.ab-seas { display: grid; grid-template-columns: 1fr 1fr; gap: 40px clamp(32px, 5vw, 72px); padding: 104px var(--edge); background: var(--sand); }
+.ab-seas figure { margin: 0; }
+.ab-seas figcaption { display: flex; flex-direction: column; gap: 4px; margin-top: 22px; }
+.ab-seas-note { grid-column: 1 / -1; justify-self: center; text-align: center; font-family: var(--serif); font-size: clamp(22px, 2vw, 28px) !important; line-height: 1.35 !important; color: var(--ink); max-width: 26em; }
+.ab-family { display: grid; grid-template-columns: 1fr minmax(0, 560px); gap: 24px 64px; align-items: start; padding: 112px var(--edge); }
+.ab-family-body { display: flex; flex-direction: column; gap: 22px; }
+.ab-emblems { padding: 104px var(--edge); border-top: 1px solid var(--line); }
+.ab-emblems-head { display: grid; grid-template-columns: 1fr minmax(0, 560px); gap: 24px 64px; align-items: end; }
+.ab-emblems-head em { font-style: italic; }
+.ab-rings { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px; }
+.ab-rings a { display: flex; flex-direction: column; align-items: center; gap: 12px; color: var(--body); }
+.ab-rings img { height: clamp(110px, 12vw, 170px); width: auto; filter: drop-shadow(0 12px 12px rgba(30,22,10,.22)); transition: transform 1s cubic-bezier(.2,.8,.2,1); }
+.ab-rings a:hover img { transform: translateY(-6px); }
+.ab-believe { display: grid; grid-template-columns: 1fr minmax(0, 640px); gap: 32px 64px; padding: 104px var(--edge); background: var(--sand); }
+.ab-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 32px 40px; }
+.ab-list li { display: flex; flex-direction: column; gap: 6px; padding-top: 18px; border-top: 1px solid var(--line); }
+.ab-end { display: flex; flex-direction: column; align-items: center; gap: 22px; padding: 104px var(--edge) 120px; text-align: center; }
+@media (max-width: 900px) {
+  .ab-hero, .ab-seas, .ab-family, .ab-emblems-head, .ab-believe { grid-template-columns: 1fr; }
+  .ab-hero { padding-top: 40px; padding-bottom: 72px; }
+  .ab-portrait { justify-self: center; max-width: 440px; }
+  .ab-seas, .ab-family, .ab-emblems, .ab-believe { padding-top: 72px; padding-bottom: 72px; }
+  .ab-rings { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 16px; }
+  .ab-list { grid-template-columns: 1fr; gap: 24px; }
+  .ab-letter { padding-bottom: 72px; }
+}

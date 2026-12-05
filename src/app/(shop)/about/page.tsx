@@ -1,0 +1,164 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { SITE } from "@/config/site";
+import { PAINTINGS } from "@/lib/paintings";
+
+export const metadata: Metadata = {
+  title: "Our story",
+  description:
+    "Dea began in Stockholm, with a longing for the Ionian Sea: a way to keep a place you love close, in 18k gold, beside its sea painted by hand.",
+};
+
+export default function AboutPage() {
+  const home = PAINTINGS.find((p) => p.slug === "albania")!;
+  const here = PAINTINGS.find((p) => p.slug === "sweden")!;
+
+  return (
+    <div className="about">
+      <section className="ab-hero">
+        <div className="ab-hero-copy">
+          <span className="shop-kicker">Our story</span>
+          <h1 className="at-display">
+            A way to keep
+            <br />
+            home <em>close.</em>
+          </h1>
+          <p className="at-lede">
+            Dea began with one woman, one sea, and a feeling anyone who has moved far away will know.
+          </p>
+        </div>
+        <figure className="ab-portrait">
+          <span className="frame">
+            <Image src="/about/founder.jpg" alt="Our founder on the Albanian coast, looking out over the Ionian Sea" width={1024} height={1280} sizes="(max-width: 900px) 90vw, 40vw" priority />
+          </span>
+        </figure>
+      </section>
+
+      <section className="ab-letter" aria-labelledby="ab-letter-head">
+        <span className="shop-kicker" id="ab-letter-head">From our founder</span>
+        <div className="ab-letter-body">
+          <p className="ab-first">
+            I have always been a nostalgic person. I love the sea, I love jewellery, and I love paintings: the way a
+            canvas can hold a place still, long after you have left it.
+          </p>
+          <p>
+            In my late twenties I found myself in Stockholm. It is a beautiful city, and the Baltic has its own quiet
+            light. But I missed home. Albania, the cliffs, and the Ionian below them, a turquoise you only find there.
+          </p>
+          <p>
+            I wanted a way to keep it with me. Something small I could wear every day and touch without thinking. So
+            I began with Albania’s eagle, folded in gold.
+          </p>
+          <p>
+            Then I realised I am far from the only one. So many of us carry a place inside us: where we grew up, where
+            our family is from, where we fell in love, or simply where we felt most ourselves. Dea is for all of them.
+          </p>
+        </div>
+        <p className="ab-sign">With love, from Stockholm</p>
+      </section>
+
+      <section className="ab-seas" aria-label="Two seas">
+        <figure>
+          <span className="frame frame-sm">
+            <Image src={here.image} alt={`${here.title}, painted by hand in oil`} width={1200} height={800} sizes="(max-width: 900px) 90vw, 44vw" />
+          </span>
+          <figcaption>
+            <span className="t-label">Where I live</span>
+            <span className="t-small">The Baltic Sea, Stockholm</span>
+          </figcaption>
+        </figure>
+        <figure>
+          <span className="frame frame-sm">
+            <Image src={home.image} alt={`${home.title}, painted by hand in oil`} width={1200} height={800} sizes="(max-width: 900px) 90vw, 44vw" />
+          </span>
+          <figcaption>
+            <span className="t-label">Where my heart is</span>
+            <span className="t-small">The Ionian Sea, Albania</span>
+          </figcaption>
+        </figure>
+        <p className="ab-seas-note at-body">
+          Every Dea ring lives between two places: the one you are in, and the one you carry with you.
+        </p>
+      </section>
+
+      <section className="ab-family">
+        <div>
+          <span className="shop-kicker">Painted by family</span>
+          <h2 className="at-heading">Every sea, painted by hand.</h2>
+        </div>
+        <div className="ab-family-body">
+          <p className="at-body">
+            The seas you see across Dea are not photographs. Each one is painted in oil, by hand, by our family
+            painter. From the beginning I wanted the paintings to come from family, so that every ring carries a
+            little of us with it, wherever it goes.
+          </p>
+          <div className="at-links">
+            <Link href="/atelier" className="btn-dea btn-dea-outline">
+              Visit the atelier
+            </Link>
+            <a href={SITE.painterHref} className="painting-link" target="_blank" rel="noopener">
+              More of the painter’s work
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section className="ab-emblems">
+        <div className="ab-emblems-head">
+          <h2 className="at-heading">
+            Every place has an <em>emblem.</em>
+          </h2>
+          <p className="at-body">
+            An eagle for Albania, a moose for Sweden, a dragon for China. Choose any place you feel tied to, not only
+            where you come from. We make its emblem in gold, paint its sea, and engrave a hidden line inside the band
+            that only you need to know.
+          </p>
+        </div>
+        <ul className="ab-rings" aria-label="The first collection">
+          {PAINTINGS.map((p) => (
+            <li key={p.slug}>
+              <Link href={`/emblems/${p.slug}`}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={p.ring} alt={`${p.ringName}, an 18k gold ring`} />
+                <span className="t-small">{p.country}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="ab-believe">
+        <div>
+          <span className="shop-kicker">What we believe</span>
+          <h2 className="at-heading">Small, lasting, and made for you.</h2>
+        </div>
+        <ul className="ab-list">
+          <li>
+            <span className="t-h4">Recycled 18k gold</span>
+            <span className="at-body">Every ring is made to order, never mass-produced.</span>
+          </li>
+          <li>
+            <span className="t-h4">A hidden line</span>
+            <span className="at-body">Engraved inside the band, free of charge.</span>
+          </li>
+          <li>
+            <span className="t-h4">Its legend, in its own language</span>
+            <span className="at-body">Each ring arrives with a card telling its emblem’s story.</span>
+          </li>
+          <li>
+            <span className="t-h4">Care for life</span>
+            <span className="at-body">Cleaning and care for as long as you wear it.</span>
+          </li>
+        </ul>
+      </section>
+
+      <section className="ab-end">
+        <p className="at-body">Dea begins with rings. Necklaces, earrings and more will follow.</p>
+        <Link href="/shop" className="btn-dea">
+          Find your emblem
+        </Link>
+      </section>
+    </div>
+  );
+}
