@@ -63,17 +63,20 @@ export function AtlasCollection() {
       <section className="atlas-grid" aria-label="Rings">
         {items.map((it, i) => (
           <Link key={`${it.slug}-${filter}`} href={it.href} className="atlas-card">
-            <span className="atlas-photo">
-              <Image src={it.image} alt={`${it.title}, an 18k gold ring`} fill sizes="(max-width: 700px) 50vw, (max-width: 1500px) 32vw, 24vw" priority={i < 3} />
-              {/* on hover: the ring over the painting of its sea */}
-              {it.painting && it.ring && (
-                <span className="atlas-sea" aria-hidden="true">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img className="atlas-sea-paint" src={it.painting} alt="" />
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img className="atlas-sea-ring" src={it.ring} alt="" />
-                </span>
+            <span className="atlas-photo atlas-stage">
+              {/* its own sea, blurred into a soft field of colour; it clears a little on hover */}
+              {it.painting && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img className="atlas-stage-sea" src={it.painting} alt="" aria-hidden="true" loading={i < 3 ? "eager" : "lazy"} />
               )}
+              <span className="atlas-stage-veil" aria-hidden="true" />
+              {it.ring ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img className="atlas-stage-ring" src={it.ring} alt={`${it.title}, an 18k gold ring`} />
+              ) : (
+                <Image src={it.image} alt={`${it.title}, an 18k gold ring`} fill sizes="(max-width: 700px) 50vw, 32vw" priority={i < 3} />
+              )}
+              <span className="atlas-stage-shadow" aria-hidden="true" />
             </span>
             <span className="t-h3 atlas-title">{it.title}</span>
             <span className="t-price atlas-price">{it.price}</span>
