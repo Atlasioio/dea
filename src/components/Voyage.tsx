@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
+import type React from "react";
 import { SiteNav } from "@/components/SiteNav";
 import { visit } from "@/lib/visit";
 import { SoundToggle } from "@/components/SoundToggle";
@@ -311,12 +312,12 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
 
       <div className="vy-copy" style={{ opacity: textOp, transform: `translateY(${(1 - textOp) * 12}px)` }}>
         <div className="vy-small vy-muted">
-          The {shown.sea}, {shown.coord}
+          The {shown.sea}<span className="vy-coord">, {shown.coord}</span>
         </div>
         <div className="vy-sea">
           {shown.country} <span className="vy-native">{shown.native}</span>
         </div>
-        <p className="vy-body">{shown.title}, folded in 18k gold. <span className="vy-line">{shown.line}</span></p>
+        <p className="vy-body"><span className="vy-what">{shown.title}, folded in 18k gold. </span><span className="vy-line">{shown.line}</span></p>
       </div>
 
       <h1 className="vy-head">Every place has an <em>emblem.</em></h1>
@@ -347,6 +348,8 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
               <span className="vy-bar">
                 <span style={{ width: `${k === i ? clamp(t / TURN) * 100 : 0}%` }} />
               </span>
+              {/* on phones the time until the next place runs around the selected pill's edge */}
+              <span className="vy-pill-time" aria-hidden="true" style={{ "--p": `${k === i ? clamp(t / TURN) * 100 : 0}%` } as React.CSSProperties} />
             </button>
           );
         })}

@@ -15,9 +15,10 @@ export const SITE = {
   artworkHref: "#",
   // The family painter's own site. A placeholder until it is live.
   painterHref: "#",
+  // Placeholders: put the real profile links here before launch.
   social: {
-    instagram: "",
-    tiktok: "",
+    instagram: "https://www.instagram.com/",
+    tiktok: "https://www.tiktok.com/",
     pinterest: "",
   },
 };

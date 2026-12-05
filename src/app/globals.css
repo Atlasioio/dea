@@ -720,3 +720,55 @@ body { line-height: 1.5; }
 
 .ab-hero-art { position: relative; max-width: 640px; }
 .ab-hero-ring { position: absolute; left: 50%; bottom: -14%; height: 62%; width: auto; max-width: none; transform: translateX(-50%); filter: drop-shadow(0 26px 24px rgba(30,22,10,.4)); pointer-events: none; }
+
+/* ---------- Softer buttons: rounded like the place switcher and the cards ---------- */
+.btn-dea, .btn, .vy-cta, .buybar-in { border-radius: 999px; }
+.btn-dea, .btn-primary, .vy-cta { background: #2b231c; }
+.btn-dea:hover, .btn-primary:hover, .vy-cta:hover { background: #42352a; }
+.btn-dea.btn-dea-outline { background: none; }
+.btn-dea.btn-dea-outline:hover { background: #2b231c; }
+.vy-cta-shine, .vy-cta-shine::before, .vy-cta-shine::after { border-radius: inherit; }
+.vy-cta { padding: 0 30px 0 32px; box-shadow: 0 10px 26px -12px rgba(26,20,12,.45); }
+.buybar-in { padding-left: 10px; }
+.buybar-img { border-radius: 50%; }
+
+/* ---------- Home on phones: three lines, not four, and a quieter switcher ---------- */
+.vy-pill-time { display: none; }
+@media (max-width: 759px) {
+  .vy-coord, .vy-what { display: none; }
+  .vy-line { margin-top: 6px; }
+  .vy-cta { height: 54px; white-space: nowrap; padding: 0 24px; }
+  .vy-places { background: rgba(244,239,231,.26); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); }
+  .vy-place { color: rgba(26,23,20,.72); }
+  .vy-place[aria-current] { background: rgba(251,248,242,.9); }
+  .vy-bar { display: none; }
+  .vy-place[aria-current] .vy-pill-time {
+    display: block; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none;
+    background: conic-gradient(from 0deg, rgba(43,35,28,.6) var(--p), transparent 0);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+}
+
+/* ---------- Footer: socials and letters ---------- */
+.footer-grid { grid-template-columns: 1.6fr 1fr 1fr 2fr; }
+.footer-col a { width: fit-content; }
+.footer-social { display: flex; gap: 10px; margin-top: 10px; }
+.icon-btn { display: inline-grid; place-items: center; width: 44px !important; height: 44px; border-radius: 50%; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); transition: background .3s ease, color .3s ease, box-shadow .3s ease; }
+.icon-btn:hover { background: #2b231c; color: #f7f2e9; box-shadow: inset 0 0 0 1px #2b231c; }
+.icon-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.news { margin-top: 6px; display: flex; flex-direction: column; gap: 8px; }
+.news-row { display: flex; gap: 6px; padding: 5px; border-radius: 999px; background: #fbf8f2; box-shadow: inset 0 0 0 1px var(--line); }
+.news-row input { flex: 1; min-width: 0; height: 44px; padding: 0 16px; border: none; background: none; font: inherit; font-size: 15px; color: var(--ink); }
+.news-row input:focus { outline: none; }
+.news-row:focus-within { box-shadow: inset 0 0 0 1px var(--ink); }
+.news-btn { min-height: 44px; padding: 0 22px; box-shadow: none; }
+.news-error { margin: 0; font-size: 13px; color: #8a2b1d; }
+.news-done { margin: 6px 0 0; font-family: var(--serif); font-size: 20px; }
+.footer-legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 24px; border-top: 1px solid var(--line); margin: 0 var(--edge); padding-left: 0; padding-right: 0; }
+.footer-legal a { color: var(--muted); }
+@media (max-width: 860px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px 24px; }
+  .footer-brand, .footer-news { grid-column: 1 / -1; }
+}
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

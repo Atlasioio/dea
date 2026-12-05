@@ -22,6 +22,7 @@ export async function joinWaitlist(_prev: WaitlistState, formData: FormData): Pr
   }
 
   const tags = EMBLEMS.some((g) => g.slug === emblem) ? [`emblem-${emblem}`] : [];
+  if (formData.get("list") === "newsletter") tags.push("newsletter");
 
   if (!adminConfigured()) {
     if (process.env.NODE_ENV !== "production") {
