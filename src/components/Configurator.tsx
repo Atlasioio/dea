@@ -181,7 +181,7 @@ export function Configurator({ emblem, initialForm }: { emblem: Emblem; initialF
             {METALS.map((m) => (
               <button key={m.key} className="pill" aria-pressed={metal === m.key} onClick={() => setMetal(m.key)}>
                 <span className="dot" style={{ background: `linear-gradient(135deg, ${m.swatch[0]}, ${m.swatch[1]})` }} />
-                {m.name.replace("18k ", "")}
+                {m.name.replace(/^18k (\w)/, (_, c: string) => c.toUpperCase())}
               </button>
             ))}
           </div>

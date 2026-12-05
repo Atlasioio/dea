@@ -6,7 +6,7 @@ export function ShopHeader({ active, right }: { active: "rings" | "paintings"; r
   return (
     <section className="shop-head">
       <div>
-        <span className="t-small">The first collection. Necklaces and earrings will follow.</span>
+        <span className="t-small shop-note">The first collection. Necklaces and earrings will follow.</span>
         <nav className="shop-tabs" aria-label="Shop">
           <Link href="/shop" aria-current={active === "rings" ? "page" : undefined}>
             Rings

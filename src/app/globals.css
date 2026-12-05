@@ -1173,3 +1173,9 @@ main[data-slide="left"] :is(.atlas-grid, .atlas-help, .paintings-intro, .paintin
   .buybar-btn { padding: 0 22px; }
 }
 .buybar-in { background: rgba(251,248,242,.985); }
+
+/* ---------- Polish: one flat button style, kinder line breaks, readable notes ---------- */
+.btn-dea, .btn-dea:hover, .vy-cta, .vy-cta:hover { box-shadow: none; }
+p, li, .t-body, .t-small, .muted { text-wrap: pretty; }
+h1, h2, h3, .display { text-wrap: balance; }
+.shop-note { color: rgba(26,23,20,.78); }

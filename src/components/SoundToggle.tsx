@@ -28,7 +28,7 @@ export function SoundToggle({ word = true }: { word?: boolean }) {
           <path d="M15.5 9.5l5 5M20.5 9.5l-5 5" />
         )}
       </svg>
-      {word && <span className="sound-word">{!on ? "Sound off" : playing ? "Sound on" : "Tap for sound"}</span>}
+      {word && <span className="sound-word">{!on ? "Sound off" : playing ? "Sound on" : "Play the sea"}</span>}
     </button>
   );
 }

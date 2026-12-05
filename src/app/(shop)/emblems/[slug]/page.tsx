@@ -81,17 +81,17 @@ export default async function EmblemPage({ params }: PageProps<"/emblems/[slug]"
             All rings
           </Link>
         </div>
-        <div className="emblem-row" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))" }}>
+        <div className="emblem-row" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))" }}>
           {others.map((g) => (
             <Link key={g.slug} href={`/emblems/${g.slug}`} className="emblem-card">
               <span className="plate ratio-45">
-                <Image src={g.images.origami!} alt={`${g.symbol} ring`} fill sizes="(max-width: 1000px) 33vw, 20vw" />
+                <Image src={g.images.origami!} alt={`${g.symbol} ring`} fill sizes="(max-width: 600px) 50vw, (max-width: 1000px) 33vw, 20vw" />
               </span>
               <span className="t-h4">
                 {g.title}
               </span>
               <span className="muted t-small" style={{ marginTop: -4 }}>
-                {g.country} · From {formatSek(Math.min(...Object.values(store.rings[g.slug]?.prices ?? { x: fromPrice(g) })))}
+                {g.country} · {formatSek(Math.min(...Object.values(store.rings[g.slug]?.prices ?? { x: fromPrice(g) })))}
               </span>
             </Link>
           ))}
