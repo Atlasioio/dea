@@ -171,7 +171,7 @@ export default function AboutPage() {
         <div className="ab-design-head">
           <span className="shop-kicker">How we design</span>
           <h2 className="at-heading" id="ab-design-head">
-            Elegant to wear, <em>rich up close.</em>
+            Quietly elegant, <em>rich up close.</em>
           </h2>
           <p className="at-body">
             Our taste is minimal, clean and elegant. Every ring is fine enough to wear every day, so its emblem goes
