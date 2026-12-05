@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AddedToast } from "./AddedToast";
+import { getPainting } from "@/lib/paintings";
 import { useCart } from "@/lib/cart";
 import {
   ENGRAVING_MAX,
@@ -18,7 +19,7 @@ import {
   type MetalKey,
 } from "@/lib/catalog";
 
-type View = "piece" | "sea" | "engraving";
+type View = "piece" | "hand" | "sea" | "engraving";
 
 const CHECK = (
   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -44,10 +45,12 @@ export function Configurator({ emblem, initialForm }: { emblem: Emblem; initialF
   const metalInfo = METALS.find((m) => m.key === metal)!;
   const pieceImage = emblem.images[form] ?? emblem.images.origami!;
 
+  const painting = getPainting(emblem.slug);
   const designed = METALS.find((m) => m.key === emblem.metal)!;
   const file = pieceImage.match(/ring-([a-z]+)\.jpg$/)?.[1];
   const views: { key: View; label: string; src: string; alt: string; caption: string }[] = [
     { key: "piece", label: "the ring", src: pieceImage, alt: `${emblem.title}, in ${designed.name}`, caption: `Shown in ${designed.name}` },
+    ...(file ? [{ key: "hand" as View, label: "on the hand", src: `/images/hand-${file}.jpg`, alt: `${emblem.title} worn on the ring finger`, caption: "On the hand" }] : []),
     ...(file ? [{ key: "sea" as View, label: "beside its sea", src: `/images/sea-${file}.jpg`, alt: `${emblem.title} before its painted sea`, caption: "Beside its sea" }] : []),
     { key: "engraving", label: "the engraving", src: LIFESTYLE.engraving, alt: "Hand engraving inside the band", caption: "The hidden line, inside the band" },
   ];
@@ -87,13 +90,35 @@ export function Configurator({ emblem, initialForm }: { emblem: Emblem; initialF
   return (
     <div className="pdp">
       <section className="pdp-gallery" aria-label="Images">
-        <div className="plate ratio-1">
-          <Image key={current.src} src={current.src} alt={current.alt} fill priority sizes="(max-width: 1000px) 100vw, 60vw" />
-        </div>
+        {view === "piece" && painting && file ? (
+          <div className="plate ratio-1 atlas-stage pdp-stage">
+            {/* the ring on a soft field of its own sea, as in the shop */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="atlas-stage-sea" src={painting.image} alt="" aria-hidden="true" />
+            <span className="atlas-stage-veil" aria-hidden="true" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="atlas-stage-ring" src={`/sea/emblem-${file}.png`} alt={current.alt} />
+            <span className="atlas-stage-shadow" aria-hidden="true" />
+          </div>
+        ) : (
+          <div className="plate ratio-1">
+            <Image key={current.src} src={current.src} alt={current.alt} fill priority sizes="(max-width: 1000px) 100vw, 60vw" />
+          </div>
+        )}
         <div className="pdp-thumbs">
           {views.length > 1 && views.map((v) => (
-            <button key={v.key} className="thumb" aria-pressed={view === v.key} aria-label={`Show ${v.label}`} onClick={() => setView(v.key)}>
-              <Image src={v.src} alt="" fill sizes="15vw" style={{ objectFit: "cover" }} />
+            <button key={v.key} className={v.key === "piece" ? "thumb atlas-stage" : "thumb"} aria-pressed={view === v.key} aria-label={`Show ${v.label}`} onClick={() => setView(v.key)}>
+              {v.key === "piece" && painting && file ? (
+                <>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img className="atlas-stage-sea" src={painting.image} alt="" />
+                  <span className="atlas-stage-veil" />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img className="atlas-stage-ring" src={`/sea/emblem-${file}.png`} alt="" />
+                </>
+              ) : (
+                <Image src={v.src} alt="" fill sizes="15vw" style={{ objectFit: "cover" }} />
+              )}
             </button>
           ))}
         </div>

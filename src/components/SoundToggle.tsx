@@ -14,7 +14,7 @@ export function SoundToggle({ word = true }: { word?: boolean }) {
       data-on={on || undefined}
       data-playing={(wanted && playing) || undefined}
       aria-pressed={on}
-      aria-label={on ? "Sound of the sea: on. Turn off" : "Sound of the sea: off. Turn on"}
+      aria-label={!on ? "Sound of the sea: off. Turn on" : playing ? "Sound of the sea: on. Turn off" : "Play the sound of the sea"}
       onClick={toggle}
     >
       <span className="sound-bars" aria-hidden="true">
@@ -23,7 +23,7 @@ export function SoundToggle({ word = true }: { word?: boolean }) {
         <i />
         <i />
       </span>
-      {word && <span className="sound-word">{on ? "Sound on" : "Sound off"}</span>}
+      {word && <span className="sound-word">{!on ? "Sound off" : playing ? "Sound on" : "Tap for sound"}</span>}
     </button>
   );
 }
