@@ -132,6 +132,45 @@ export default function AboutPage() {
         </ul>
       </section>
 
+      <section className="ab-design" aria-labelledby="ab-design-head">
+        <div className="ab-design-head">
+          <span className="shop-kicker">How we design</span>
+          <h2 className="at-heading" id="ab-design-head">
+            Simple to wear, <em>rich up close.</em>
+          </h2>
+          <p className="at-body">
+            Our taste is minimal and clean. Every ring is thin and light enough to wear every day, and only when you
+            look closer do you find the detail.
+          </p>
+        </div>
+        <ol className="ab-design-list">
+          <li>
+            <span className="ab-design-num">01</span>
+            <span className="t-h4">The band</span>
+            <span className="at-body">
+              Slim and simple, with a quiet texture that carries its sea: soft waves for the Ionian, hammered light for
+              the Baltic, a gentle twist for the East China Sea.
+            </span>
+          </li>
+          <li>
+            <span className="ab-design-num">02</span>
+            <span className="t-h4">The emblem</span>
+            <span className="at-body">
+              Small and calm, it carries the meaning. It rises out of the band rather than sitting on top of it, so
+              the two read as one.
+            </span>
+          </li>
+          <li>
+            <span className="ab-design-num">03</span>
+            <span className="t-h4">A touch of its sea</span>
+            <span className="at-body">
+              Where it belongs, one small stone in the colour of the water: sea glass from the Ionian, a blush of
+              Baltic dusk, a bead of jade.
+            </span>
+          </li>
+        </ol>
+      </section>
+
       <section className="ab-believe">
         <div>
           <span className="shop-kicker">What we believe</span>
