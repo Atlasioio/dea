@@ -53,6 +53,10 @@ export default function AboutPage() {
             thinking. So Dea began with Albania’s eagle, in gold.
           </p>
           <p>
+            And beside every ring, its sea, painted by hand by our family painter. Far from home, the paintings became
+            a way to stay close to family too: every Dea ring carries a thread back to the people who made it.
+          </p>
+          <p>
             And it soon became clear how many of us carry a place inside us: where we grew up, where our family is
             from, where we fell in love, or simply where we felt most ourselves. Our rings are made for every one of those places.
           </p>

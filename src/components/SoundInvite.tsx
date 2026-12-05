@@ -1,0 +1,62 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { useSound } from "@/lib/sound";
+
+const KEY = "dea.sound-invited";
+const LIFE = 9000;
+
+// The first time someone opens the home page, a small note appears under the speaker in the nav,
+// inviting them to hear the sea. Any tap starts the sound anyway; the note just says it out loud.
+// It goes once the sea is playing, after a few seconds, or when closed, and is not shown again.
+export function SoundInvite({ ready }: { ready: boolean }) {
+  const { wanted, playing, toggle } = useSound();
+  const [show, setShow] = useState(false);
+  const [pos, setPos] = useState<{ top: number; right: number } | null>(null);
+
+  useEffect(() => {
+    if (!ready || playing || !wanted) return;
+    let seen = false;
+    try {
+      seen = localStorage.getItem(KEY) === "1";
+      localStorage.setItem(KEY, "1");
+    } catch {}
+    if (seen) return;
+    const place = () => {
+      const el = document.querySelector(".site-nav .sound-toggle .sound-icon");
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      setPos({ top: r.bottom + 12, right: Math.max(12, window.innerWidth - (r.left + r.width / 2) - 22) });
+    };
+    const open = window.setTimeout(() => {
+      place();
+      setShow(true);
+    }, 300);
+    window.addEventListener("resize", place);
+    const t = window.setTimeout(() => setShow(false), LIFE + 300);
+    return () => {
+      window.removeEventListener("resize", place);
+      window.clearTimeout(open);
+      window.clearTimeout(t);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready]);
+
+  const visible = show && wanted && !playing;
+  if (!pos) return null;
+  return (
+    <div className="sound-invite" data-show={visible || undefined} style={{ top: pos.top, right: pos.right }} aria-hidden={!visible}>
+      <button type="button" className="sound-invite-btn" onClick={toggle} tabIndex={visible ? 0 : -1}>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M4 9.5h3.2L11.5 6v12l-4.3-3.5H4z" fill="currentColor" fillOpacity=".12" />
+          <path d="M14.6 9.6a3.4 3.4 0 0 1 0 4.8" />
+          <path d="M17.2 7.2a6.8 6.8 0 0 1 0 9.6" />
+        </svg>
+        Hear the sea
+      </button>
+      <button type="button" className="sound-invite-x" aria-label="Not now" onClick={() => setShow(false)} tabIndex={visible ? 0 : -1}>
+        <svg viewBox="0 0 14 14" width="11" height="11" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" /></svg>
+      </button>
+    </div>
+  );
+}

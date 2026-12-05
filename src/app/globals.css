@@ -938,3 +938,13 @@ body { line-height: 1.5; }
 /* ---------- Bag: no empty field between checkout and the footer ---------- */
 .bag-v2 { padding-bottom: 64px; }
 @media (max-width: 760px) { .bag-v2 { padding-bottom: 40px; } }
+
+/* ---------- First visit: a small note under the speaker, inviting the sound ---------- */
+.sound-invite { position: fixed; z-index: 40; display: flex; align-items: center; gap: 2px; padding: 5px 5px 5px 6px; border-radius: 999px; background: rgba(251,248,242,.94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 0 0 1px rgba(26,23,20,.08), 0 16px 34px -14px rgba(26,20,12,.4); opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity .6s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+.sound-invite[data-show] { opacity: 1; transform: none; pointer-events: auto; }
+.sound-invite::before { content: ""; position: absolute; top: -5px; right: 16px; width: 10px; height: 10px; background: inherit; transform: rotate(45deg); border-radius: 2px 0 0 0; box-shadow: -1px -1px 0 0 rgba(26,23,20,.06); }
+.sound-invite-btn { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px 0 12px; border: 0; border-radius: 999px; background: #2b231c; color: #f7f2e9; font: inherit; font-size: 14px; cursor: pointer; }
+.sound-invite-btn:hover { background: #42352a; }
+.sound-invite-x { display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer; }
+.sound-invite-x:hover { color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .sound-invite { transition: opacity .3s ease; transform: none; } }

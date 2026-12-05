@@ -6,6 +6,7 @@ import type React from "react";
 import { SiteNav } from "@/components/SiteNav";
 import { visit } from "@/lib/visit";
 import { SoundToggle } from "@/components/SoundToggle";
+import { SoundInvite } from "@/components/SoundInvite";
 import { SITE } from "@/config/site";
 import { EMBLEMS, formatSek, fromPrice } from "@/lib/catalog";
 import { SEAS, seaArt } from "@/lib/seas";
@@ -309,6 +310,7 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
       ) : (
         <SiteNav over />
       )}
+      {variant === "home" && <SoundInvite ready={intro >= INTRO} />}
 
       <div className="vy-copy" style={{ opacity: textOp, transform: `translateY(${(1 - textOp) * 12}px)` }}>
         <div className="vy-small vy-muted">
