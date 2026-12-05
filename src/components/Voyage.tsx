@@ -73,6 +73,15 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
   const [clock, setClock] = useState({ i: 0, t: 0 });
   // phones: the row of places scrolls sideways, and keeps the current place in view
   const placesRef = useRef<HTMLDivElement>(null);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  // the frame opens towards the screen edge on whichever side has more places to scroll to
+  const edges = () => {
+    const row = placesRef.current, wrap = wrapRef.current;
+    if (!row || !wrap) return;
+    const max = row.scrollWidth - row.clientWidth;
+    wrap.toggleAttribute("data-more-left", max > 2 && row.scrollLeft > 4);
+    wrap.toggleAttribute("data-more-right", max > 2 && row.scrollLeft < max - 4);
+  };
   // The first visit opens on Albania as a framed painting that grows to fill the screen.
   // The intro has its own clock, so Albania's own time only starts once it is done.
   const [intro, setIntro] = useState(0);
@@ -184,6 +193,12 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
     if (!pill) return;
     row.scrollTo({ left: pill.offsetLeft - (row.clientWidth - pill.offsetWidth) / 2, behavior: "smooth" });
   }, [selected]);
+  useEffect(() => {
+    edges();
+    window.addEventListener("resize", edges);
+    return () => window.removeEventListener("resize", edges);
+     
+  }, []);
 
   return (
     <section ref={root} className="vy" aria-label="The emblems and their seas">
@@ -349,7 +364,8 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
         )}
       </div>
 
-      <div className="vy-places" ref={placesRef} onMouseEnter={() => (hold.current = true)} onMouseLeave={() => (hold.current = false)}>
+      <div className="vy-places-wrap" ref={wrapRef}>
+      <div className="vy-places" ref={placesRef} onScroll={edges} onMouseEnter={() => (hold.current = true)} onMouseLeave={() => (hold.current = false)}>
         <div className="vy-small vy-wide vy-muted">Which is yours?</div>
         {PLACES.map((p, k) => {
           const on = k === (turn >= 0.5 ? nx : i);
@@ -366,6 +382,7 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
             </button>
           );
         })}
+      </div>
       </div>
       </div>
     </section>
