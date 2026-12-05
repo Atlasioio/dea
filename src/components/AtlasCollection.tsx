@@ -79,7 +79,7 @@ export function AtlasCollection() {
       </section>
 
       <section className="atlas-help">
-        <div>
+        <div className="atlas-help-copy">
           <h2 className="t-h2">Not sure which emblem is yours?</h2>
           <p className="t-small" style={{ margin: "8px 0 0" }}>
             A Dea advisor can help, by video or in person. Or <a href={suggest} className="painting-link">suggest a place</a> for

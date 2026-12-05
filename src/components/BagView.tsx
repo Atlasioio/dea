@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useActionState, useEffect, useRef, useState } from "react";
 import { startCheckout, type CheckoutState } from "@/app/actions/checkout";
 import { useCart } from "@/lib/cart";
-import { formatSek, getEmblem, getMetal } from "@/lib/catalog";
+import { LIFESTYLE, formatSek, getEmblem, getMetal } from "@/lib/catalog";
 import { PRINT, getPainting } from "@/lib/paintings";
 import { PaymentBadges } from "./PaymentBadges";
 
@@ -126,6 +126,19 @@ export function BagView() {
               </li>
             );
           })}
+          {items.some((x) => x.kind !== "print") && (
+            <li className="bag-row bag-included-row">
+              <div className="bag-row-img">
+                <Image src={LIFESTYLE.box} alt="The oxblood Dea box with its story card" fill sizes="112px" style={{ objectFit: "cover" }} />
+              </div>
+              <div className="bag-row-info">
+                <span className="bag-row-kicker">Included with every ring</span>
+                <h2 className="bag-row-title">The Dea box</h2>
+                <span className="bag-row-meta">Oxblood leather, with the story card of its emblem, and your hidden line engraved by hand</span>
+              </div>
+              <span className="bag-row-price bag-free">Included</span>
+            </li>
+          )}
         </ul>
 
         <div className="bag-gift">
@@ -199,7 +212,7 @@ export function BagView() {
         </form>
         <PaymentBadges />
         <p className="bag-included">
-          {TICK_DARK} Engraving, the Dea box and its story card are included. 30-day returns.
+          {TICK_DARK} Free insured delivery and 30-day returns.
         </p>
       </aside>
 

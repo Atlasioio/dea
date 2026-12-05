@@ -169,7 +169,7 @@ export const EMBLEMS: Emblem[] = [
 export const LIFESTYLE = {
   hand: "/images/hand.jpg",
   engraving: "/images/engrave.jpg",
-  box: "/images/box.jpg",
+  box: "/images/box-dea.jpg",
   atelier: "/images/atelier.jpg",
 };
 
