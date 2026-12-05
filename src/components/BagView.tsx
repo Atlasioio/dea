@@ -2,11 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useActionState } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { startCheckout, type CheckoutState } from "@/app/actions/checkout";
 import { useCart } from "@/lib/cart";
-import { formatSek, getForm, getEmblem, getMetal } from "@/lib/catalog";
+import { formatSek, getEmblem, getMetal } from "@/lib/catalog";
 import { PRINT, getPainting } from "@/lib/paintings";
+import { PaymentBadges } from "./PaymentBadges";
 
 const LANGUAGES = ["English", "Svenska", "Shqip", "中文", "日本語", "Ελληνικά", "Italiano"];
 
@@ -16,11 +17,28 @@ const TICK = (
   </svg>
 );
 
+const TICK_DARK = (
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M20 6 9 17l-5-5" stroke="#8A6A3F" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
 const initial: CheckoutState = { error: null };
 
 export function BagView() {
   const { items, gift, remove, setGift, subtotal, ready } = useCart();
   const [state, action, pending] = useActionState(startCheckout, initial);
+
+  // phones: a checkout bar stays at the bottom until the summary's own button is on screen
+  const payRef = useRef<HTMLDivElement>(null);
+  const [payVisible, setPayVisible] = useState(true);
+  useEffect(() => {
+    const el = payRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setPayVisible(e.isIntersecting || e.boundingClientRect.top < 0));
+    io.observe(el);
+    return () => io.disconnect();
+  }, [ready, items.length]);
 
   if (!ready) {
     return <div className="bag" aria-busy="true" />;
@@ -45,186 +63,157 @@ export function BagView() {
   );
 
   return (
-    <div className="bag">
+    <div className="bag bag-v2">
       <section className="bag-main">
-        <div style={{ display: "flex", alignItems: "baseline", gap: 16 }}>
-          <h1 className="t-h1">
-            Your bag
-          </h1>
+        <div className="bag-head">
+          <h1 className="t-h1">Your bag</h1>
           <span className="muted t-small">
             {items.length} {items.length === 1 ? "piece" : "pieces"}
           </span>
         </div>
 
-        <div>
+        <ul className="bag-list">
           {items.map((item) => {
             const g = getEmblem(item.emblem);
             if (!g) return null;
+            const p = getPainting(item.emblem);
             if (item.kind === "print") {
-              const p = getPainting(item.emblem);
               if (!p) return null;
               return (
-                <article key={item.id} className="bag-item">
-                  <div className="bag-thumb">
-                    <span className="frame frame-sm">
-                      <Image src={p.image} alt={`${p.title}, a painting of ${p.country}’s sea`} width={300} height={200} />
+                <li key={item.id} className="bag-row">
+                  <div className="bag-row-img bag-row-print">
+                    <span className="frame frame-xs">
+                      <Image src={p.image} alt={`${p.title}, a painting of ${p.country}’s sea`} width={240} height={160} />
                     </span>
                   </div>
-                  <div className="stack" style={{ flex: "1 1 280px", gap: 18 }}>
-                    <div style={{ display: "flex", justifyContent: "space-between", gap: 16, alignItems: "baseline" }}>
-                      <div>
-                        <span className="eyebrow">Painting · {p.country}</span>
-                        <h2 className="t-h3" style={{ margin: "8px 0 0" }}>
-                          {p.title}
-                        </h2>
-                      </div>
-                      <span className="t-price" style={{ whiteSpace: "nowrap" }}>{formatSek(item.priceSek)}</span>
-                    </div>
-                    <dl className="spec">
-                      <dt>Edition</dt>
-                      <dd>Fine-art print</dd>
-                      <dt>Size</dt>
-                      <dd>{PRINT.size}</dd>
-                      <dt>Paper</dt>
-                      <dd>{PRINT.note}</dd>
-                    </dl>
-                    <div className="t-small" style={{ display: "flex", gap: 24 }}>
-                      <button onClick={() => remove(item.id)} style={{ border: 0, background: "none", padding: 0, textDecoration: "underline", textUnderlineOffset: 4 }}>
-                        Remove
-                      </button>
+                  <div className="bag-row-info">
+                    <span className="bag-row-kicker">Signed print · {p.country}</span>
+                    <h2 className="bag-row-title">{p.title}</h2>
+                    <span className="bag-row-meta">{PRINT.size}, giclée on cotton rag</span>
+                    <div className="bag-row-actions">
+                      <button type="button" onClick={() => remove(item.id)}>Remove</button>
                     </div>
                   </div>
-                </article>
+                  <span className="bag-row-price t-price">{formatSek(item.priceSek)}</span>
+                </li>
               );
             }
-            const form = getForm(item.form);
+            const file = (g.images.origami ?? "").match(/ring-([a-z]+)\.jpg$/)?.[1];
             return (
-              <article key={item.id} className="bag-item">
-                <div className="bag-thumb plate ratio-45">
-                  <Image src={g.images[item.form] ?? g.images.origami!} alt={`${g.title}, ${form.name}`} fill sizes="200px" />
+              <li key={item.id} className="bag-row">
+                <div className="bag-row-img atlas-stage">
+                  {p && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img className="atlas-stage-sea" src={p.image} alt="" aria-hidden="true" />
+                  )}
+                  <span className="atlas-stage-veil" aria-hidden="true" />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img className="atlas-stage-ring" src={file ? `/sea/emblem-${file}.png` : g.images.origami} alt={`${g.title}, in ${getMetal(item.metal).name}`} />
                 </div>
-                <div className="stack" style={{ flex: "1 1 280px", gap: 18 }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", gap: 16, alignItems: "baseline" }}>
-                    <div>
-                      <span className="eyebrow">Ring · {g.country}</span>
-                      <h2 className="t-h3" style={{ margin: "8px 0 0" }}>
-                        {g.title}
-                      </h2>
-                    </div>
-                    <span className="t-price" style={{ whiteSpace: "nowrap" }}>{formatSek(item.priceSek)}</span>
-                  </div>
-                  <dl className="spec">
-                    <dt>Metal</dt>
-                    <dd>{getMetal(item.metal).name}</dd>
-                    <dt>Size</dt>
-                    <dd>EU {item.size}</dd>
-                    <dt>Hidden line</dt>
-                    <dd className="italic t-h4">
-                      {item.engraving ? `“${item.engraving}”` : "—"}
-                    </dd>
-                  </dl>
-                  <div className="t-small" style={{ display: "flex", gap: 24 }}>
-                    <Link href={`/emblems/${g.slug}`} style={{ textDecoration: "underline", textUnderlineOffset: 4 }}>
-                      Edit
-                    </Link>
-                    <button onClick={() => remove(item.id)} style={{ border: 0, background: "none", padding: 0, textDecoration: "underline", textUnderlineOffset: 4 }}>
-                      Remove
-                    </button>
+                <div className="bag-row-info">
+                  <span className="bag-row-kicker">Ring · {g.country}</span>
+                  <h2 className="bag-row-title">{g.title}</h2>
+                  <span className="bag-row-meta">
+                    {getMetal(item.metal).name} · Size {item.size}
+                  </span>
+                  {item.engraving && <span className="bag-row-line">“{item.engraving}”</span>}
+                  <div className="bag-row-actions">
+                    <Link href={`/emblems/${g.slug}`}>Edit</Link>
+                    <button type="button" onClick={() => remove(item.id)}>Remove</button>
                   </div>
                 </div>
-              </article>
+                <span className="bag-row-price t-price">{formatSek(item.priceSek)}</span>
+              </li>
             );
           })}
-        </div>
+        </ul>
 
-        <section className="stack" style={{ gap: 22 }}>
-          <h2 className="t-h3">
-            Make it a gift
-          </h2>
-          <button className="toggle" aria-pressed={gift.isGift} onClick={() => setGift({ ...gift, isGift: !gift.isGift })}>
+        <div className="bag-gift">
+          <button type="button" className="toggle bag-gift-toggle" aria-pressed={gift.isGift} aria-expanded={gift.isGift} onClick={() => setGift({ ...gift, isGift: !gift.isGift })}>
             <span className="box">{gift.isGift && TICK}</span>
             <span style={{ flex: 1 }}>
               <span className="t-ui" style={{ display: "block" }}>This is a gift</span>
               <span className="muted t-small" style={{ display: "block", marginTop: 2 }}>
-                Prices are hidden and we add a handwritten note.
+                No prices inside, a handwritten note
               </span>
             </span>
-            <span className="t-small">Complimentary</span>
           </button>
           {gift.isGift && (
-            <>
-              <div className="stack" style={{ gap: 12 }}>
-                <span className="label" id="lang-label">
-                  Story card language
+            <div className="bag-gift-more">
+              <label className="bag-field">
+                <span className="label">Story card language</span>
+                <span className="bag-select">
+                  <select value={gift.cardLanguage} onChange={(e) => setGift({ ...gift, cardLanguage: e.target.value })}>
+                    {LANGUAGES.map((l) => (
+                      <option key={l} value={l}>
+                        {l}
+                      </option>
+                    ))}
+                  </select>
                 </span>
-                <div role="group" aria-labelledby="lang-label" style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-                  {LANGUAGES.map((l) => (
-                    <button key={l} className="chip" aria-pressed={gift.cardLanguage === l} onClick={() => setGift({ ...gift, cardLanguage: l })}>
-                      {l}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <label className="stack" style={{ gap: 10 }}>
+              </label>
+              <label className="bag-field">
                 <span className="label">Gift message (optional)</span>
                 <textarea
                   className="note"
+                  rows={3}
                   maxLength={400}
                   value={gift.message}
                   placeholder="For where you began, and wherever you go next."
                   onChange={(e) => setGift({ ...gift, message: e.target.value })}
                 />
               </label>
-            </>
+            </div>
           )}
-        </section>
+        </div>
       </section>
 
-      <aside className="summary">
-        <h2 className="t-h3" style={{ margin: 0 }}>
-          Summary
-        </h2>
+      <aside className="summary bag-summary">
         <dl>
           <div>
             <dt>Subtotal</dt>
             <dd>{formatSek(subtotal)}</dd>
           </div>
           <div>
-            <dt>Hand engraving</dt>
-            <dd>Complimentary</dd>
-          </div>
-          <div>
-            <dt>Dea box and story card</dt>
-            <dd>Complimentary</dd>
-          </div>
-          <div>
-            <dt>Insured delivery in Sweden</dt>
-            <dd>Complimentary</dd>
+            <dt>Insured delivery</dt>
+            <dd>Free</dd>
           </div>
         </dl>
-        <hr className="rule" style={{ background: "#d3c8b8" }} />
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
+        <div className="bag-total">
           <span className="t-ui">Total, incl. VAT</span>
-          <span className="t-price t-price-lg">
-            {formatSek(subtotal)}
-          </span>
+          <span className="t-price t-price-lg">{formatSek(subtotal)}</span>
         </div>
-        <form action={action} className="stack" style={{ gap: 12 }}>
+        <form id="checkout" action={action} className="stack" style={{ gap: 12 }}>
           <input type="hidden" name="items" value={JSON.stringify(payload)} />
           <input type="hidden" name="gift" value={JSON.stringify(gift)} />
-          <button type="submit" className="btn btn-primary btn-block" disabled={pending}>
-            {pending ? "Opening checkout…" : "Checkout"}
-          </button>
+          <div ref={payRef}>
+            <button type="submit" className="btn-dea btn-block bag-pay" disabled={pending}>
+              {pending ? "Opening checkout…" : "Checkout"}
+            </button>
+          </div>
           {state.error && (
             <p className="notice notice-error" role="alert" style={{ margin: 0 }}>
               {state.error}
             </p>
           )}
         </form>
-        <span className="muted t-small" style={{ textAlign: "center" }}>
-          Klarna · Swish · Card · Apple Pay
-        </span>
+        <PaymentBadges />
+        <p className="bag-included">
+          {TICK_DARK} Engraving, the Dea box and its story card are included. 30-day returns.
+        </p>
       </aside>
+
+      <div className="bag-bar" data-show={!payVisible || undefined} aria-hidden={payVisible}>
+        <div className="bag-bar-in">
+          <div className="bag-bar-total">
+            <span className="t-small muted">Total</span>
+            <span className="t-price">{formatSek(subtotal)}</span>
+          </div>
+          <button type="submit" form="checkout" className="btn-dea bag-bar-btn" disabled={pending} tabIndex={payVisible ? -1 : 0}>
+            Checkout
+          </button>
+        </div>
+      </div>
     </div>
   );
 }
