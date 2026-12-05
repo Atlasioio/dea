@@ -1163,3 +1163,13 @@ main[data-slide="left"] :is(.atlas-grid, .atlas-help, .paintings-intro, .paintin
   .vy-place[aria-current] .vy-bar { display: block; left: 0; right: 0; bottom: 3px; height: 1px; background: rgba(26,23,20,.16); }
   .vy-place[aria-current] .vy-bar span { background: var(--ink); }
 }
+
+/* sticky bar on phones: short name and gold so nothing is cut off */
+.bb-short { display: none; }
+@media (max-width: 760px) {
+  .buybar .bb-full { display: none; }
+  .buybar .bb-short { display: inline; }
+  .buybar-in { gap: 12px; padding-left: 20px; }
+  .buybar-btn { padding: 0 22px; }
+}
+.buybar-in { background: rgba(251,248,242,.985); }

@@ -265,9 +265,15 @@ export function Configurator({ emblem, initialForm }: { emblem: Emblem; initialF
             <img src={file ? `/sea/emblem-${file}.png` : pieceImage} alt="" className="buybar-img" />
             {/* one quiet typeface: the name, then its price and gold beneath */}
             <div className="buybar-text">
-              <span className="buybar-name">{emblem.title}</span>
+              {/* phones get the short forms so nothing is cut off: "The Moose", "White gold" */}
+              <span className="buybar-name">
+                <span className="bb-full">{emblem.title}</span>
+                <span className="bb-short">{emblem.title.replace(/ of .*$/, "")}</span>
+              </span>
               <span className="buybar-meta">
-                {formatSek(price)} · {metalInfo.name}
+                {formatSek(price)} ·{" "}
+                <span className="bb-full">{metalInfo.name}</span>
+                <span className="bb-short">{metalInfo.name.replace(/^18k (\w)/, (_, c: string) => c.toUpperCase())}</span>
                 {size ? <span className="buybar-size"> · size {size}</span> : null}
               </span>
             </div>
