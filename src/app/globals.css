@@ -1144,3 +1144,22 @@ main[data-slide="left"] :is(.atlas-grid, .atlas-help, .paintings-intro, .paintin
 @media (prefers-reduced-motion: reduce) { .cs-sea img { animation: none; } .cs-sea[data-on] img { filter: none; } }
 .cs-skip { margin-top: 6px; padding: 8px 4px; font-size: 13px; letter-spacing: .04em; color: rgba(247,242,233,.72); text-decoration: underline; text-decoration-color: rgba(247,242,233,.35); text-underline-offset: 4px; transition: color .3s ease, text-decoration-color .3s ease; }
 .cs-skip:hover { color: #f7f2e9; text-decoration-color: #f7f2e9; }
+
+/* ---------- Home, calmer: no gold on the button; on phones a small brand line and plain place tabs ---------- */
+.vy-cta svg { color: currentColor; }
+.vy-cta-shine { display: none; }
+@media (max-width: 759px) {
+  .vy-head { bottom: 146px; font-family: var(--sans); font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: .18em; text-transform: uppercase; color: rgba(26,23,20,.7); }
+  .vy-head em { font-style: normal; }
+  .vy-cta { height: 50px; box-shadow: none; font-size: 15px; }
+  .vy-places-wrap::before { display: none; }
+  .vy-places-wrap .vy-places { gap: 22px; }
+  .vy-place, .vy-place[aria-current] { flex: none; height: 34px; border-radius: 0; background: none; box-shadow: none; }
+  .vy-place { color: rgba(26,23,20,.48); }
+  .vy-place[aria-current] { color: var(--ink); }
+  .vy-place-name { font-size: 13px; }
+  .vy-place[aria-current] .vy-pill-time { display: none; }
+  /* a hairline under the chosen place, filling as its time runs */
+  .vy-place[aria-current] .vy-bar { display: block; left: 0; right: 0; bottom: 3px; height: 1px; background: rgba(26,23,20,.16); }
+  .vy-place[aria-current] .vy-bar span { background: var(--ink); }
+}
