@@ -1017,3 +1017,13 @@ body { line-height: 1.5; }
 .ab-intro-art { width: var(--w0); height: calc(var(--w0) * 1.25); aspect-ratio: auto; transition: opacity .8s ease, width 1.4s cubic-bezier(.65,0,.35,1), height 1.4s cubic-bezier(.65,0,.35,1); }
 .ab-intro-frame { width: calc(var(--w0) + 56px); height: calc(var(--w0) * 1.25 + 56px); }
 .ab-intro[data-phase="grow"] .ab-intro-art, .ab-intro[data-phase="fade"] .ab-intro-art { width: 100vw; height: 100vh; }
+
+/* ---------- Shop tabs: the header stays, the collection slides in from its side ---------- */
+.inner > main[data-slide] { animation: none; }
+main[data-slide="right"] :is(.atlas-grid, .atlas-help, .paintings-intro, .paintings) { animation: tab-from-right .55s cubic-bezier(.2,.8,.2,1) both; }
+main[data-slide="left"] :is(.atlas-grid, .atlas-help, .paintings-intro, .paintings) { animation: tab-from-left .55s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes tab-from-right { from { opacity: 0; transform: translateX(48px); } to { opacity: 1; transform: none; } }
+@keyframes tab-from-left { from { opacity: 0; transform: translateX(-48px); } to { opacity: 1; transform: none; } }
+.shop-tabs a { transition: color .45s ease; }
+.inner { overflow-x: clip; }
+@media (prefers-reduced-motion: reduce) { main[data-slide] * { animation: none !important; } }
