@@ -78,7 +78,7 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
   const introRef = useRef(0);
   const intro0 = useRef(true);
   const [size, setSize] = useState({ w: 1440, h: 900 });
-  const [clock, setClock] = useState({ i: 0, t: 0 });
+  const [clock, setClock] = useState<{ i: number; t: number; to?: number; fast?: boolean }>({ i: 0, t: 0 });
   // phones: the row of places scrolls sideways, and keeps the current place in view
   const placesRef = useRef<HTMLDivElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -126,9 +126,12 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
         setIntro(INTRO);
       } else if (!still) {
         // hovering the list keeps the current place; a turn already under way still finishes
-        setClock(({ i, t }) => {
-          if (hold.current && t < TURN - 0.8) return { i, t };
-          return t + dt >= LOOP ? { i: (i + 1) % N, t: 0 } : { i, t: t + dt };
+        setClock((c) => {
+          const { i, t } = c;
+          if (!c.to && hold.current && t < TURN - 0.8) return c;
+          // a turn you asked for runs about twice as fast as the slow, timed one
+          const step = c.fast && t >= TURN ? dt * 2.1 : dt;
+          return t + step >= LOOP ? { i: c.to ?? (i + 1) % N, t: 0 } : { ...c, t: t + step };
         });
       }
       raf = requestAnimationFrame(frame);
@@ -140,7 +143,7 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
   const { w: W, h: H } = size;
   const phone = W < 760;
   const { i, t } = clock;
-  const nx = (i + 1) % N;
+  const nx = clock.to ?? (i + 1) % N;
   const here = PLACES[i], next = PLACES[nx];
 
   // turn = 0 at rest, 0..1 while the panes turn
@@ -206,6 +209,16 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
       : { href: `/emblems/${shown.slug}`, label: "Make it yours" };
 
   const selected = turn >= 0.5 ? nx : i;
+  // choosing a place turns the panes to it, a little quicker than the timed turn
+  const go = (k: number) => {
+    const still = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setClock((c) => {
+      const cur = c.t >= TURN && (c.t - TURN) / TURN_LEN >= 0.5 ? c.to ?? (c.i + 1) % N : c.i;
+      if (k === cur && c.t < TURN) return { i: c.i, t: Math.min(c.t, 1.2) };
+      if (still || c.t >= TURN) return { i: k, t: 0 };
+      return { i: c.i, t: TURN, to: k, fast: true };
+    });
+  };
   useEffect(() => {
     const row = placesRef.current;
     if (!row || row.scrollWidth <= row.clientWidth + 2) return;
@@ -390,7 +403,7 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
         {PLACES.map((p, k) => {
           const on = k === (turn >= 0.5 ? nx : i);
           return (
-            <button key={p.slug} type="button" className="vy-place" aria-current={on || undefined} onClick={() => setClock({ i: k, t: 0 })}>
+            <button key={p.slug} type="button" className="vy-place" aria-current={on || undefined} onClick={() => go(k)}>
               <span className="vy-place-name">
                 {p.country}
               </span>

@@ -983,3 +983,37 @@ body { line-height: 1.5; }
 
 .sound-invite::before { right: auto; left: var(--caret, 24px); }
 .sound-invite-btn { white-space: nowrap; }
+
+/* the shore's water moves; a mask keeps the sand still */
+.page-shore { isolation: isolate; }
+.page-shore img { position: absolute; inset: 0; }
+.page-shore .page-shore-water { filter: url(#shore-tide); -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 52%, transparent 78%); mask-image: linear-gradient(to bottom, #000 0%, #000 52%, transparent 78%); opacity: 0; animation: shore-water-in 2.4s 0.6s ease forwards; }
+@keyframes shore-water-in { to { opacity: 1; } }
+.page-shore::after { z-index: 1; }
+@media (prefers-reduced-motion: reduce) { .page-shore-water { display: none; } }
+
+/* ---------- About, first visit: the framed painting grows, then dissolves into the page ---------- */
+.ab-intro { position: fixed; inset: 0; z-index: 90; background: var(--paper, #f4efe7); display: grid; place-items: center; cursor: pointer; transition: opacity .9s ease; }
+.ab-intro[data-phase="fade"] { opacity: 0; pointer-events: none; }
+.ab-intro-art, .ab-intro-frame { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.ab-intro-art { width: min(46vw, 300px, 46vh); aspect-ratio: 4 / 5; height: auto; object-fit: cover; opacity: 0; transition: opacity .8s ease, width 1.4s cubic-bezier(.65,0,.35,1), height 1.4s cubic-bezier(.65,0,.35,1), aspect-ratio 1.4s cubic-bezier(.65,0,.35,1); }
+.ab-intro-frame { width: calc(min(46vw, 300px, 46vh) + 56px); aspect-ratio: 4 / 5; height: auto; box-sizing: border-box; border: 10px solid #3a2e24; background: #fbf8f2; box-shadow: 0 30px 60px -28px rgba(30,22,10,.45); opacity: 0; transition: opacity .7s ease; }
+.ab-intro-frame { height: calc(min(46vw, 300px, 46vh) * 1.25 + 56px); aspect-ratio: auto; }
+.ab-intro[data-phase="framed"] .ab-intro-art, .ab-intro[data-phase="grow"] .ab-intro-art, .ab-intro[data-phase="fade"] .ab-intro-art { opacity: 1; }
+.ab-intro[data-phase="framed"] .ab-intro-frame { opacity: 1; }
+.ab-intro[data-phase="grow"] .ab-intro-art, .ab-intro[data-phase="fade"] .ab-intro-art { width: 100vw; height: 100vh; aspect-ratio: auto; }
+.ab-intro[data-phase="grow"] .ab-intro-frame, .ab-intro[data-phase="fade"] .ab-intro-frame { opacity: 0; }
+
+/* ---------- Pages arrive gently; buttons answer the press ---------- */
+.inner > main { animation: page-in .55s ease both; }
+@keyframes page-in { from { opacity: 0; } to { opacity: 1; } }
+.btn-dea, .vy-cta, .icon-btn, .news-btn, .bag-bar-btn, .sound-invite-btn { transition: background .3s ease, color .3s ease, transform .18s ease, box-shadow .3s ease; }
+.btn-dea:active, .vy-cta:active, .icon-btn:active, .news-btn:active, .bag-bar-btn:active, .sound-invite-btn:active, .size:active, .pill:active, .thumb:active, .vy-place:active { transform: scale(.97); }
+.atlas-card { transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.atlas-card:active { transform: scale(.985); }
+@media (prefers-reduced-motion: reduce) { .inner > main { animation: none; } .ab-intro { display: none; } }
+
+.ab-intro { --w0: min(46vw, 300px, 46vh); }
+.ab-intro-art { width: var(--w0); height: calc(var(--w0) * 1.25); aspect-ratio: auto; transition: opacity .8s ease, width 1.4s cubic-bezier(.65,0,.35,1), height 1.4s cubic-bezier(.65,0,.35,1); }
+.ab-intro-frame { width: calc(var(--w0) + 56px); height: calc(var(--w0) * 1.25 + 56px); }
+.ab-intro[data-phase="grow"] .ab-intro-art, .ab-intro[data-phase="fade"] .ab-intro-art { width: 100vw; height: 100vh; }

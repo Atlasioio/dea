@@ -4,6 +4,7 @@ import Link from "next/link";
 import { SITE } from "@/config/site";
 import { LIFESTYLE } from "@/lib/catalog";
 import { PAINTINGS } from "@/lib/paintings";
+import { AboutIntro } from "@/components/AboutIntro";
 
 export const metadata: Metadata = {
   title: "Our story",
@@ -17,6 +18,7 @@ export default function AboutPage() {
 
   return (
     <div className="about">
+      <AboutIntro src="/about/cliffs.jpg" />
       <section className="ab-hero">
         <div className="ab-hero-copy">
           <span className="shop-kicker">Our story</span>
@@ -113,7 +115,7 @@ export default function AboutPage() {
         </div>
         <article>
           <div className="at-photo">
-            <Image src={LIFESTYLE.atelier} alt="A goldsmith finishing a small gold emblem at the bench" fill sizes="(max-width: 900px) 100vw, 45vw" />
+            <Image src="/images/bench-al.jpg" alt="A goldsmith finishing the Eagle of Albania at the bench" fill sizes="(max-width: 900px) 100vw, 45vw" />
           </div>
           <span className="t-h4">At the goldsmith’s bench</span>
           <p className="at-body">

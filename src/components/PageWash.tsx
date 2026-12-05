@@ -58,8 +58,19 @@ export function PageWash() {
   if (path === "/shop" || path.startsWith("/shop/") || path.startsWith("/bag")) {
     return (
       <div className={path.startsWith("/bag") ? "page-shore page-shore-low" : "page-shore"} aria-hidden="true">
+        {/* the water rolls gently, like the seas on the home page; the sand stays still */}
+        <svg width="0" height="0" style={{ position: "absolute" }}>
+          <filter id="shore-tide" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.005 0.03" numOctaves={2} seed={7}>
+              <animate attributeName="baseFrequency" dur="14s" values="0.005 0.03;0.006 0.037;0.005 0.03" repeatCount="indefinite" />
+            </feTurbulence>
+            <feDisplacementMap in="SourceGraphic" scale={14} xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+        </svg>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/sea/shore.jpg" alt="" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="page-shore-water" src="/sea/shore.jpg" alt="" />
       </div>
     );
   }
