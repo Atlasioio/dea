@@ -53,7 +53,6 @@ export function Footer() {
         <div className="footer-col">
           <span className="footer-head">The house</span>
           <Link href="/about">Our story</Link>
-          <Link href="/atelier">Atelier</Link>
           <a href={`mailto:${SITE.contactEmail}`}>Contact us</a>
           <a href={`mailto:${SITE.contactEmail}?subject=${encodeURIComponent("Care and repairs")}`}>Care and repairs</a>
         </div>

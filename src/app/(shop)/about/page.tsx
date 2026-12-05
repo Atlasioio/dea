@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { SITE } from "@/config/site";
+import { LIFESTYLE } from "@/lib/catalog";
 import { PAINTINGS } from "@/lib/paintings";
 
 export const metadata: Metadata = {
@@ -86,26 +87,41 @@ export default function AboutPage() {
         </p>
       </section>
 
-      <section className="ab-family">
-        <div>
-          <span className="shop-kicker">Painted by family</span>
-          <h2 className="at-heading">Every sea, painted by hand.</h2>
+      <section className="ab-twice" aria-labelledby="ab-twice-head">
+        <div className="ab-twice-head">
+          <span className="shop-kicker">Made twice, by hand</span>
+          <h2 className="at-heading" id="ab-twice-head">
+            Once in gold, once <em>in paint.</em>
+          </h2>
         </div>
-        <div className="ab-family-body">
+        <article>
+          <div className="at-photo">
+            <Image src={LIFESTYLE.atelier} alt="A goldsmith finishing a small gold emblem at the bench" fill sizes="(max-width: 900px) 100vw, 45vw" />
+          </div>
+          <span className="t-h4">At the goldsmith’s bench</span>
           <p className="at-body">
-            The seas you see across Dea are not photographs. Each one is painted in oil, by hand, by our family
-            painter. From the beginning the paintings were meant to come from family, so that every ring carries a little
-            of us with it, wherever it goes.
+            Each ring is made to order in recycled 18k gold and polished by hand. Inside the band we engrave a hidden
+            line of your choosing.
+          </p>
+        </article>
+        <article>
+          <div className="at-photo ab-easel">
+            <Image src={home.image} alt={`${home.title}, painted by hand in oil`} fill sizes="(max-width: 900px) 100vw, 45vw" />
+          </div>
+          <span className="t-h4">At the easel</span>
+          <p className="at-body">
+            Every sea on Dea is painted in oil by our family painter, so each ring carries a little of us with it,
+            wherever it goes.
           </p>
           <div className="at-links">
-            <Link href="/atelier" className="btn-dea btn-dea-outline">
-              Visit the atelier
+            <Link href="/shop/paintings" className="btn-dea btn-dea-outline">
+              Buy the paintings
             </Link>
             <a href={SITE.painterHref} className="painting-link" target="_blank" rel="noopener">
               More of the painter’s work
             </a>
           </div>
-        </div>
+        </article>
       </section>
 
       <section className="ab-emblems">
@@ -172,9 +188,12 @@ export default function AboutPage() {
       </section>
 
       <section className="ab-believe">
-        <div>
+        <div className="ab-believe-head">
           <span className="shop-kicker">What we believe</span>
           <h2 className="at-heading">Small, lasting, and made for you.</h2>
+          <div className="at-photo ab-box">
+            <Image src={LIFESTYLE.box} alt="The ring in its oxblood Dea box beside its legend card" fill sizes="(max-width: 900px) 100vw, 36vw" />
+          </div>
         </div>
         <ul className="ab-list">
           <li>
@@ -187,7 +206,7 @@ export default function AboutPage() {
           </li>
           <li>
             <span className="t-h4">Its legend, in its own language</span>
-            <span className="at-body">Each ring arrives with a card telling its emblem’s story.</span>
+            <span className="at-body">Each ring arrives in the oxblood Dea box, with a card telling its emblem’s story.</span>
           </li>
           <li>
             <span className="t-h4">Care for life</span>

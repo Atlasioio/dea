@@ -13,7 +13,6 @@ export function SiteNav({ over = false }: { over?: boolean }) {
       <nav className="site-links" aria-label="Main">
         {over && <SoundToggle />}
         <Link href="/shop">Shop</Link>
-        <Link href="/atelier">Atelier</Link>
         <Link href="/about">About</Link>
         <BagLink />
       </nav>

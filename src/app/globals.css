@@ -785,3 +785,34 @@ body { line-height: 1.5; }
   .ab-design { grid-template-columns: 1fr; padding-top: 72px; padding-bottom: 72px; }
   .ab-design-list { grid-template-columns: 1fr; gap: 24px; }
 }
+
+/* ---------- Nav: the bag as an icon ---------- */
+.bag-btn { position: relative; display: inline-grid; place-items: center; width: 40px; height: 40px; margin: -9px -9px -9px -4px; border-radius: 50%; color: inherit; transition: background .3s ease; }
+.bag-btn:hover { background: rgba(26,23,20,.06); color: inherit; }
+.bag-count { position: absolute; top: 4px; right: 2px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 999px; background: #2b231c; color: #f7f2e9; font-size: 10.5px; font-weight: 600; line-height: 17px; text-align: center; font-variant-numeric: tabular-nums; }
+
+/* ---------- About: made twice ---------- */
+.ab-twice { display: grid; grid-template-columns: 1fr 1fr; gap: 40px clamp(40px, 6vw, 96px); padding: 112px var(--edge); }
+.ab-twice-head { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 10px; }
+.ab-twice-head em { font-style: italic; }
+.ab-twice article { display: flex; flex-direction: column; gap: 12px; }
+.ab-twice .at-photo { margin-bottom: 8px; border-radius: 14px; aspect-ratio: 3 / 2; }
+.ab-easel img { object-position: 30% 50%; }
+.ab-believe-head { display: flex; flex-direction: column; gap: 10px; }
+.ab-box { margin-top: 18px; border-radius: 14px; aspect-ratio: 4 / 3; max-width: 420px; }
+@media (max-width: 900px) {
+  .ab-twice { grid-template-columns: 1fr; padding-top: 72px; padding-bottom: 72px; }
+}
+
+/* ---------- Phone: keep the price on screen next to the button ---------- */
+@media (max-width: 759px) {
+  .vy-act { gap: 12px; }
+  .vy-cta { flex: 1 1 auto; min-width: 0; padding: 0 20px; gap: 12px; }
+  .vy-price { flex: none; white-space: nowrap; }
+  .site-links { gap: 28px; }
+}
+@media (max-width: 360px) {
+  .vy-price { font-size: 14px; }
+  .site-links { gap: 20px; }
+}
+.ab-list { align-content: start; align-self: start; margin-top: 8px; }
