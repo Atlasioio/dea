@@ -174,8 +174,8 @@ export default function AboutPage() {
             Simple to wear, <em>rich up close.</em>
           </h2>
           <p className="at-body">
-            Our taste is minimal and clean. Every ring is thin and light enough to wear every day, and only when you
-            look closer do you find the detail.
+            Our taste is minimal, clean and elegant. Every ring is fine enough to wear every day, so its emblem goes
+            wherever you go. Only when you look closer do you find the detail.
           </p>
         </div>
         <ol className="ab-design-list">
