@@ -7,7 +7,7 @@ import { Configurator } from "@/components/Configurator";
 import { ConfiguratorFromUrl } from "@/components/ConfiguratorFromUrl";
 import { AddPrintButton } from "@/components/AddPrintButton";
 import { EMBLEMS, formatSek, fromPrice, getEmblem } from "@/lib/catalog";
-import { getPainting } from "@/lib/paintings";
+import { PRINT, getPainting } from "@/lib/paintings";
 
 export function generateStaticParams() {
   return EMBLEMS.map((g) => ({ slug: g.slug }));
@@ -53,12 +53,17 @@ export default async function EmblemPage({ params }: PageProps<"/emblems/[slug]"
             <p className="at-body">{emblem.story}</p>
             <hr className="rule" />
             <span className="shop-kicker">Its sea</span>
-            <p className="at-body">
-              {painting.title}, painted by hand in oil by our family painter. Hang it at home beside the ring, as a signed
-              print.
-            </p>
-            <div className="painting-buy">
-              <AddPrintButton slug={emblem.slug} />
+            <div className="print-card">
+              <span className="frame frame-xs">
+                <Image src={painting.image} alt={`${painting.title}, as a signed print`} width={240} height={160} />
+              </span>
+              <div className="print-card-copy">
+                <span className="print-card-title">{painting.title}</span>
+                <span className="t-small muted">Signed print, {PRINT.size}. Painted by hand in oil by our family painter.</span>
+              </div>
+            </div>
+            <div className="print-card-buy">
+              <AddPrintButton slug={emblem.slug} label={`Add the print · ${formatSek(PRINT.priceSek)}`} showPrice={false} />
               <Link href="/shop/paintings" className="painting-link">
                 All paintings
               </Link>
