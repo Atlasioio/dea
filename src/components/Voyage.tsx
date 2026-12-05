@@ -46,7 +46,7 @@ const Arrow = () => (
 // [x, y, size, drift (share of painting width, + is rightwards), flap phase]
 type Bird = readonly [number, number, number, number, number];
 // On phones: where in each painting the visible slice is centred, so the cliffs, Fuji or the evening star stay in view.
-const FOCUS: Record<string, number> = { al: 0.36, se: 0.43, cn: 0.38, jp: 0.66, es: 0.37, it: 0.68 };
+const FOCUS: Record<string, number> = { al: 0.44, se: 0.43, cn: 0.38, jp: 0.66, es: 0.37, it: 0.68 };
 
 const FLOCKS: Record<string, readonly Bird[]> = {
   al: [[0.7, 0.355, 0.42, -0.07, 0], [0.735, 0.37, 0.34, -0.065, 1.9], [0.69, 0.385, 0.3, -0.072, 3.3]],
