@@ -980,3 +980,6 @@ body { line-height: 1.5; }
   .vy-places-wrap[data-more-right] .vy-places { -webkit-mask-image: linear-gradient(to left, transparent, #000 40px); mask-image: linear-gradient(to left, transparent, #000 40px); }
   .vy-places-wrap[data-more-left][data-more-right] .vy-places { -webkit-mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent); }
 }
+
+.sound-invite::before { right: auto; left: var(--caret, 24px); }
+.sound-invite-btn { white-space: nowrap; }

@@ -12,7 +12,7 @@ const LIFE = 9000;
 export function SoundInvite({ ready }: { ready: boolean }) {
   const { wanted, playing, toggle } = useSound();
   const [show, setShow] = useState(false);
-  const [pos, setPos] = useState<{ top: number; right: number } | null>(null);
+  const [pos, setPos] = useState<{ top: number; left: number; caret: number } | null>(null);
 
   useEffect(() => {
     if (!ready || playing || !wanted) return;
@@ -26,7 +26,11 @@ export function SoundInvite({ ready }: { ready: boolean }) {
       const el = document.querySelector(".site-nav .sound-toggle .sound-icon");
       if (!el) return;
       const r = el.getBoundingClientRect();
-      setPos({ top: r.bottom + 12, right: Math.max(12, window.innerWidth - (r.left + r.width / 2) - 22) });
+      // the note opens to the right of the speaker, stays on screen, and its arrow points at the speaker
+      const cx = r.left + r.width / 2;
+      const width = 232;
+      const left = Math.round(Math.max(12, Math.min(cx - 34, window.innerWidth - width - 12)));
+      setPos({ top: r.bottom + 12, left, caret: Math.round(cx - left - 5) });
     };
     const open = window.setTimeout(() => {
       place();
@@ -45,7 +49,7 @@ export function SoundInvite({ ready }: { ready: boolean }) {
   const visible = show && wanted && !playing;
   if (!pos) return null;
   return (
-    <div className="sound-invite" data-show={visible || undefined} style={{ top: pos.top, right: pos.right }} aria-hidden={!visible}>
+    <div className="sound-invite" data-show={visible || undefined} style={{ top: pos.top, left: pos.left, ["--caret" as string]: `${pos.caret}px` }} aria-hidden={!visible}>
       <button type="button" className="sound-invite-btn" onClick={toggle} tabIndex={visible ? 0 : -1}>
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M4 9.5h3.2L11.5 6v12l-4.3-3.5H4z" fill="currentColor" fillOpacity=".12" />

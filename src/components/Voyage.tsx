@@ -45,6 +45,9 @@ const Arrow = () => (
 // Positions are shares of the painting; they drift a little way and mostly glide.
 // [x, y, size, drift (share of painting width, + is rightwards), flap phase]
 type Bird = readonly [number, number, number, number, number];
+// On phones: where in each painting the visible slice is centred, so the cliffs, Fuji or the evening star stay in view.
+const FOCUS: Record<string, number> = { al: 0.36, se: 0.43, cn: 0.38, jp: 0.66, es: 0.37, it: 0.68 };
+
 const FLOCKS: Record<string, readonly Bird[]> = {
   al: [[0.7, 0.355, 0.42, -0.07, 0], [0.735, 0.37, 0.34, -0.065, 1.9], [0.69, 0.385, 0.3, -0.072, 3.3]],
   es: [[0.79, 0.16, 0.4, 0.05, 0.7], [0.83, 0.185, 0.32, 0.046, 2.4]],
@@ -149,9 +152,14 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
   const sigDraw = clamp((t - 0.7) / 1.8);
   const ripple = phone ? 16 : 22;
 
-  // The painting covers the frame at 3:2.
+  // The painting covers the frame at 3:2. On a tall screen only a slice of it fits,
+  // so each painting says where that slice should be centred (0 = left edge, 1 = right edge).
   const pw = W / H > 1.5 ? W : H * 1.5, ph = pw / 1.5;
-  const px = Math.round((W - pw) / 2), py = Math.round((H - ph) / 2);
+  const xAt = (file: string) => {
+    const f = phone ? FOCUS[file] ?? 0.5 : 0.5;
+    return Math.round(Math.min(0, Math.max(W - pw, W / 2 - f * pw)));
+  };
+  const px = xAt(here.file), nxX = xAt(next.file), py = Math.round((H - ph) / 2);
   const fw = phone ? 30 : 48;
   const panes = Math.ceil(W / fw);
   const ringH = phone ? Math.min(W * 0.72, H * 0.33) : Math.max(320, Math.min(H * 0.56, 700));
@@ -173,11 +181,13 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
   const frameOp = paintIn * (1 - smooth(clamp((q - 0.32) / 0.18)));
   const ui = smooth(clamp((q - 0.78) / 0.22));
   const clipStyle = framed ? { clipPath: `inset(${clipT}px ${clipR}px ${clipB}px ${clipL}px)`, opacity: paintIn } : undefined;
-  const paintStyle = framed ? { transform: `translateY(${shiftY}px) scale(${scl})` } : undefined;
+  // while framed, the whole painting sits centred in its frame; it slides to its phone slice as it grows
+  const offX = -(px + pw / 2 - W / 2) * scl * (1 - grow);
+  const paintStyle = framed ? { transform: `translate(${offX}px, ${shiftY}px) scale(${scl})` } : undefined;
 
-  const slice = (src: string, k: number) => (
+  const slice = (src: string, k: number, x: number) => (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={src} alt="" style={{ left: px - k * fw, top: py, width: pw, height: ph }} />
+    <img src={src} alt="" style={{ left: x - k * fw, top: py, width: pw, height: ph }} />
   );
 
   const cta =
@@ -248,7 +258,7 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
           <div className="vy-panes">
             {/* what you glimpse between the panes: the next place, in shadow */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="vy-paint vy-behind" src={next.painting} alt="" style={{ left: px, top: py, width: pw, height: ph }} />
+            <img className="vy-paint vy-behind" src={next.painting} alt="" style={{ left: nxX, top: py, width: pw, height: ph }} />
             {Array.from({ length: panes }, (_, k) => {
               // a wave from left to right; each pane turns half a revolution
               const d = (k / Math.max(1, panes - 1)) * 0.46;
@@ -268,11 +278,11 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
                   }}
                 >
                   <div className="vy-face">
-                    {slice(here.painting, k)}
+                    {slice(here.painting, k, px)}
                     <span className="vy-sheen" style={{ opacity: front ? light : 0 }} />
                   </div>
                   <div className="vy-face vy-back">
-                    {slice(next.painting, k)}
+                    {slice(next.painting, k, nxX)}
                     <span className="vy-sheen" style={{ opacity: front ? 0 : light }} />
                   </div>
                 </div>
