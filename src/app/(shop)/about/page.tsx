@@ -29,12 +29,10 @@ export default function AboutPage() {
             will know.
           </p>
         </div>
-        <figure className="ab-portrait ab-hero-art">
+        <figure className="ab-portrait">
           <span className="frame">
-            <Image src={home.image} alt={`${home.title}, painted by hand in oil`} width={1200} height={800} sizes="(max-width: 900px) 90vw, 46vw" priority />
+            <Image src="/about/cliffs.jpg" alt="A woman sitting on the cliffs above the Ionian Sea, looking out across the water, painted in oil" width={1024} height={1280} sizes="(max-width: 900px) 90vw, 40vw" priority />
           </span>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="ab-hero-ring" src={home.ring} alt={`${home.ringName}, an 18k gold ring`} />
         </figure>
       </section>
 
