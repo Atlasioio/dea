@@ -55,6 +55,10 @@ export default function AboutPage() {
             And it soon became clear how many of us carry a place inside us: where we grew up, where our family is
             from, where we fell in love, or simply where we felt most ourselves. Dea is for all of them.
           </p>
+          <p className="ab-carry">
+            This way you will always carry it with you: your home, your family, or simply a feeling you never want to
+            lose.
+          </p>
         </div>
       </section>
 
