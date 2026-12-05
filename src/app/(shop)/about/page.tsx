@@ -25,37 +25,39 @@ export default function AboutPage() {
             home <em>close.</em>
           </h1>
           <p className="at-lede">
-            Dea began with one woman, one sea, and a feeling anyone who has moved far away will know.
+            Dea began in Stockholm, with a longing for a sea far away, and a feeling anyone who has moved from home
+            will know.
           </p>
         </div>
-        <figure className="ab-portrait">
+        <figure className="ab-portrait ab-hero-art">
           <span className="frame">
-            <Image src="/about/founder.jpg" alt="Our founder on the Albanian coast, looking out over the Ionian Sea" width={1024} height={1280} sizes="(max-width: 900px) 90vw, 40vw" priority />
+            <Image src={home.image} alt={`${home.title}, painted by hand in oil`} width={1200} height={800} sizes="(max-width: 900px) 90vw, 46vw" priority />
           </span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="ab-hero-ring" src={home.ring} alt={`${home.ringName}, an 18k gold ring`} />
         </figure>
       </section>
 
       <section className="ab-letter" aria-labelledby="ab-letter-head">
-        <span className="shop-kicker" id="ab-letter-head">From our founder</span>
+        <span className="shop-kicker" id="ab-letter-head">How Dea began</span>
         <div className="ab-letter-body">
           <p className="ab-first">
-            I have always been a nostalgic person. I love the sea, I love jewellery, and I love paintings: the way a
-            canvas can hold a place still, long after you have left it.
+            Dea was born from nostalgia: a love of the sea, of jewellery, and of paintings that hold a place still,
+            long after you have left it.
           </p>
           <p>
-            In my late twenties I found myself in Stockholm. It is a beautiful city, and the Baltic has its own quiet
-            light. But I missed home. Albania, the cliffs, and the Ionian below them, a turquoise you only find there.
+            It began in Stockholm. A beautiful city, with the quiet light of the Baltic. But home was somewhere else:
+            Albania, its cliffs, and the Ionian below them, a turquoise you only find there.
           </p>
           <p>
-            I wanted a way to keep it with me. Something small I could wear every day and touch without thinking. So
-            I began with Albania’s eagle, folded in gold.
+            The wish was simple. A way to keep that place close: something small to wear every day and touch without
+            thinking. So Dea began with Albania’s eagle, folded in gold.
           </p>
           <p>
-            Then I realised I am far from the only one. So many of us carry a place inside us: where we grew up, where
-            our family is from, where we fell in love, or simply where we felt most ourselves. Dea is for all of them.
+            And it soon became clear how many of us carry a place inside us: where we grew up, where our family is
+            from, where we fell in love, or simply where we felt most ourselves. Dea is for all of them.
           </p>
         </div>
-        <p className="ab-sign">With love, from Stockholm</p>
       </section>
 
       <section className="ab-seas" aria-label="Two seas">
@@ -64,7 +66,7 @@ export default function AboutPage() {
             <Image src={here.image} alt={`${here.title}, painted by hand in oil`} width={1200} height={800} sizes="(max-width: 900px) 90vw, 44vw" />
           </span>
           <figcaption>
-            <span className="t-label">Where I live</span>
+            <span className="t-label">Where we live</span>
             <span className="t-small">The Baltic Sea, Stockholm</span>
           </figcaption>
         </figure>
@@ -73,7 +75,7 @@ export default function AboutPage() {
             <Image src={home.image} alt={`${home.title}, painted by hand in oil`} width={1200} height={800} sizes="(max-width: 900px) 90vw, 44vw" />
           </span>
           <figcaption>
-            <span className="t-label">Where my heart is</span>
+            <span className="t-label">Where it began</span>
             <span className="t-small">The Ionian Sea, Albania</span>
           </figcaption>
         </figure>
@@ -90,8 +92,8 @@ export default function AboutPage() {
         <div className="ab-family-body">
           <p className="at-body">
             The seas you see across Dea are not photographs. Each one is painted in oil, by hand, by our family
-            painter. From the beginning I wanted the paintings to come from family, so that every ring carries a
-            little of us with it, wherever it goes.
+            painter. From the beginning the paintings were meant to come from family, so that every ring carries a little
+            of us with it, wherever it goes.
           </p>
           <div className="at-links">
             <Link href="/atelier" className="btn-dea btn-dea-outline">

@@ -717,3 +717,7 @@ body { line-height: 1.5; }
   .ab-list { grid-template-columns: 1fr; gap: 24px; }
   .ab-letter { padding-bottom: 72px; }
 }
+
+.ab-hero-art { position: relative; max-width: 640px; }
+.ab-hero-ring { position: absolute; left: 50%; bottom: -14%; height: 62%; width: auto; max-width: none; transform: translateX(-50%); filter: drop-shadow(0 26px 24px rgba(30,22,10,.4)); pointer-events: none; }
+.ab-hero { padding-bottom: 140px; }
