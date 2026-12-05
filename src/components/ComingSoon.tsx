@@ -120,6 +120,11 @@ export function ComingSoon() {
                   {SITE.social.instagram ? "Follow along on Instagram" : "Write to us"}
                 </a>
               )}
+              {/* a quiet way past the curtain: /preview lets this browser see the whole site */}
+              { }
+              <a className="cs-skip" href="/preview">
+                Enter the site
+              </a>
             </div>
           </div>
 
