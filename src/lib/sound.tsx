@@ -12,6 +12,8 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState } f
 const SRC = "/sea/sea-ambience-v2.mp3";
 const HOME = 0.5;
 const INNER = 0.22;
+// full sound by the sea itself: the home page and the coming-soon page
+const loud = (p: string) => p === "/" || p === "/coming-soon";
 const UNLOCK = ["pointerdown", "keydown", "touchend", "click"] as const;
 
 type Sound = { wanted: boolean; playing: boolean; toggle: () => void };
@@ -25,7 +27,7 @@ export function SoundProvider({ children }: { children: React.ReactNode }) {
   const wantedRef = useRef(true);
   const [wanted, setWanted] = useState(true);
   const [playing, setPlaying] = useState(false);
-  const level = useRef(path === "/" ? HOME : INNER);
+  const level = useRef(loud(path) ? HOME : INNER);
 
   const ramp = useCallback((to: number, ms: number, done?: () => void) => {
     const a = audio.current;
@@ -82,7 +84,7 @@ export function SoundProvider({ children }: { children: React.ReactNode }) {
 
   // louder by the sea on the home page, softer while shopping
   useEffect(() => {
-    level.current = path === "/" ? HOME : INNER;
+    level.current = loud(path) ? HOME : INNER;
     if (playing) ramp(level.current, 1200);
   }, [path, playing, ramp]);
 
