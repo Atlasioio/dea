@@ -736,6 +736,8 @@ body { line-height: 1.5; }
 .vy-pill-time { display: none; }
 @media (max-width: 759px) {
   .vy-coord, .vy-what { display: none; }
+  /* on phones the sea name goes too: the painting already shows it, and the top stays calm */
+  .vy-copy > .vy-small { display: none; }
   .vy-line { margin-top: 6px; }
   .vy-cta { height: 54px; white-space: nowrap; padding: 0 24px; }
   .vy-places { background: rgba(244,239,231,.26); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); }
