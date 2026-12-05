@@ -119,7 +119,7 @@ export default function AboutPage() {
           </div>
           <span className="t-h4">At the goldsmith’s bench</span>
           <p className="at-body">
-            Each ring is made to order in recycled 18k gold and polished by hand. Inside the band we engrave a hidden
+            Each ring is made in recycled 18k gold and polished by hand. Inside the band we engrave a hidden
             line of your choosing.
           </p>
         </article>
@@ -217,7 +217,7 @@ export default function AboutPage() {
         <ul className="ab-list">
           <li>
             <span className="t-h4">Recycled 18k gold</span>
-            <span className="at-body">Every ring is made to order, never mass-produced.</span>
+            <span className="at-body">Every ring is finished by hand, never mass-produced.</span>
           </li>
           <li>
             <span className="t-h4">A hidden line</span>

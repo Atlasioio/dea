@@ -1,27 +1,18 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { SHOPIFY_PRINT_VARIANT, SHOPIFY_VARIANTS } from "@/config/shopify-variants";
-import { ENGRAVING_MAX, FORMS, METALS, SIZES, getEmblem, type FormKey, type MetalKey } from "@/lib/catalog";
+import { METALS, SIZES, getEmblem, type MetalKey } from "@/lib/catalog";
 import { getPainting } from "@/lib/paintings";
-import { createCheckout, shopifyConfigured, type CartLineInput } from "@/lib/shopify";
+import { UnavailableError, commerce, type CheckoutLine } from "@/lib/commerce";
 
-export type CheckoutState = { error: string | null };
+// What the bag shows after pressing Checkout, when it can't go straight to payment.
+export type CheckoutState =
+  | { status: "idle" }
+  | { status: "offline" } // no shop system connected yet: offer to order by email or hear when it opens
+  | { status: "error"; message: string };
 
-type IncomingItem = {
-  kind?: "ring" | "print";
-  emblem: string;
-  form: FormKey;
-  metal: MetalKey;
-  size: string;
-  engraving: string;
-};
-
-type IncomingGift = { isGift: boolean; cardLanguage: string; message: string };
-
-function clean(text: unknown, max: number) {
-  return typeof text === "string" ? text.trim().slice(0, max) : "";
-}
+type IncomingItem = { kind?: "ring" | "print"; emblem: string; metal: MetalKey; size: string; engraving: string };
+type IncomingGift = { isGift?: boolean; cardLanguage?: string; message?: string };
 
 export async function startCheckout(_prev: CheckoutState, formData: FormData): Promise<CheckoutState> {
   let items: IncomingItem[];
@@ -30,67 +21,38 @@ export async function startCheckout(_prev: CheckoutState, formData: FormData): P
     items = JSON.parse(String(formData.get("items") ?? "[]"));
     gift = JSON.parse(String(formData.get("gift") ?? "{}"));
   } catch {
-    return { error: "We couldn’t read your bag. Please refresh and try again." };
+    return { status: "error", message: "We couldn’t read your bag. Please refresh the page and try again." };
   }
+  if (!Array.isArray(items) || items.length === 0) return { status: "error", message: "Your bag is empty." };
 
-  if (!Array.isArray(items) || items.length === 0) {
-    return { error: "Your bag is empty." };
-  }
-
-  if (!shopifyConfigured()) {
-    return {
-      error:
-        "Checkout isn’t connected yet. Add your Shopify store details to .env.local (see the README) to take real orders.",
-    };
-  }
-
-  const lines: CartLineInput[] = [];
-  for (const item of items) {
-    if (item.kind === "print") {
-      const painting = getPainting(item.emblem);
-      if (!painting) {
-        return { error: "One of the pieces in your bag is no longer available. Please remove it and try again." };
-      }
-      if (!SHOPIFY_PRINT_VARIANT) {
-        return { error: "Painting prints aren’t linked to Shopify yet (see src/config/shopify-variants.ts)." };
-      }
-      lines.push({ merchandiseId: SHOPIFY_PRINT_VARIANT, quantity: 1, attributes: [{ key: "Painting", value: `${painting.title}, ${painting.country}` }] });
-      continue;
+  const lines: CheckoutLine[] = [];
+  for (const i of items) {
+    if (i.kind === "print") {
+      if (!getPainting(i.emblem)) return gone();
+      lines.push({ kind: "print", slug: i.emblem });
+    } else {
+      if (!getEmblem(i.emblem) || !METALS.some((m) => m.key === i.metal) || !SIZES.includes(i.size)) return gone();
+      lines.push({ kind: "ring", slug: i.emblem, metal: i.metal, size: i.size, engraving: String(i.engraving ?? "") });
     }
-    const emblem = getEmblem(item.emblem);
-    const formOk = FORMS.some((f) => f.key === item.form);
-    const metalOk = METALS.some((m) => m.key === item.metal);
-    if (!emblem || !formOk || !metalOk || !SIZES.includes(item.size) || !emblem.images[item.form]) {
-      return { error: "One of the pieces in your bag is no longer available. Please remove it and try again." };
-    }
-    const merchandiseId = SHOPIFY_VARIANTS[`${item.form}:${item.metal}`];
-    if (!merchandiseId) {
-      return { error: `The ${item.form} ring in this gold isn’t linked to Shopify yet (see src/config/shopify-variants.ts).` };
-    }
-    const attributes = [
-      { key: "Country", value: emblem.country },
-      { key: "Emblem", value: emblem.title },
-      { key: "Size (EU)", value: item.size },
-    ];
-    const engraving = clean(item.engraving, ENGRAVING_MAX);
-    if (engraving) attributes.push({ key: "Hidden line", value: engraving });
-    lines.push({ merchandiseId, quantity: 1, attributes });
   }
 
-  const cartAttributes = gift?.isGift
-    ? [
-        { key: "Gift", value: "Yes" },
-        { key: "Story card language", value: clean(gift.cardLanguage, 40) || "English" },
-      ]
-    : [];
+  const shop = commerce();
+  if (!shop.canCheckout) {
+    if (process.env.NODE_ENV !== "production") console.info("[checkout] No shop connected yet. See SHOP-SETUP.md to connect Shopify.");
+    return { status: "offline" };
+  }
 
-  let checkoutUrl: string;
+  let url: string;
   try {
-    checkoutUrl = await createCheckout(lines, cartAttributes, gift?.isGift ? clean(gift.message, 400) : undefined);
+    url = await shop.checkout(lines, { isGift: Boolean(gift?.isGift), cardLanguage: String(gift?.cardLanguage ?? ""), message: String(gift?.message ?? "") });
   } catch (err) {
-    console.error("Shopify checkout failed", err);
-    return { error: "We couldn’t start checkout just now. Please try again in a moment." };
+    if (err instanceof UnavailableError) return gone();
+    console.error("[checkout] failed", err);
+    return { status: "error", message: "We couldn’t open checkout just now. Please try again in a moment." };
   }
+  redirect(url);
+}
 
-  redirect(checkoutUrl);
+function gone(): CheckoutState {
+  return { status: "error", message: "One of the pieces in your bag can’t be ordered right now. Please remove it and try again." };
 }

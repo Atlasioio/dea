@@ -5,10 +5,10 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AddedToast } from "./AddedToast";
 import { getPainting } from "@/lib/paintings";
+import { usePrices } from "@/lib/store-context";
 import { useCart } from "@/lib/cart";
 import {
   ENGRAVING_MAX,
-  FORMS,
   EMBLEMS,
   LIFESTYLE,
   METALS,
@@ -33,6 +33,7 @@ export function Configurator({ emblem, initialForm }: { emblem: Emblem; initialF
   // every place has one signature ring for now; the old ?form= links still land here
   void initialForm;
   const form: FormKey = "origami";
+  const prices = usePrices();
   const [metal, setMetal] = useState<MetalKey>(emblem.metal);
   const [size, setSize] = useState<string | null>(null);
   const [engraving, setEngraving] = useState("");
@@ -41,11 +42,11 @@ export function Configurator({ emblem, initialForm }: { emblem: Emblem; initialF
   const [toast, setToast] = useState(0);
   const closeToast = useCallback(() => setToast(0), []);
 
-  const formInfo = FORMS.find((f) => f.key === form)!;
   const metalInfo = METALS.find((m) => m.key === metal)!;
   const pieceImage = emblem.images[form] ?? emblem.images.origami!;
 
   const painting = getPainting(emblem.slug);
+  const price = prices.ring(emblem.slug, metal);
   const designed = METALS.find((m) => m.key === emblem.metal)!;
   const file = pieceImage.match(/ring-([a-z]+)\.jpg$/)?.[1];
   const views: { key: View; label: string; src: string; alt: string; caption: string }[] = [
@@ -83,7 +84,7 @@ export function Configurator({ emblem, initialForm }: { emblem: Emblem; initialF
       sizeRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
-    add({ emblem: emblem.slug, form, metal, size, engraving: engraving.trim(), priceSek: formInfo.priceSek });
+    add({ emblem: emblem.slug, form, metal, size, engraving: engraving.trim(), priceSek: price });
     setToast((n) => n + 1);
   }
 
@@ -134,9 +135,9 @@ export function Configurator({ emblem, initialForm }: { emblem: Emblem; initialF
             Hand-finished in {metalInfo.name}
           </p>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", paddingTop: 6 }}>
-            <span className="t-price t-price-lg">{formatSek(formInfo.priceSek)}</span>
+            <span className="t-price t-price-lg">{formatSek(price)}</span>
             <span className="muted t-small">
-              Made to order · incl. VAT
+              Ready to ship · incl. VAT
             </span>
           </div>
         </div>
@@ -266,7 +267,7 @@ export function Configurator({ emblem, initialForm }: { emblem: Emblem; initialF
             <div className="buybar-text">
               <span className="buybar-name">{emblem.title}</span>
               <span className="buybar-meta">
-                {formatSek(formInfo.priceSek)} · {metalInfo.name}
+                {formatSek(price)} · {metalInfo.name}
                 {size ? <span className="buybar-size"> · size {size}</span> : null}
               </span>
             </div>

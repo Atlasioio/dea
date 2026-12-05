@@ -63,7 +63,7 @@ export function Footer() {
         </div>
       </div>
       <div className="footer-legal">
-        <span>© Dea. Made to order in 18k gold.</span>
+        <span>© Dea. Recycled 18k gold.</span>
         <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>
       </div>
     </footer>

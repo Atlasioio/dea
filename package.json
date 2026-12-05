@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "shop:setup": "node --experimental-strip-types --no-warnings --import ./scripts/ts-resolve.mjs scripts/shop-setup.mts"
   },
   "dependencies": {
     "@fontsource/bodoni-moda": "^5.3.0",

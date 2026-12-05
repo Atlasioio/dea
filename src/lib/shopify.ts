@@ -10,6 +10,7 @@ export function shopifyConfigured() {
 
 type GraphQLResponse<T> = { data?: T; errors?: { message: string }[] };
 
+// Always a fresh request. Product and price reads are cached one level up, in getStore().
 export async function storefront<T>(query: string, variables: Record<string, unknown>): Promise<T> {
   if (!domain || !token) throw new Error("Shopify is not configured");
 

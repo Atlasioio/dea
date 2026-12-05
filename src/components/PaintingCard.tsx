@@ -3,10 +3,12 @@ import Link from "next/link";
 import { SITE } from "@/config/site";
 import { AddPrintButton } from "./AddPrintButton";
 import { formatSek } from "@/lib/catalog";
-import { PRINT, type Painting } from "@/lib/paintings";
+import { getStore } from "@/lib/commerce";
+import { type Painting } from "@/lib/paintings";
 
 // One painting, framed, with its print to buy and a way to learn about the original.
-export function PaintingCard({ painting, priority = false }: { painting: Painting; priority?: boolean }) {
+export async function PaintingCard({ painting, priority = false }: { painting: Painting; priority?: boolean }) {
+  const printPrice = (await getStore()).print.price;
   const enquire = `mailto:${SITE.contactEmail}?subject=${encodeURIComponent(`The original: ${painting.title}`)}`;
 
   return (
@@ -24,7 +26,7 @@ export function PaintingCard({ painting, priority = false }: { painting: Paintin
             </Link>
           </p>
         </div>
-        <span className="t-price">{formatSek(PRINT.priceSek)}</span>
+        <span className="t-price">{formatSek(printPrice)}</span>
       </div>
       <div className="painting-buy">
         <AddPrintButton slug={painting.slug} showPrice={false} />

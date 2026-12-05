@@ -7,8 +7,9 @@ import { SiteNav } from "@/components/SiteNav";
 import { visit } from "@/lib/visit";
 import { SoundToggle } from "@/components/SoundToggle";
 import { SoundInvite } from "@/components/SoundInvite";
+import { usePrices } from "@/lib/store-context";
 import { SITE } from "@/config/site";
-import { EMBLEMS, formatSek, fromPrice } from "@/lib/catalog";
+import { EMBLEMS, formatSek } from "@/lib/catalog";
 import { SEAS, seaArt } from "@/lib/seas";
 
 // Each place rests for a while: the painted sea, its water moving, gulls crossing.
@@ -26,7 +27,6 @@ const PLACES = EMBLEMS.filter((e) => SEAS[e.slug]).map((e) => {
     ...s,
     ...seaArt(s.file),
     title: `The ${animal.charAt(0).toUpperCase()}${animal.slice(1)} of ${e.country}`,
-    price: `From ${formatSek(fromPrice(e))}`,
   };
 });
 const N = PLACES.length;
@@ -78,6 +78,7 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
   const introRef = useRef(0);
   const intro0 = useRef(true);
   const [size, setSize] = useState({ w: 1440, h: 900 });
+  const prices = usePrices();
   const [clock, setClock] = useState<{ i: number; t: number; to?: number; fast?: boolean }>({ i: 0, t: 0 });
   // phones: the row of places scrolls sideways, and keeps the current place in view
   const placesRef = useRef<HTMLDivElement>(null);
@@ -384,15 +385,15 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
       <h1 className="vy-head">Every place has an <em>emblem.</em></h1>
 
       <div className="vy-act">
-        <Link href={cta.href} className="vy-cta" aria-label={variant === "soon" ? undefined : `Make it yours: ${shown.title}, ${shown.price.toLowerCase()}`}>
+        <Link href={cta.href} className="vy-cta" aria-label={variant === "soon" ? undefined : `Make it yours: ${shown.title}, from ${formatSek(prices.from(shown.slug))}`}>
           {/* a gold sheen crosses the button each time a new ring arrives */}
           <span key={`${shown.slug}-${ui > 0.99 ? 1 : 0}`} className="vy-cta-shine" aria-hidden="true" />
           <span className="vy-cta-label">{cta.label}</span> <Arrow />
         </Link>
         {variant !== "soon" && (
           <span className="vy-price" style={{ opacity: textOp }}>
-            {shown.price}
-            <span className="vy-price-note">18k gold, made to order</span>
+            From {formatSek(prices.from(shown.slug))}
+            <span className="vy-price-note">Recycled 18k gold</span>
           </span>
         )}
       </div>

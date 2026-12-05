@@ -8,6 +8,7 @@ import { ConfiguratorFromUrl } from "@/components/ConfiguratorFromUrl";
 import { AddPrintButton } from "@/components/AddPrintButton";
 import { EMBLEMS, formatSek, fromPrice, getEmblem } from "@/lib/catalog";
 import { PRINT, getPainting } from "@/lib/paintings";
+import { getStore } from "@/lib/commerce";
 
 export function generateStaticParams() {
   return EMBLEMS.map((g) => ({ slug: g.slug }));
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }: PageProps<"/emblems/[slug]">)
   const { slug } = await params;
   const g = getEmblem(slug);
   if (!g) return {};
-  return { title: g.title, description: `${g.symbol} of ${g.country}, made to order in 18k gold. ${g.story}` };
+  return { title: g.title, description: `${g.symbol} of ${g.country}, in recycled 18k gold. ${g.story}` };
 }
 
 export default async function EmblemPage({ params }: PageProps<"/emblems/[slug]">) {
@@ -26,6 +27,7 @@ export default async function EmblemPage({ params }: PageProps<"/emblems/[slug]"
   if (!emblem) notFound();
 
   const others = EMBLEMS.filter((g) => g.slug !== emblem.slug);
+  const store = await getStore();
   const painting = getPainting(emblem.slug);
 
   return (
@@ -63,7 +65,7 @@ export default async function EmblemPage({ params }: PageProps<"/emblems/[slug]"
               </div>
             </div>
             <div className="print-card-buy">
-              <AddPrintButton slug={emblem.slug} label={`Add the print · ${formatSek(PRINT.priceSek)}`} showPrice={false} />
+              <AddPrintButton slug={emblem.slug} label={`Add the print · ${formatSek(store.print.price)}`} showPrice={false} />
               <Link href="/shop/paintings" className="painting-link">
                 All paintings
               </Link>
@@ -89,7 +91,7 @@ export default async function EmblemPage({ params }: PageProps<"/emblems/[slug]"
                 {g.title}
               </span>
               <span className="muted t-small" style={{ marginTop: -4 }}>
-                {g.country} · From {formatSek(fromPrice(g))}
+                {g.country} · From {formatSek(Math.min(...Object.values(store.rings[g.slug]?.prices ?? { x: fromPrice(g) })))}
               </span>
             </Link>
           ))}

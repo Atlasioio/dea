@@ -11,7 +11,7 @@ npm install
 npm run dev        # http://localhost:3000
 ```
 
-The site works without Shopify. Checkout shows a "not connected" message until you add your store details.
+The site works without Shopify. Until it is connected, Checkout tells visitors the online checkout opens soon and offers to order by email.
 
 ## Pages
 
@@ -37,25 +37,19 @@ To turn it on, create an Admin API token with the `write_customers` scope (in th
 
 The launch line, contact email and social links live in `src/config/site.ts`. Leave a social link empty to hide it.
 
-## Prices
+## Prices and the shop
 
-| Form | Price (SEK, incl. VAT) |
-| --- | --- |
-| Silhouette | 7 900 |
-| Origami | 12 500 |
-| Flow | 19 500 |
+Every ring is 12 500 kr in any gold, and a signed print is 1 900 kr. Engraving, the Dea box and delivery in Sweden are included. Every piece is always available.
 
-All three golds cost the same. Engraving, the Dea box and delivery in Sweden are included. Shopify's price is the one customers pay, so keep `catalog.ts` in sync with Shopify. Review prices when the gold price moves.
+Once Shopify is connected, **Shopify's prices are the ones the site shows and customers pay**, so change prices in the Shopify admin. Without Shopify, the site uses the built-in prices in `catalog.ts` and `paintings.ts`.
 
-## Connect Shopify
+How it fits together:
 
-1. **Create the products.** In Shopify admin, add three products: **Origami**, **Silhouette** and **Flow**. Give each one a `Metal` option with the values *Yellow gold*, *Rose gold* and *White gold*, and set the prices above. Country, size and engraving don't need their own variants. They travel with each order as line-item properties (`Country`, `Emblem`, `Size (EU)`, `Hidden line`), and gift choices travel as order attributes plus the order note.
-2. **Get a Storefront token.** Go to Settings → Apps and sales channels → Develop apps. Create an app, enable the Storefront API scopes `unauthenticated_write_checkouts` and `unauthenticated_read_product_listings`, install it, and copy the Storefront access token.
-3. **Add your environment variables.** Copy `.env.example` to `.env.local` and fill in `SHOPIFY_STORE_DOMAIN` and `SHOPIFY_STOREFRONT_ACCESS_TOKEN`.
-4. **Link the variants.** Paste each variant's ID into `src/config/shopify-variants.ts`. The variant's admin URL ends in `/variants/123…`, which becomes `gid://shopify/ProductVariant/123…`.
-5. **Turn on payments.** Enable Klarna and Swish in Shopify Payments (or a payment app), and set Sweden as your market with SEK.
+- `src/lib/commerce/` is the one place the site talks to a shop. `local.ts` is the built-in catalogue, `shopify.ts` is Shopify. A different shop later means one new file here.
+- `npm run shop:setup` creates every ring (each gold × size), the prints, prices and photos in Shopify.
+- At checkout the bag goes to Shopify's secure checkout, with the hidden line, gift choices and gift message attached to the order.
 
-When a customer presses Checkout, the bag is sent to Shopify (`cartCreate`) and they're redirected to Shopify's secure checkout. The order confirmation page is Shopify's, so style it in the Shopify admin.
+**To connect Shopify, follow [SHOP-SETUP.md](SHOP-SETUP.md).**
 
 ## Images
 

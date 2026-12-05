@@ -1,7 +1,7 @@
 "use server";
 
 import { EMBLEMS } from "@/lib/catalog";
-import { addToWaitlist, adminConfigured } from "@/lib/shopify-admin";
+import { commerce } from "@/lib/commerce";
 
 export type WaitlistState =
   | { status: "idle" }
@@ -24,19 +24,20 @@ export async function joinWaitlist(_prev: WaitlistState, formData: FormData): Pr
   const tags = EMBLEMS.some((g) => g.slug === emblem) ? [`emblem-${emblem}`] : [];
   if (formData.get("list") === "newsletter") tags.push("newsletter");
 
-  if (!adminConfigured()) {
+  const shop = commerce();
+  if (!shop.canSubscribe) {
     if (process.env.NODE_ENV !== "production") {
-      console.info("[waitlist] Shopify not configured; would add", email, tags);
+      console.info("[newsletter] No shop connected yet; would save", email, tags);
       return { status: "done", returning: false };
     }
-    return { status: "error", message: "The waitlist isn’t open just yet. Please try again shortly.", email };
+    return { status: "error", message: "Our letters open soon. Please try again in a little while.", email };
   }
 
   try {
-    const outcome = await addToWaitlist(email, tags);
+    const outcome = await shop.subscribe(email, tags);
     return { status: "done", returning: outcome === "exists" };
   } catch (err) {
-    console.error("[waitlist] Shopify error", err);
+    console.error("[newsletter] couldn’t save sign-up", err);
     return { status: "error", message: "Something went wrong on our side. Please try again in a moment.", email };
   }
 }

@@ -8,6 +8,7 @@ import { useCart } from "@/lib/cart";
 import { LIFESTYLE, formatSek, getEmblem, getMetal } from "@/lib/catalog";
 import { PRINT, getPainting } from "@/lib/paintings";
 import { PaymentBadges } from "./PaymentBadges";
+import { CheckoutSoon } from "./CheckoutSoon";
 
 const LANGUAGES = ["English", "Svenska", "Shqip", "中文", "日本語", "Ελληνικά", "Italiano"];
 
@@ -23,7 +24,7 @@ const TICK_DARK = (
   </svg>
 );
 
-const initial: CheckoutState = { error: null };
+const initial: CheckoutState = { status: "idle" };
 
 export function BagView() {
   const { items, gift, remove, setGift, subtotal, ready } = useCart();
@@ -204,13 +205,13 @@ export function BagView() {
               {pending ? "Opening checkout…" : "Checkout"}
             </button>
           </div>
-          {state.error && (
+          {state.status === "error" && (
             <p className="notice notice-error" role="alert" style={{ margin: 0 }}>
-              {state.error}
+              {state.message}
             </p>
           )}
         </form>
-        <PaymentBadges />
+        {state.status === "offline" ? <CheckoutSoon items={items} subtotal={subtotal} /> : <PaymentBadges />}
         <p className="bag-included">
           {TICK_DARK} Free insured delivery and 30-day returns.
         </p>

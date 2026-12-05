@@ -1068,3 +1068,14 @@ main[data-slide="left"] :is(.atlas-grid, .atlas-help, .paintings-intro, .paintin
 @media (min-width: 761px) { .buybar-in { padding-left: 8px; } .buybar .buybar-name { font-size: 16px; } .buybar .buybar-meta { font-size: 14px; } }
 @media (max-width: 760px) { .buybar-img { display: none; } .buybar .buybar-meta { display: block !important; } }
 @media (max-width: 760px) { .buybar-size { display: none; } }
+
+/* ---------- Bag: before the online shop opens ---------- */
+.soon { display: flex; flex-direction: column; gap: 12px; padding: 18px; border-radius: 16px; background: rgba(251,248,242,.85); box-shadow: inset 0 0 0 1px var(--line); animation: page-in .5s ease both; }
+.soon-title { margin: 0; font-family: var(--serif); font-size: 22px; line-height: 1.2; color: var(--ink); }
+.soon-text { margin: 0; font-size: 14px; line-height: 1.5; color: var(--body); }
+.soon .btn-dea-outline { min-height: 48px; }
+.soon-link { align-self: center; border: 0; background: none; padding: 4px 0; font: inherit; font-size: 14px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.soon { min-width: 0; max-width: 100%; box-sizing: border-box; }
+.soon .news, .soon .news-row { min-width: 0; width: 100%; }
+.soon .news-row input { min-width: 0; flex: 1 1 auto; width: 100%; }
+.soon .news-btn { flex: none; }

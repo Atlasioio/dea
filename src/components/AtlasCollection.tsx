@@ -1,5 +1,7 @@
 "use client";
 
+import { usePrices } from "@/lib/store-context";
+
 import Image from "next/image";
 import Link from "next/link";
 import { SITE } from "@/config/site";
@@ -17,6 +19,7 @@ const nameOf = (symbolShort: string, country: string) => {
 // The rings in the shop: a grid of emblems with their place, price and a way to buy,
 // a form filter, and a closing card that invites the next place.
 export function AtlasCollection() {
+  const prices = usePrices();
   // one ring per place for now, so there is no form filter
   const filter: Filter = "all";
 
@@ -35,7 +38,7 @@ export function AtlasCollection() {
       place: `${e.city} · ${e.coord}`,
       forms: forms.map((f) => f.name).join(", "),
       // the price of the form the card opens, so it matches the ring page
-      price: formatSek(FORMS.find((f) => f.key === form)!.priceSek),
+      price: formatSek(prices.ring(e.slug, e.metal)),
       ring: SEAS[e.slug] ? seaArt(SEAS[e.slug].file).ring : undefined,
     };
   });

@@ -5,12 +5,14 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useCart } from "@/lib/cart";
 import { formatSek, type Emblem } from "@/lib/catalog";
+import { usePrices } from "@/lib/store-context";
 import { PRINT, getPainting } from "@/lib/paintings";
 
 const LIFE = 10000; // ms before it leaves on its own (paused while hovered or focused)
 
 // Shown after a ring goes in the bag: a confirmation, and the painting of the same sea as a print.
 export function AddedToast({ emblem, ringName, onClose }: { emblem: Emblem; ringName: string; onClose: () => void }) {
+  const printPrice = usePrices().print;
   const { items, add } = useCart();
   const painting = getPainting(emblem.slug);
   const hasPrint = items.some((i) => i.kind === "print" && i.emblem === emblem.slug);
@@ -83,11 +85,11 @@ export function AddedToast({ emblem, ringName, onClose }: { emblem: Emblem; ring
             type="button"
             className="btn-dea toast-btn"
             onClick={() => {
-              add({ kind: "print", emblem: emblem.slug, priceSek: PRINT.priceSek });
+              add({ kind: "print", emblem: emblem.slug, priceSek: printPrice });
               setPrintAdded(true);
             }}
           >
-            Add the print · {formatSek(PRINT.priceSek)}
+            Add the print · {formatSek(printPrice)}
           </button>
         ) : (
           <Link href="/bag" className="btn-dea toast-btn">

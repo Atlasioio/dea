@@ -6,6 +6,8 @@ import "@fontsource/inter-tight/500.css";
 import "./globals.css";
 import { CartProvider } from "@/lib/cart";
 import { SoundProvider } from "@/lib/sound";
+import { StoreProvider } from "@/lib/store-context";
+import { getStore } from "@/lib/commerce";
 
 export const metadata: Metadata = {
   title: { default: "Dea — Every place has an emblem", template: "%s · Dea" },
@@ -18,16 +20,18 @@ export const metadata: Metadata = {
 // turns that off while the Voyage is open (Voyage hands it back when you leave).
 const startAtTop = `(function(){try{if(location.pathname!=="/"||location.hash)return;var h=history;h.scrollRestoration="manual";scrollTo(0,0);addEventListener("load",function(){scrollTo(0,0)},{once:true})}catch(e){}})();`;
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
       <head>
         <script dangerouslySetInnerHTML={{ __html: startAtTop }} />
       </head>
       <body>
-        <CartProvider>
-          <SoundProvider>{children}</SoundProvider>
-        </CartProvider>
+        <StoreProvider store={await getStore()}>
+          <CartProvider>
+            <SoundProvider>{children}</SoundProvider>
+          </CartProvider>
+        </StoreProvider>
       </body>
     </html>
   );
