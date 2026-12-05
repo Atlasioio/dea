@@ -12,9 +12,17 @@ export const metadata: Metadata = {
     "Fine jewellery in 18k gold. Choose an emblem, its form and a hidden line engraved inside.",
 };
 
+// The Voyage always opens at the very top, so its intro plays from the start.
+// Browsers restore the old scroll position on refresh; this runs before the first paint,
+// turns that off while the Voyage is open (Voyage hands it back when you leave).
+const startAtTop = `(function(){try{if(location.pathname!=="/"||location.hash)return;var h=history;h.scrollRestoration="manual";scrollTo(0,0);addEventListener("load",function(){scrollTo(0,0)},{once:true})}catch(e){}})();`;
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: startAtTop }} />
+      </head>
       <body>
         <CartProvider>{children}</CartProvider>
       </body>

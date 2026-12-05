@@ -74,6 +74,13 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
   const [intro, setIntro] = useState(0);
   const uid = useId().replace(/:/g, "");
 
+  // Keep the Voyage at the top on refresh; give scroll memory back to the browser on other pages.
+  useEffect(() => {
+    if (variant !== "home") return;
+    try { history.scrollRestoration = "manual"; } catch {}
+    return () => { try { history.scrollRestoration = "auto"; } catch {} };
+  }, [variant]);
+
   useEffect(() => {
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     // plays on every load of the home page; coming back to it from another page skips it
