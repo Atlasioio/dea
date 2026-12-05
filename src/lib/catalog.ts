@@ -1,4 +1,4 @@
-// The Dea catalogue: the emblems, three forms, three golds.
+// The Dea catalogue: the emblems, each a signature ring, in three golds.
 // Display prices live here. Shopify is the source of truth at checkout,
 // so keep these in sync with the variant prices in your Shopify admin.
 
@@ -33,10 +33,14 @@ export type Emblem = {
   storyTitle: string;
   story: string;
   images: Partial<Record<FormKey, string>>;
+  // The ring as designed: its gold, its band and its touch of the sea.
+  metal: MetalKey;
+  band: string;
+  stone?: string;
 };
 
 export const FORMS: Form[] = [
-  { key: "origami", name: "Origami", note: "Folded facets", priceSek: 12500 },
+  { key: "origami", name: "Signature", note: "The emblem on a fine textured band", priceSek: 12500 },
   { key: "silhouette", name: "Silhouette", note: "Flat, finely engraved", priceSek: 7900 },
   { key: "flow", name: "Flow", note: "Becomes the band", priceSek: 19500 },
 ];
@@ -65,11 +69,10 @@ export const EMBLEMS: Emblem[] = [
     storyTitle: "Why the eagle?",
     story:
       "Albanians call their homeland Shqipëria, a name popularly tied to shqiponjë, the eagle. The double-headed eagle has stood for the country for centuries, on old banners and on today’s flag.",
-    images: {
-      origami: "/images/emblem-al.jpg",
-      silhouette: "/images/al-sil-leather.jpg",
-      flow: "/images/al-flow-leather.jpg",
-    },
+    images: { origami: "/images/ring-al.jpg" },
+    metal: "yellow",
+    band: "A wave band, like the Ionian below",
+    stone: "A drop of Ionian sea glass",
   },
   {
     slug: "sweden",
@@ -84,7 +87,10 @@ export const EMBLEMS: Emblem[] = [
     storyTitle: "Why the moose?",
     story:
       "Sweden has no official national animal, yet everyone knows its quiet king of the forest. The älg is calm, strong and never far from home.",
-    images: { origami: "/images/emblem-se.jpg", silhouette: "/images/se-sil-leather.jpg" },
+    images: { origami: "/images/ring-se.jpg" },
+    metal: "white",
+    band: "A hammered band, like light on still water",
+    stone: "A blush-pink inlay, like the Baltic dusk",
   },
   {
     slug: "china",
@@ -99,7 +105,10 @@ export const EMBLEMS: Emblem[] = [
     storyTitle: "Why the dragon?",
     story:
       "In Chinese tradition the lóng brings rain, strength and good fortune. It is often shown chasing a flaming pearl, the wisdom it never stops seeking.",
-    images: { origami: "/images/emblem-cn.jpg", flow: "/images/cn-flow-leather.jpg" },
+    images: { origami: "/images/ring-cn.jpg" },
+    metal: "yellow",
+    band: "Two fine wires, gently twisted",
+    stone: "A bead of celadon jade",
   },
   {
     slug: "japan",
@@ -110,11 +119,14 @@ export const EMBLEMS: Emblem[] = [
     symbolShort: "the crane",
     city: "Tokyo",
     coord: "35.68° N, 139.69° E",
-    caption: "A thousand years of luck, folded in gold.",
+    caption: "A thousand cranes, a thousand years of luck.",
     storyTitle: "Why the crane?",
     story:
       "In Japan the tsuru stands for long life and good fortune. Folding a thousand paper cranes is said to grant a single wish.",
-    images: { origami: "/images/emblem-jp.jpg", silhouette: "/images/jp-sil-leather.jpg" },
+    images: { origami: "/images/ring-jp.jpg" },
+    metal: "rose",
+    band: "A faceted band, like folded paper",
+    stone: "An Akoya pearl, the rising sun",
   },
   {
     slug: "spain",
@@ -129,7 +141,10 @@ export const EMBLEMS: Emblem[] = [
     storyTitle: "Why the lynx?",
     story:
       "The Iberian lynx lives nowhere else on earth. Once down to fewer than a hundred, it has slowly returned to Spain’s hills and pine forests: a quiet emblem of wild Spain, and of the things worth keeping.",
-    images: { origami: "/images/emblem-es.jpg" },
+    images: { origami: "/images/ring-es.jpg" },
+    metal: "yellow",
+    band: "A fine rope band",
+    stone: "A bead of lapis, the Mediterranean blue",
   },
   {
     slug: "italy",
@@ -144,7 +159,10 @@ export const EMBLEMS: Emblem[] = [
     storyTitle: "Why the star?",
     story:
       "Italy’s oldest national symbol is not an animal but a star. The Stella d’Italia goes back to ancient Greece, when Venus, the evening star in the west, came to stand for the Italian peninsula. Today it sits at the heart of the emblem of Italy.",
-    images: { origami: "/images/emblem-it.jpg" },
+    images: { origami: "/images/ring-it.jpg" },
+    metal: "yellow",
+    band: "A diamond-cut band that glitters like the evening sea",
+    stone: "A small diamond, the evening star",
   },
 ];
 

@@ -87,12 +87,21 @@ export function AddedToast({ emblem, ringName, onClose }: { emblem: Emblem; ring
               setPrintAdded(true);
             }}
           >
-            Add the print, {formatSek(PRINT.priceSek)}
+            Add the print · {formatSek(PRINT.priceSek)}
           </button>
-        ) : null}
-        <Link href="/bag" className="btn-dea btn-dea-outline toast-btn">
-          View bag
-        </Link>
+        ) : (
+          <Link href="/bag" className="btn-dea toast-btn">
+            View bag
+          </Link>
+        )}
+        {painting && !hasPrint && !printAdded && (
+          <Link href="/bag" className="icon-btn toast-bag" aria-label="View bag">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" aria-hidden="true">
+              <path d="M5.5 8.5h13l-1 11.5h-11z" />
+              <path d="M9 8.5V7a3 3 0 0 1 6 0v1.5" strokeLinecap="round" />
+            </svg>
+          </Link>
+        )}
       </div>
       <span className="toast-timer" style={{ animationPlayState: paused || leaving ? "paused" : "running", animationDuration: `${LIFE}ms` }} />
     </div>

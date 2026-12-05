@@ -114,8 +114,6 @@ export function BagView() {
                     <span className="t-price" style={{ whiteSpace: "nowrap" }}>{formatSek(item.priceSek)}</span>
                   </div>
                   <dl className="spec">
-                    <dt>Form</dt>
-                    <dd>{form.name}</dd>
                     <dt>Metal</dt>
                     <dd>{getMetal(item.metal).name}</dd>
                     <dt>Size</dt>
@@ -126,7 +124,7 @@ export function BagView() {
                     </dd>
                   </dl>
                   <div className="t-small" style={{ display: "flex", gap: 24 }}>
-                    <Link href={`/emblems/${g.slug}?form=${item.form}`} style={{ textDecoration: "underline", textUnderlineOffset: 4 }}>
+                    <Link href={`/emblems/${g.slug}`} style={{ textDecoration: "underline", textUnderlineOffset: 4 }}>
                       Edit
                     </Link>
                     <button onClick={() => remove(item.id)} style={{ border: 0, background: "none", padding: 0, textDecoration: "underline", textUnderlineOffset: 4 }}>

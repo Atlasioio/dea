@@ -823,7 +823,7 @@ body { line-height: 1.5; }
 .site-nav:not(.site-nav-over) .sound-toggle { height: 40px; width: 28px; justify-content: center; }
 
 /* ---------- About: the word ---------- */
-.ab-word { max-width: 680px; margin: 0 auto; padding: 24px var(--edge) 72px; box-sizing: content-box; border-bottom: 1px solid var(--line); margin-bottom: 72px; }
+.ab-word { max-width: 680px; margin: 0 auto; padding: 104px var(--edge) 8px; box-sizing: content-box; }
 .ab-word-entry { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; margin: 0; }
 .ab-word-term { font-family: var(--serif); font-size: clamp(56px, 6vw, 84px); line-height: 1; }
 .ab-word-say { font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--muted); }
@@ -831,4 +831,21 @@ body { line-height: 1.5; }
 .ab-word-def { margin: 18px 0 0; font-family: var(--serif); font-style: italic; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.2; }
 .ab-word-note { margin-top: 16px; }
 .ab-word-note em { font-style: italic; }
-@media (max-width: 900px) { .ab-word { padding-bottom: 56px; margin-bottom: 56px; } }
+@media (max-width: 900px) { .ab-word { padding-top: 72px; } }
+
+/* ring page: what the ring is made of */
+.ring-spec { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.ring-spec li { position: relative; padding-left: 16px; font-size: var(--t-body); line-height: 1.5; color: var(--body); }
+.ring-spec li::before { content: ""; position: absolute; left: 0; top: .7em; width: 6px; height: 1px; background: var(--muted); }
+.pdp-thumbs { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; max-width: 75%; }
+.ab-word + .ab-twice { padding-top: 72px; }
+.ab-word-note { margin-top: 20px; }
+
+/* the added-to-bag card: rounded like the rest, print button on its own line, bag as an icon */
+.toast { border-radius: 22px; padding: 18px 18px 18px; }
+.toast-offer .frame-xs { border-radius: 2px; }
+.toast-actions { align-items: center; }
+.toast-btn { flex: 1; min-width: 0; white-space: nowrap; }
+.toast-bag { flex: none; width: 46px !important; height: 46px; }
+/* ring page: soft corners on the pictures */
+.pdp-gallery .plate, .pdp .thumb, .pdp .choice .img { border-radius: 14px; overflow: hidden; }

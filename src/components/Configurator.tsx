@@ -18,7 +18,7 @@ import {
   type MetalKey,
 } from "@/lib/catalog";
 
-type View = "piece" | "hand" | "engraving" | "box";
+type View = "piece" | "sea" | "engraving";
 
 const CHECK = (
   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -29,9 +29,10 @@ const CHECK = (
 export function Configurator({ emblem, initialForm }: { emblem: Emblem; initialForm?: string }) {
   const { add } = useCart();
 
-  const startForm = FORMS.find((f) => f.key === initialForm && emblem.images[f.key])?.key ?? "origami";
-  const [form, setForm] = useState<FormKey>(startForm);
-  const [metal, setMetal] = useState<MetalKey>("yellow");
+  // every place has one signature ring for now; the old ?form= links still land here
+  void initialForm;
+  const form: FormKey = "origami";
+  const [metal, setMetal] = useState<MetalKey>(emblem.metal);
   const [size, setSize] = useState<string | null>(null);
   const [engraving, setEngraving] = useState("");
   const [view, setView] = useState<View>("piece");
@@ -43,11 +44,12 @@ export function Configurator({ emblem, initialForm }: { emblem: Emblem; initialF
   const metalInfo = METALS.find((m) => m.key === metal)!;
   const pieceImage = emblem.images[form] ?? emblem.images.origami!;
 
+  const designed = METALS.find((m) => m.key === emblem.metal)!;
+  const file = pieceImage.match(/ring-([a-z]+)\.jpg$/)?.[1];
   const views: { key: View; label: string; src: string; alt: string; caption: string }[] = [
-    { key: "piece", label: "the piece", src: pieceImage, alt: `${emblem.title}, ${formInfo.name.toLowerCase()} form`, caption: "Shown in 18k yellow gold" },
-    { key: "hand", label: "on the hand", src: LIFESTYLE.hand, alt: "A Dea ring worn on a hand", caption: "Worn on the ring finger" },
+    { key: "piece", label: "the ring", src: pieceImage, alt: `${emblem.title}, in ${designed.name}`, caption: `Shown in ${designed.name}` },
+    ...(file ? [{ key: "sea" as View, label: "beside its sea", src: `/images/sea-${file}.jpg`, alt: `${emblem.title} before its painted sea`, caption: "Beside its sea" }] : []),
     { key: "engraving", label: "the engraving", src: LIFESTYLE.engraving, alt: "Hand engraving inside the band", caption: "The hidden line, inside the band" },
-    { key: "box", label: "the box", src: LIFESTYLE.box, alt: "A ring in the Dea box", caption: "Delivered in the Dea box" },
   ];
   const current = views.find((v) => v.key === view)!;
 
@@ -89,7 +91,7 @@ export function Configurator({ emblem, initialForm }: { emblem: Emblem; initialF
           <Image key={current.src} src={current.src} alt={current.alt} fill priority sizes="(max-width: 1000px) 100vw, 60vw" />
         </div>
         <div className="pdp-thumbs">
-          {views.map((v) => (
+          {views.length > 1 && views.map((v) => (
             <button key={v.key} className="thumb" aria-pressed={view === v.key} aria-label={`Show ${v.label}`} onClick={() => setView(v.key)}>
               <Image src={v.src} alt="" fill sizes="15vw" style={{ objectFit: "cover" }} />
             </button>
@@ -104,7 +106,7 @@ export function Configurator({ emblem, initialForm }: { emblem: Emblem; initialF
             {emblem.title}
           </h1>
           <p className="italic muted t-h4" style={{ margin: 0 }}>
-            {formInfo.name} ring, hand-finished in {metalInfo.name}
+            Hand-finished in {metalInfo.name}
           </p>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", paddingTop: 6 }}>
             <span className="t-price t-price-lg">{formatSek(formInfo.priceSek)}</span>
@@ -135,38 +137,13 @@ export function Configurator({ emblem, initialForm }: { emblem: Emblem; initialF
           </div>
         </div>
 
-        <div className="stack" style={{ gap: 14 }}>
-          <div className="opt-head">
-            <span className="label">Form</span>
-            <span className="val">{formInfo.name}</span>
-          </div>
-          <div className="swatch-grid" style={{ gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 12 }}>
-            {FORMS.map((f) => {
-              const img = emblem.images[f.key];
-              return (
-                <button
-                  key={f.key}
-                  className="choice"
-                  aria-pressed={form === f.key}
-                  disabled={!img}
-                  onClick={() => {
-                    setForm(f.key);
-                    setView("piece");
-                  }}
-                >
-                  <span className="img">
-                    <Image src={img ?? emblem.images.origami!} alt="" fill sizes="140px" style={{ objectFit: "cover" }} />
-                  </span>
-                  <span className="t-h4">
-                    {f.name}
-                  </span>
-                  <span className="muted t-small">
-                    {img ? `${f.note} · ${formatSek(f.priceSek)}` : "Coming soon"}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+        <div className="stack" style={{ gap: 8 }}>
+          <span className="label">The ring</span>
+          <ul className="ring-spec">
+            <li>{emblem.band}</li>
+            {emblem.stone && <li>{emblem.stone}</li>}
+            <li>{emblem.symbol} rises out of the band, small and calm</li>
+          </ul>
         </div>
 
         <div className="stack" style={{ gap: 14 }}>
@@ -182,9 +159,9 @@ export function Configurator({ emblem, initialForm }: { emblem: Emblem; initialF
               </button>
             ))}
           </div>
-          {metal !== "yellow" && (
+          {metal !== emblem.metal && (
             <span className="muted t-small">
-              Photos show yellow gold. Your piece is made in {metalInfo.name}.
+              Photos show {designed.name}. Yours is made in {metalInfo.name}.
             </span>
           )}
         </div>
@@ -263,7 +240,7 @@ export function Configurator({ emblem, initialForm }: { emblem: Emblem; initialF
             <div className="buybar-text">
               <span className="buybar-name">{emblem.title}</span>
               <span className="buybar-meta">
-                {formInfo.name}, {metalInfo.name}
+                {metalInfo.name}
                 {size ? `, size ${size}` : ""}
               </span>
             </div>
@@ -278,7 +255,7 @@ export function Configurator({ emblem, initialForm }: { emblem: Emblem; initialF
         <AddedToast
           key={toast}
           emblem={emblem}
-          ringName={`${emblem.title}, ${formInfo.name.toLowerCase()} in ${metalInfo.name}, size ${size}`}
+          ringName={`${emblem.title}, in ${metalInfo.name}, size ${size}`}
           onClose={closeToast}
         />
       )}

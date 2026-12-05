@@ -37,20 +37,6 @@ export default function AboutPage() {
         </figure>
       </section>
 
-      <section className="ab-word" aria-labelledby="ab-word-head">
-        <p className="ab-word-entry">
-          <span className="ab-word-term" id="ab-word-head">Dea</span>
-          <span className="ab-word-say">/ˈde.a/</span>
-          <span className="ab-word-kind">Latin, noun</span>
-        </p>
-        <p className="ab-word-def">Goddess.</p>
-        <p className="at-body ab-word-note">
-          The feminine of <em>deus</em>, from an old root meaning <em>shining</em>, <em>of the sky</em>. The Romans
-          gave the name to the goddesses of their rivers, their harvests and their homes. Bona Dea, the Good Goddess,
-          was honoured by women alone. And on Roman tombs, <em>dea</em> was carved for the women who were loved most.
-        </p>
-      </section>
-
       <section className="ab-letter" aria-labelledby="ab-letter-head">
         <span className="shop-kicker" id="ab-letter-head">How Dea began</span>
         <div className="ab-letter-body">
@@ -64,7 +50,7 @@ export default function AboutPage() {
           </p>
           <p>
             The wish was simple. A way to keep that place close: something small to wear every day and touch without
-            thinking. So Dea began with Albania’s eagle, folded in gold.
+            thinking. So Dea began with Albania’s eagle, in gold.
           </p>
           <p>
             And it soon became clear how many of us carry a place inside us: where we grew up, where our family is
@@ -98,6 +84,19 @@ export default function AboutPage() {
         </figure>
         <p className="ab-seas-note at-body">
           Every Dea ring lives between two places: the one you are in, and the one you carry with you.
+        </p>
+      </section>
+
+      <section className="ab-word" aria-labelledby="ab-word-head">
+        <p className="ab-word-entry">
+          <span className="ab-word-term" id="ab-word-head">Dea</span>
+          <span className="ab-word-say">/ˈde.a/</span>
+          <span className="ab-word-kind">Latin, noun</span>
+        </p>
+        <p className="at-body ab-word-note">
+          The feminine of <em>deus</em>, from an old root meaning <em>shining</em>, <em>of the sky</em>. The Romans
+          gave the name to the goddesses of their rivers, their harvests and their homes. Bona Dea, the Good Goddess,
+          was honoured by women alone. And on Roman tombs, <em>dea</em> was carved for the women who were loved most.
         </p>
       </section>
 

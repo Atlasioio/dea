@@ -317,7 +317,7 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
         <div className="vy-sea">
           {shown.country} <span className="vy-native">{shown.native}</span>
         </div>
-        <p className="vy-body"><span className="vy-what">{shown.title}, folded in 18k gold. </span><span className="vy-line">{shown.line}</span></p>
+        <p className="vy-body"><span className="vy-what">{shown.title}, in 18k gold. </span><span className="vy-line">{shown.line}</span></p>
       </div>
 
       <h1 className="vy-head">Every place has an <em>emblem.</em></h1>
