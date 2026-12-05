@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BagLink } from "./BagLink";
+import { NavLink } from "./NavLink";
 import { SoundToggle } from "./SoundToggle";
 
 // The one navigation bar on every page. On the home page it floats over the painting;
@@ -12,8 +13,8 @@ export function SiteNav({ over = false }: { over?: boolean }) {
       </Link>
       <nav className="site-links" aria-label="Main">
         <SoundToggle word={over} />
-        <Link href="/shop">Shop</Link>
-        <Link href="/about">About</Link>
+        <NavLink href="/shop">Shop</NavLink>
+        <NavLink href="/about">About</NavLink>
         <BagLink />
       </nav>
     </header>

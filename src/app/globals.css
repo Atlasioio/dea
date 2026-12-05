@@ -924,3 +924,17 @@ body { line-height: 1.5; }
 @keyframes sound-invite { 0%, 100% { opacity: .6; } 50% { opacity: 1; } }
 .site-nav:not(.site-nav-over) .sound-toggle { width: 36px; }
 @media (prefers-reduced-motion: reduce) { .sound-wave, .sound-toggle .sound-icon { animation: none !important; } }
+
+/* ---------- Nav: no gold over the paintings; the open page gets a quiet underline ---------- */
+.site-links a:hover, .site-mark:hover, .sound-toggle:hover, .site-links a:active, .sound-toggle:active { color: inherit; }
+@media (hover: hover) {
+  .site-links a:hover, .site-mark:hover, .sound-toggle:hover { color: inherit; opacity: .62; }
+}
+.site-links a, .site-mark, .sound-toggle { transition: opacity .25s ease, color .4s ease; -webkit-tap-highlight-color: transparent; }
+.nav-link { position: relative; }
+.nav-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: -5px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+.nav-link[aria-current="page"]::after { transform: scaleX(1); }
+
+/* ---------- Bag: no empty field between checkout and the footer ---------- */
+.bag-v2 { padding-bottom: 64px; }
+@media (max-width: 760px) { .bag-v2 { padding-bottom: 40px; } }
