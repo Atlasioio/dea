@@ -816,3 +816,8 @@ body { line-height: 1.5; }
   .site-links { gap: 20px; }
 }
 .ab-list { align-content: start; align-self: start; margin-top: 8px; }
+
+/* the bag: the same shore, quieter, the tide further out */
+.page-shore-low { height: clamp(220px, 22vw, 340px); opacity: .7; }
+.page-shore-low img { object-position: 50% 30%; }
+.site-nav:not(.site-nav-over) .sound-toggle { height: 40px; width: 28px; justify-content: center; }

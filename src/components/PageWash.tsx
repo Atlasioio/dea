@@ -54,9 +54,10 @@ export function PageWash() {
   else if (path.startsWith("/bag") && items[0] && SEAS[items[0].emblem]) slug = items[0].emblem;
 
   // the shop opens on the shore itself: sea at the top, waves washing in, sand fading into the page
-  if (path === "/shop" || path.startsWith("/shop/")) {
+  // the shop opens on the shore; the bag too, with the tide a little further out
+  if (path === "/shop" || path.startsWith("/shop/") || path.startsWith("/bag")) {
     return (
-      <div className="page-shore" aria-hidden="true">
+      <div className={path.startsWith("/bag") ? "page-shore page-shore-low" : "page-shore"} aria-hidden="true">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/sea/shore.jpg" alt="" />
       </div>

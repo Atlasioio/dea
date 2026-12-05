@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
 import { SITE } from "@/config/site";
 import { SEAS, seaArt } from "@/lib/seas";
 import { EMBLEMS, FORMS, formatSek, type FormKey } from "@/lib/catalog";
@@ -18,7 +17,8 @@ const nameOf = (symbolShort: string, country: string) => {
 // The rings in the shop: a grid of emblems with their place, price and a way to buy,
 // a form filter, and a closing card that invites the next place.
 export function AtlasCollection() {
-  const [filter, setFilter] = useState<Filter>("all");
+  // one ring per place for now, so there is no form filter
+  const filter: Filter = "all";
 
   const items = EMBLEMS.filter((e) => filter === "all" || e.images[filter]).map((e) => {
     const forms = FORMS.filter((f) => e.images[f.key]);
@@ -40,25 +40,13 @@ export function AtlasCollection() {
     };
   });
 
-  const pick = (f: Filter) => {
-    setFilter(f);
-  };
 
   const suggest = `mailto:${SITE.contactEmail}?subject=${encodeURIComponent("A place for Dea")}`;
 
-  const tabs = (
-    <div className="atlas-tabs" role="group" aria-label="Filter by form">
-      {(["all", ...FORMS.map((f) => f.key)] as Filter[]).map((f) => (
-        <button key={f} type="button" className="atlas-tab" aria-pressed={filter === f} onClick={() => pick(f)}>
-          {f === "all" ? "All forms" : FORMS.find((x) => x.key === f)!.name}
-        </button>
-      ))}
-    </div>
-  );
 
   return (
     <div className="atlas">
-      <ShopHeader active="rings" right={tabs} />
+      <ShopHeader active="rings" />
 
       <section className="atlas-grid" aria-label="Rings">
         {items.map((it, i) => (

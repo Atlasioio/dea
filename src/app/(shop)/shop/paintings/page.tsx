@@ -6,7 +6,7 @@ import { ORIGINAL, PAINTINGS, PRINT } from "@/lib/paintings";
 
 export const metadata: Metadata = {
   title: "Paintings",
-  description: "The sea beside each emblem’s place, painted by hand in oil. Signed prints, and the originals by enquiry.",
+  description: "The sea beside each emblem’s place, painted by hand in oil. Signed prints, painted by hand in oil.",
 };
 
 export default function PaintingsPage() {
@@ -16,8 +16,8 @@ export default function PaintingsPage() {
       <section className="paintings-intro">
         <p>
           Every emblem has a sea, and our family painter paints each one by hand in oil. Bring one home as a signed print
-          ({PRINT.size}, giclée on cotton rag, edition of 100), or ask about the original ({ORIGINAL.medium.toLowerCase()},{" "}
-          {ORIGINAL.size}).
+          ({PRINT.size}, giclée on cotton rag, edition of 100). The originals are painted in{" "}
+          {ORIGINAL.medium.toLowerCase()}; write to us to learn more about them.
         </p>
         <a href={SITE.painterHref} className="painting-link" target="_blank" rel="noopener">
           More of the painter’s work

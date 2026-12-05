@@ -5,6 +5,7 @@ import "@fontsource/inter-tight/400.css";
 import "@fontsource/inter-tight/500.css";
 import "./globals.css";
 import { CartProvider } from "@/lib/cart";
+import { SoundProvider } from "@/lib/sound";
 
 export const metadata: Metadata = {
   title: { default: "Dea — Every place has an emblem", template: "%s · Dea" },
@@ -24,7 +25,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script dangerouslySetInnerHTML={{ __html: startAtTop }} />
       </head>
       <body>
-        <CartProvider>{children}</CartProvider>
+        <CartProvider>
+          <SoundProvider>{children}</SoundProvider>
+        </CartProvider>
       </body>
     </html>
   );

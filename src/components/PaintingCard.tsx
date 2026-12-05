@@ -5,7 +5,7 @@ import { AddPrintButton } from "./AddPrintButton";
 import { formatSek } from "@/lib/catalog";
 import { PRINT, type Painting } from "@/lib/paintings";
 
-// One painting, framed, with its print to buy and its original to ask about.
+// One painting, framed, with its print to buy and a way to learn about the original.
 export function PaintingCard({ painting, priority = false }: { painting: Painting; priority?: boolean }) {
   const enquire = `mailto:${SITE.contactEmail}?subject=${encodeURIComponent(`The original: ${painting.title}`)}`;
 
@@ -29,7 +29,7 @@ export function PaintingCard({ painting, priority = false }: { painting: Paintin
       <div className="painting-buy">
         <AddPrintButton slug={painting.slug} showPrice={false} />
         <a href={enquire} className="painting-link">
-          Ask about the original
+          About the original
         </a>
       </div>
     </article>
