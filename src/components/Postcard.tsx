@@ -61,10 +61,14 @@ export function Postcard() {
           <span className="pc-face pc-back" aria-hidden={!flipped}>
             <span className="pc-head">Postcard</span>
             <span className="pc-message">
-              The sea here is a colour you only find at home.
+              Wherever you are now, a little of home can go with you.
               <br />
-              I keep a little of it with me now, in gold, so it is never far.
-              <span className="pc-sign">Until next summer, Dea</span>
+              Every ring carries its own sea, painted by hand and kept in gold.
+              <span className="pc-sign">
+                With love,
+                <br />
+                Dea Jewellery
+              </span>
             </span>
             <span className="pc-right">
               <span className="pc-stamp">
