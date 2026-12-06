@@ -32,6 +32,8 @@ export function Configurator({ emblem, initialForm }: { emblem: Emblem; initialF
   const [engraving, setEngraving] = useState("");
   const [view, setView] = useState<View>("piece");
   const [sizeError, setSizeError] = useState(false);
+  // counts presses without a size, so the button nudges again each time
+  const [nudge, setNudge] = useState(0);
   const [toast, setToast] = useState(0);
   const closeToast = useCallback(() => setToast(0), []);
 
@@ -58,7 +60,7 @@ export function Configurator({ emblem, initialForm }: { emblem: Emblem; initialF
   const [pastPdp, setPastPdp] = useState(false);
   useEffect(() => {
     const buy = buyRef.current;
-    const after = document.querySelector(".pdp-sea, .pdp-after");
+    const after = document.querySelector(".pdp-story, .pdp-after");
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) {
         if (e.target === buy) setBuyVisible(e.isIntersecting);
@@ -74,6 +76,7 @@ export function Configurator({ emblem, initialForm }: { emblem: Emblem; initialF
   function addToBag(e: React.MouseEvent<HTMLElement>) {
     if (!size) {
       setSizeError(true);
+      setNudge((n) => n + 1);
       sizeRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
@@ -143,9 +146,10 @@ export function Configurator({ emblem, initialForm }: { emblem: Emblem; initialF
           {metal !== emblem.metal && <span className="pdp2-note">Pictures show {designed.name}. Yours is made in {metalInfo.name}.</span>}
         </div>
 
-        <div className="pdp2-opt" ref={sizeRef}>
+        <div className="pdp2-opt" ref={sizeRef} data-error={sizeError || undefined}>
           <div className="pdp2-label" id="size-label">
             Size
+            {sizeError && <span className="pdp2-err" role="alert">Choose one to continue</span>}
             <a className="pdp2-aside" href="mailto:hello@dea.example?subject=A%20free%20ring%20sizer">Free ring sizer</a>
           </div>
           <div className="size-grid" role="group" aria-labelledby="size-label">
@@ -163,11 +167,6 @@ export function Configurator({ emblem, initialForm }: { emblem: Emblem; initialF
               </button>
             ))}
           </div>
-          {sizeError && (
-            <p className="notice notice-error" role="alert" style={{ margin: 0 }}>
-              Choose your size to continue.
-            </p>
-          )}
         </div>
 
         <div className="pdp2-opt">
@@ -189,8 +188,8 @@ export function Configurator({ emblem, initialForm }: { emblem: Emblem; initialF
         </div>
 
         <div className="pdp2-buy" ref={buyRef}>
-          <button className="btn-dea btn-block" onClick={addToBag}>
-            Add to bag
+          <button className="btn-dea btn-block pdp2-add" data-nudge={sizeError || undefined} onClick={addToBag}>
+            <span key={nudge}>{sizeError ? "Choose your size first" : "Add to bag"}</span>
           </button>
           <p className="pdp2-fine">
             <span>Ready to ship</span>

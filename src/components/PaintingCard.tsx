@@ -12,7 +12,7 @@ export async function PaintingCard({ painting, priority = false }: { painting: P
   const enquire = `mailto:${SITE.contactEmail}?subject=${encodeURIComponent(`The original: ${painting.title}`)}`;
 
   return (
-    <article className="painting">
+    <article className="painting" id={painting.slug}>
       <span className="frame">
         <Image src={painting.image} alt={`${painting.title}, painted by hand in oil`} width={1200} height={800} sizes="(max-width: 900px) 100vw, 45vw" priority={priority} />
       </span>

@@ -5,9 +5,8 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Configurator } from "@/components/Configurator";
 import { ConfiguratorFromUrl } from "@/components/ConfiguratorFromUrl";
-import { AddPrintButton } from "@/components/AddPrintButton";
 import { EMBLEMS, formatSek, fromPrice, getEmblem } from "@/lib/catalog";
-import { PRINT, getPainting } from "@/lib/paintings";
+import { getPainting } from "@/lib/paintings";
 import { getStore } from "@/lib/commerce";
 
 export function generateStaticParams() {
@@ -33,40 +32,28 @@ export default async function EmblemPage({ params }: PageProps<"/emblems/[slug]"
   return (
     <>
       <div className="wrap">
+        <Link href="/shop" className="pdp-back">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4" /></svg>
+          All rings
+        </Link>
         <Suspense fallback={<Configurator emblem={emblem} />}>
           <ConfiguratorFromUrl emblem={emblem} />
         </Suspense>
       </div>
 
-      {painting && (
-        <section className="pdp-sea">
-          <span className="frame">
-            <Image src={painting.image} alt={`${painting.title}, painted by hand in oil`} width={1200} height={800} sizes="(max-width: 900px) 100vw, 55vw" />
-          </span>
-          <div className="pdp-sea-copy">
-            <span className="shop-kicker">The meaning</span>
-            <h2 className="at-heading">{emblem.storyTitle}</h2>
-            <p className="at-body">{emblem.story}</p>
-            <hr className="rule" />
-            <span className="shop-kicker">Its sea</span>
-            <div className="print-card">
-              <span className="frame frame-xs">
-                <Image src={painting.image} alt={`${painting.title}, as a signed print`} width={240} height={160} />
-              </span>
-              <div className="print-card-copy">
-                <span className="print-card-title">{painting.title}</span>
-                <span className="t-small muted">Signed print, {PRINT.size}. Painted by hand in oil by our family painter.</span>
-              </div>
-            </div>
-            <div className="print-card-buy">
-              <AddPrintButton slug={emblem.slug} label={`Add the print · ${formatSek(store.print.price)}`} showPrice={false} />
-              <Link href="/shop/paintings" className="painting-link">
-                All paintings
-              </Link>
-            </div>
-          </div>
-        </section>
-      )}
+      {/* the story of the emblem, calm and on its own; its painting is offered in one quiet line */}
+      <section className="pdp-story">
+        <h2 className="pdp-story-title">{emblem.storyTitle}</h2>
+        <p className="pdp-story-body">{emblem.story}</p>
+        {painting && (
+          <p className="pdp-story-print">
+            {painting.title} is painted in oil by our family painter and comes as a signed print, {formatSek(store.print.price)}.{" "}
+            <Link href={`/shop/paintings#${emblem.slug}`}>
+              See the print <span aria-hidden="true">→</span>
+            </Link>
+          </p>
+        )}
+      </section>
 
       <section className="wrap section stack" style={{ gap: 40 }}>
         <div className="row-between">

@@ -1307,3 +1307,30 @@ h1, h2, h3, .display { text-wrap: balance; }
   .pdp2 { padding-top: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { .pdp-float img, .pdp-photo { animation: none; } }
+
+/* back to the overview, at the top of a ring page */
+.pdp-back { display: inline-flex; align-items: center; gap: 8px; padding-top: 20px; font-size: 14px; color: var(--muted); transition: color .2s ease; }
+.pdp-back:hover { color: var(--ink); }
+.pdp-back + * .pdp, .pdp-back ~ .pdp { padding-top: 8px; }
+
+/* no size yet: the button says so and gives a small shake, and the sizes ask for one */
+.pdp2-err { margin-left: 4px; color: #a2452f !important; font-weight: 400; }
+.pdp2-opt[data-error] .size { border-color: rgba(162, 69, 47, .45); }
+.pdp2-add > span { display: inline-block; }
+.pdp2-add[data-nudge] > span { animation: pdp-nudge .45s ease; }
+@keyframes pdp-nudge { 20% { transform: translateX(-6px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(2px); } }
+@media (prefers-reduced-motion: reduce) { .pdp2-add[data-nudge] > span { animation: none; } }
+
+/* the story of the emblem: centred, on sand, with its painting offered in one quiet line */
+.pdp-story { display: flex; flex-direction: column; align-items: center; text-align: center; padding: clamp(80px, 9vw, 120px) var(--edge); background: var(--sand); }
+.pdp-story-title { margin: 0 0 18px; font-family: var(--serif); font-weight: 500; font-size: clamp(36px, 3.4vw, 52px); line-height: 1.05; }
+.pdp-story-body { margin: 0; max-width: 46ch; font-size: 17px; line-height: 1.65; color: var(--body); text-wrap: pretty; }
+.pdp-story-print { margin: 28px 0 0; padding-top: 24px; border-top: 1px solid var(--line); max-width: 46ch; font-size: 15px; line-height: 1.6; color: var(--muted); text-wrap: balance; }
+.pdp-story-print a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+
+/* the shore at the top of the shop, as soft as the painted seas on the other pages */
+.page-shore { opacity: .5; filter: saturate(.8); }
+.page-shore-low { opacity: .38; }
+.page-shore ~ .site-nav .site-mark, .page-shore ~ .site-nav .site-links { color: var(--ink); text-shadow: none; }
+/* a ring page's "See the print" lands with the painting in view */
+.painting { scroll-margin-top: 110px; }
