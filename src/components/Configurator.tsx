@@ -5,13 +5,11 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AddedToast } from "./AddedToast";
 import { flyToBag } from "@/lib/fly";
-import { getPainting } from "@/lib/paintings";
 import { usePrices } from "@/lib/store-context";
 import { useCart } from "@/lib/cart";
 import {
   ENGRAVING_MAX,
   EMBLEMS,
-  LIFESTYLE,
   METALS,
   SIZES,
   formatSek,
@@ -20,13 +18,7 @@ import {
   type MetalKey,
 } from "@/lib/catalog";
 
-type View = "piece" | "hand" | "sea" | "engraving";
-
-const CHECK = (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-    <path d="M20 6 9 17l-5-5" stroke="#8A6A3F" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
+type View = "piece" | "hand" | "studio";
 
 export function Configurator({ emblem, initialForm }: { emblem: Emblem; initialForm?: string }) {
   const { add } = useCart();
@@ -46,15 +38,15 @@ export function Configurator({ emblem, initialForm }: { emblem: Emblem; initialF
   const metalInfo = METALS.find((m) => m.key === metal)!;
   const pieceImage = emblem.images[form] ?? emblem.images.origami!;
 
-  const painting = getPainting(emblem.slug);
   const price = prices.ring(emblem.slug, metal);
   const designed = METALS.find((m) => m.key === emblem.metal)!;
   const file = pieceImage.match(/ring-([a-z]+)\.jpg$/)?.[1];
-  const views: { key: View; label: string; src: string; alt: string; caption: string }[] = [
-    { key: "piece", label: "the ring", src: pieceImage, alt: `${emblem.title}, in ${designed.name}`, caption: `Shown in ${designed.name}` },
-    ...(file ? [{ key: "hand" as View, label: "on the hand", src: `/images/hand-${file}.jpg`, alt: `${emblem.title} worn on the ring finger`, caption: "On the hand" }] : []),
-    ...(file ? [{ key: "sea" as View, label: "beside its sea", src: `/images/sea-${file}.jpg`, alt: `${emblem.title} before its painted sea`, caption: "Beside its sea" }] : []),
-    { key: "engraving", label: "the engraving", src: LIFESTYLE.engraving, alt: "Hand engraving inside the band", caption: "The hidden line, inside the band" },
+  // three pictures that belong together: the ring floating over its sea (as on the home page),
+  // on the hand, and the clean studio photo
+  const views: { key: View; label: string; src: string; alt: string }[] = [
+    { key: "piece", label: "the ring", src: file ? `/sea/emblem-${file}.png` : pieceImage, alt: `${emblem.title}, in ${designed.name}` },
+    ...(file ? [{ key: "hand" as View, label: "on the hand", src: `/images/hand-${file}.jpg`, alt: `${emblem.title} worn on the ring finger` }] : []),
+    ...(file ? [{ key: "studio" as View, label: "in the studio", src: pieceImage, alt: `${emblem.title}, photographed in the studio` }] : []),
   ];
   const current = views.find((v) => v.key === view)!;
 
@@ -88,7 +80,7 @@ export function Configurator({ emblem, initialForm }: { emblem: Emblem; initialF
     add({ emblem: emblem.slug, form, metal, size, engraving: engraving.trim(), priceSek: price });
     // the ring lifts from its picture (or from the button, if the picture is out of view),
     // drifts into the bag, and then the confirmation arrives
-    const pic = document.querySelector(".pdp-gallery .plate");
+    const pic = document.querySelector(".pdp-gallery .pdp-main");
     const r = pic?.getBoundingClientRect();
     const from = r && r.bottom > 60 && r.top < window.innerHeight - 60 ? r : e.currentTarget.getBoundingClientRect();
     setToast(0);
@@ -98,115 +90,63 @@ export function Configurator({ emblem, initialForm }: { emblem: Emblem; initialF
   return (
     <div className="pdp">
       <section className="pdp-gallery" aria-label="Images">
-        {view === "piece" && painting && file ? (
-          <div className="plate ratio-1 atlas-stage pdp-stage">
-            {/* the ring on a soft field of its own sea, as in the shop */}
+        {view === "piece" && file ? (
+          <div className="pdp-float pdp-main">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="atlas-stage-sea" src={painting.image} alt="" aria-hidden="true" />
-            <span className="atlas-stage-veil" aria-hidden="true" />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="atlas-stage-ring" src={`/sea/emblem-${file}.png`} alt={current.alt} />
-            <span className="atlas-stage-shadow" aria-hidden="true" />
+            <img src={current.src} alt={current.alt} />
           </div>
         ) : (
-          <div className="plate ratio-1">
-            <Image key={current.src} src={current.src} alt={current.alt} fill priority sizes="(max-width: 1000px) 100vw, 60vw" />
+          <div className="pdp-photo pdp-main">
+            <Image key={current.src} src={current.src} alt={current.alt} fill priority sizes="(max-width: 900px) 100vw, 560px" style={{ objectFit: "cover" }} />
           </div>
         )}
-        <div className="pdp-thumbs">
-          {views.length > 1 && views.map((v) => (
-            <button key={v.key} className={v.key === "piece" ? "thumb atlas-stage" : "thumb"} aria-pressed={view === v.key} aria-label={`Show ${v.label}`} onClick={() => setView(v.key)}>
-              {v.key === "piece" && painting && file ? (
-                <>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img className="atlas-stage-sea" src={painting.image} alt="" />
-                  <span className="atlas-stage-veil" />
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img className="atlas-stage-ring" src={`/sea/emblem-${file}.png`} alt="" />
-                </>
-              ) : (
-                <Image src={v.src} alt="" fill sizes="15vw" style={{ objectFit: "cover" }} />
-              )}
-            </button>
-          ))}
-        </div>
+        {views.length > 1 && (
+          <div className="pdp-thumbs2">
+            {views.map((v) => (
+              <button key={v.key} className={v.key === "piece" && file ? "thumb2 thumb2-cut" : "thumb2"} aria-pressed={view === v.key} aria-label={`Show ${v.label}`} onClick={() => setView(v.key)}>
+                <Image src={v.src} alt="" fill sizes="64px" style={{ objectFit: v.key === "piece" && file ? "contain" : "cover" }} />
+              </button>
+            ))}
+          </div>
+        )}
       </section>
 
-      <aside className="pdp-panel">
-        <div className="stack" style={{ gap: 10 }}>
-          <span className="eyebrow">The first collection · {emblem.country}</span>
-          <h1 className="t-h1">
-            {emblem.title}
-          </h1>
-          <p className="italic muted t-h4" style={{ margin: 0 }}>
-            Hand-finished in {metalInfo.name}
-          </p>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", paddingTop: 6 }}>
-            <span className="t-price t-price-lg">{formatSek(price)}</span>
-            <span className="muted t-small">
-              Ready to ship · incl. VAT
-            </span>
-          </div>
+      <aside className="pdp-panel pdp2">
+        <div className="pdp2-head">
+          <h1 className="pdp2-title">{emblem.title}</h1>
+          <span className="pdp2-price">{formatSek(price)}</span>
+          <p className="pdp2-desc">{emblem.desc}</p>
         </div>
 
         <hr className="rule" />
 
-        <div className="stack" style={{ gap: 14 }}>
-          <div className="opt-head">
-            <span className="label">Country</span>
-            <span className="val">
-              {emblem.country} — {emblem.symbolShort}
-            </span>
-          </div>
-          <div className="swatch-grid" style={{ gridTemplateColumns: "repeat(6, minmax(0, 1fr))" }}>
+        <div className="pdp2-opt">
+          <div className="pdp2-label">Country <span>{emblem.country}</span></div>
+          <div className="pdp2-places">
             {EMBLEMS.map((g) => (
-              <Link key={g.slug} href={`/emblems/${g.slug}`} className="choice" aria-current={g.slug === emblem.slug ? "page" : undefined} style={{ alignItems: "center" }}>
-                <span className="img" style={{ boxShadow: g.slug === emblem.slug ? "0 0 0 1px var(--ink)" : undefined }}>
-                  <Image src={g.images.origami!} alt="" fill sizes="64px" style={{ objectFit: "cover" }} />
-                </span>
-                <span className="t-small" style={{ color: g.slug === emblem.slug ? "var(--ink)" : "var(--muted)" }}>{g.country}</span>
+              <Link key={g.slug} href={`/emblems/${g.slug}`} className="pdp2-place" aria-current={g.slug === emblem.slug ? "page" : undefined} aria-label={g.country} title={g.country}>
+                <Image src={g.images.origami!} alt="" fill sizes="48px" style={{ objectFit: "cover" }} />
               </Link>
             ))}
           </div>
         </div>
 
-        <div className="stack" style={{ gap: 8 }}>
-          <span className="label">The ring</span>
-          <ul className="ring-spec">
-            <li>{emblem.band}</li>
-            {emblem.stone && <li>{emblem.stone}</li>}
-            <li>{emblem.symbol} rises out of the band, small and calm</li>
-          </ul>
-        </div>
-
-        <div className="stack" style={{ gap: 14 }}>
-          <div className="opt-head">
-            <span className="label">Metal</span>
-            <span className="val">{metalInfo.name}</span>
-          </div>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+        <div className="pdp2-opt">
+          <div className="pdp2-label">Metal <span>{metalInfo.name.replace(/^18k (\w)/, (_, c: string) => c.toUpperCase())}</span></div>
+          <div className="pdp2-metals">
             {METALS.map((m) => (
-              <button key={m.key} className="pill" aria-pressed={metal === m.key} onClick={() => setMetal(m.key)}>
-                <span className="dot" style={{ background: `linear-gradient(135deg, ${m.swatch[0]}, ${m.swatch[1]})` }} />
-                {m.name.replace(/^18k (\w)/, (_, c: string) => c.toUpperCase())}
+              <button key={m.key} className="pdp2-metal" aria-pressed={metal === m.key} aria-label={m.name} title={m.name} onClick={() => setMetal(m.key)}>
+                <span style={{ background: `linear-gradient(135deg, ${m.swatch[0]}, ${m.swatch[1]})` }} />
               </button>
             ))}
           </div>
-          {metal !== emblem.metal && (
-            <span className="muted t-small">
-              Photos show {designed.name}. Yours is made in {metalInfo.name}.
-            </span>
-          )}
+          {metal !== emblem.metal && <span className="pdp2-note">Pictures show {designed.name}. Yours is made in {metalInfo.name}.</span>}
         </div>
 
-        <div className="stack" style={{ gap: 10 }} ref={sizeRef}>
-          <div style={{ display: "flex", justifyContent: "space-between" }}>
-            <span className="label" id="size-label">
-              Size (EU)
-            </span>
-            <span className="muted t-small">
-              Free ring sizer on request
-            </span>
+        <div className="pdp2-opt" ref={sizeRef}>
+          <div className="pdp2-label" id="size-label">
+            Size
+            <a className="pdp2-aside" href="mailto:hello@dea.example?subject=A%20free%20ring%20sizer">Free ring sizer</a>
           </div>
           <div className="size-grid" role="group" aria-labelledby="size-label">
             {SIZES.map((s) => (
@@ -230,12 +170,11 @@ export function Configurator({ emblem, initialForm }: { emblem: Emblem; initialF
           )}
         </div>
 
-        <div className="stack" style={{ gap: 10 }}>
-          <label htmlFor="engraving" className="opt-head">
-            <span className="label">The hidden line</span>
-            <span className="val">engraved inside, complimentary</span>
+        <div className="pdp2-opt">
+          <label htmlFor="engraving" className="pdp2-label">
+            Engraving <span>Free, inside the band</span>
           </label>
-          <div className="field">
+          <div className="field pdp2-field">
             <input
               id="engraving"
               value={engraving}
@@ -243,29 +182,22 @@ export function Configurator({ emblem, initialForm }: { emblem: Emblem; initialF
               placeholder="A word, a name, a date"
               onChange={(e) => setEngraving(e.target.value)}
             />
-            <span className="muted t-small">
+            <span className="pdp2-count">
               {engraving.length} / {ENGRAVING_MAX}
             </span>
           </div>
-          <span className="muted t-small">
-            Only the wearer will ever see it.
-          </span>
         </div>
 
-        <div className="stack" style={{ gap: 10 }} ref={buyRef}>
+        <div className="pdp2-buy" ref={buyRef}>
           <button className="btn-dea btn-block" onClick={addToBag}>
             Add to bag
           </button>
-          <a href="mailto:hello@dea.example" className="btn btn-block">
-            Book a private appointment
-          </a>
+          <p className="pdp2-fine">
+            <span>Ready to ship</span>
+            <span>30-day returns</span>
+            <a href="mailto:hello@dea.example?subject=A%20private%20appointment">Book an appointment</a>
+          </p>
         </div>
-
-        <ul className="checks">
-          <li>{CHECK}Complimentary engraving</li>
-          <li>{CHECK}Delivered in the signature Dea box</li>
-          <li>{CHECK}Lifetime care and cleaning · 30-day returns</li>
-        </ul>
         <div className="buybar" data-show={showBar || undefined} aria-hidden={!showBar}>
           <div className="buybar-in">
             {/* eslint-disable-next-line @next/next/no-img-element */}

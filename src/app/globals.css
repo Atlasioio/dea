@@ -1255,3 +1255,55 @@ h1, h2, h3, .display { text-wrap: balance; }
 .frame-xs { --mould: 3px; box-shadow: 0 0 0 1px rgba(90,66,36,.3), 0 10px 18px -12px rgba(60,40,20,.3); }
 .ab-intro-frame { border: 7px solid transparent; border-image: var(--gilt) 1; box-shadow: 0 0 0 1px rgba(90,66,36,.3), 0 40px 70px -40px rgba(60,40,20,.38); }
 .vy-intro-frame { border: 8px solid transparent; border-image: var(--gilt) 1; box-shadow: 0 0 0 1px rgba(90,66,36,.3), 0 40px 70px -40px rgba(60,40,20,.38); }
+
+/* ---------- Ring page, calm (Dec 2026) ----------
+   The ring floats over its sea like on the home page; two photos sit beside it as small
+   pictures underneath. The options use one quiet type system: the serif name, the price,
+   one sentence, then small labels with the current choice in grey. */
+.pdp { --stage: min(560px, calc(100svh - 250px)); grid-template-columns: minmax(0, 560px) minmax(320px, 400px); padding-top: 24px; }
+.pdp-gallery { align-items: center; gap: 16px; }
+.pdp-float { height: var(--stage); width: 100%; display: grid; place-items: center; }
+.pdp-float img { height: calc(var(--stage) * .8); width: auto; max-width: 100%; object-fit: contain; filter: drop-shadow(0 22px 28px rgba(60, 45, 30, .16)); animation: pdp-in .5s ease both; }
+.pdp-photo { position: relative; height: var(--stage); width: min(100%, var(--stage)); border-radius: 14px; overflow: hidden; animation: pdp-in .5s ease both; }
+@keyframes pdp-in { from { opacity: 0; } }
+.pdp-thumbs2 { display: flex; justify-content: center; gap: 12px; }
+.thumb2 { position: relative; width: 64px; height: 64px; padding: 0; border: 0; border-radius: 10px; overflow: hidden; background: rgba(251, 248, 242, .5); outline: 1px solid transparent; outline-offset: 3px; transition: outline-color .2s ease; }
+.thumb2[aria-pressed="true"] { outline-color: var(--ink); }
+.thumb2-cut img { padding: 8px; }
+.pdp2 { gap: 0; padding-top: 28px; }
+.pdp2-head { display: flex; flex-direction: column; }
+.pdp2-title { margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(36px, 3.3vw, 46px); line-height: 1.05; }
+.pdp2-price { margin-top: 14px; font-size: 17px; color: var(--ink); }
+.pdp2-desc { margin: 16px 0 0; max-width: 40ch; hyphens: manual; font-size: 15px; line-height: 1.6; color: var(--muted); }
+.pdp2 > .rule { margin: 30px 0; }
+.pdp2-opt { display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; }
+.pdp2-label { display: flex; align-items: baseline; gap: 8px; font-size: 13px; font-weight: 500; color: var(--ink); }
+.pdp2-label span { font-weight: 400; color: var(--muted); }
+.pdp2-aside { margin-left: auto; font-size: 13px; font-weight: 400; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.pdp2-aside:hover { color: var(--ink); }
+.pdp2-places { display: flex; gap: 10px; }
+.pdp2-place { position: relative; width: 46px; height: 46px; border-radius: 50%; overflow: hidden; background: var(--plate); outline: 1px solid transparent; outline-offset: 2px; transition: outline-color .2s ease; }
+.pdp2-place img { transform: scale(1.35); }
+.pdp2-place[aria-current="page"] { outline-color: var(--ink); }
+.pdp2-place:hover { outline-color: var(--line); }
+.pdp2-metals { display: flex; gap: 12px; }
+.pdp2-metal { width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; background: none; outline: 1px solid transparent; outline-offset: 3px; transition: outline-color .2s ease; }
+.pdp2-metal span { display: block; width: 100%; height: 100%; border-radius: 50%; }
+.pdp2-metal[aria-pressed="true"] { outline-color: var(--ink); }
+.pdp2-note { font-size: 13px; color: var(--muted); }
+.pdp2 .size { min-height: 44px; border-radius: 8px; font-size: 14px; }
+.pdp2-field { border-radius: 8px; }
+.pdp2-field input { font-family: inherit; font-style: normal; font-size: 15px; height: 48px; }
+.pdp2-count { font-size: 12px; color: var(--muted); }
+.pdp2-buy { display: flex; flex-direction: column; gap: 14px; margin-top: 4px; }
+.pdp2-fine { margin: 0; display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--muted); }
+.pdp2-fine a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 899px) {
+  .pdp { --stage: min(400px, 92vw); grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 0; }
+  .pdp-gallery { width: 100%; }
+  .pdp-float img { height: calc(var(--stage) * .82); }
+  .pdp-photo { width: 100%; height: auto; aspect-ratio: 1; }
+  .thumb2 { width: 56px; height: 56px; }
+  .pdp2 { padding-top: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .pdp-float img, .pdp-photo { animation: none; } }

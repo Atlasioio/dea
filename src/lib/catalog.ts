@@ -37,6 +37,8 @@ export type Emblem = {
   metal: MetalKey;
   band: string;
   stone?: string;
+  // One calm sentence about the ring, shown under its price on its page.
+  desc: string;
 };
 
 export const FORMS: Form[] = [
@@ -73,6 +75,7 @@ export const EMBLEMS: Emblem[] = [
     metal: "yellow",
     band: "A wave band, like the Ionian below",
     stone: "A drop of Ionian sea glass",
+    desc: "A wave band like the Ionian below, with a drop of Ionian sea glass held by the eagle.",
   },
   {
     slug: "sweden",
@@ -91,6 +94,7 @@ export const EMBLEMS: Emblem[] = [
     metal: "white",
     band: "A hammered band, like light on still water",
     stone: "A blush-pink inlay, like the Baltic dusk",
+    desc: "A hammered band like light on still water, a blush-pink inlay like the Baltic dusk, and a small moose resting on top.",
   },
   {
     slug: "china",
@@ -109,6 +113,7 @@ export const EMBLEMS: Emblem[] = [
     metal: "yellow",
     band: "Two fine wires, gently twisted",
     stone: "A bead of celadon jade",
+    desc: "Two fine wires, gently twisted, with a small dragon and a bead of celadon jade.",
   },
   {
     slug: "japan",
@@ -127,6 +132,7 @@ export const EMBLEMS: Emblem[] = [
     metal: "rose",
     band: "A faceted band, like folded paper",
     stone: "An Akoya pearl, the rising sun",
+    desc: "A faceted band like folded paper, with a small crane and an Akoya pearl for the rising sun.",
   },
   {
     slug: "spain",
@@ -145,6 +151,7 @@ export const EMBLEMS: Emblem[] = [
     metal: "yellow",
     band: "A fine rope band",
     stone: "A bead of lapis, the Mediterranean blue",
+    desc: "A fine rope band with a small lynx and a bead of lapis, the Mediterranean blue.",
   },
   {
     slug: "italy",
@@ -163,6 +170,7 @@ export const EMBLEMS: Emblem[] = [
     metal: "yellow",
     band: "A diamond-cut band that glitters like the evening sea",
     stone: "A small diamond, the evening star",
+    desc: "A diamond-cut band that glitters like the evening sea, and a small diamond for the evening star.",
   },
 ];
 

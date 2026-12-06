@@ -32,12 +32,6 @@ export default async function EmblemPage({ params }: PageProps<"/emblems/[slug]"
 
   return (
     <>
-      <div className="wrap breadcrumb">
-        <Link href="/shop">Rings</Link>
-        <span style={{ padding: "0 8px" }}>/</span>
-        <span style={{ color: "var(--ink)" }}>{emblem.country}</span>
-      </div>
-
       <div className="wrap">
         <Suspense fallback={<Configurator emblem={emblem} />}>
           <ConfiguratorFromUrl emblem={emblem} />
