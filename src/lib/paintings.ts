@@ -5,7 +5,7 @@ import { SEAS, seaArt } from "./seas";
 
 export const PRINT = {
   priceSek: 1900,
-  size: "50 × 33 cm",
+  size: "50\u00a0×\u00a033\u00a0cm",
   note: "Giclée on cotton rag, signed and numbered, edition of 100",
 };
 

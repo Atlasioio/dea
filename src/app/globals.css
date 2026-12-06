@@ -8,7 +8,8 @@
   --body: #3e362e;
   --gold: #8a6a3f;
   --line: #ded5c7;
-  --serif: "Instrument Serif", Georgia, serif;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  /* backup option kept for later: a sans look with Jost, e.g. --serif: "Jost", system-ui, sans-serif; (see README) */
   --sans: "Inter Tight", system-ui, sans-serif;
   --page: 1440px;
   --gutter: clamp(20px, 4vw, 56px);
@@ -221,7 +222,7 @@ textarea.note { border: 1px solid var(--line); background: transparent; padding:
 .footer-legal { font-size: 13px; color: var(--muted); padding: 0 var(--edge) 32px; }
 
 /* ---------- Voyage: the painted seas, turning pane by pane (home and /soon) ---------- */
-.vy { --is: "Instrument Serif", Georgia, serif; --ink: #1a1714; --vx: max(56px, calc((100vw - 1600px) / 2)); position: relative; height: 100svh; min-height: 640px; overflow: hidden; background: #2a231c; color: var(--ink); font-family: "Inter Tight", var(--sans); }
+.vy { --is: "Cormorant Garamond", Georgia, serif; --ink: #1a1714; --vx: max(56px, calc((100vw - 1600px) / 2)); position: relative; height: 100svh; min-height: 640px; overflow: hidden; background: #2a231c; color: var(--ink); font-family: "Inter Tight", var(--sans); }
 .vy-layer { position: absolute; inset: 0; }
 .vy-paint { position: absolute; max-width: none; }
 .vy-art { transform-origin: 50% 50%; will-change: transform, clip-path; }
@@ -1218,3 +1219,39 @@ h1, h2, h3, .display { text-wrap: balance; }
 
 /* paintings: a calm outline button beside each one, not six dark ones */
 .painting-buy .btn-dea { min-height: 46px; padding: 0 24px; font-size: 14px; }
+
+/* ---------- Home, calm and centred: the place above, the ring in the middle, the button under it, the places along the bottom ---------- */
+.vy-copy > .vy-small, .vy-what, .vy-head, .vy-price, .vy-signature { display: none; }
+.vy-copy { left: 0; right: 0; margin: 0 auto; text-align: center; }
+.vy-act { left: 0; right: 0; justify-content: center; }
+.vy-places > .vy-small { display: none; }
+.vy-place { position: relative; border-bottom: none; }
+.vy-bar { position: absolute; left: 0; right: 0; bottom: 3px; width: auto; height: 1px; background: transparent; }
+.vy-place[aria-current] .vy-bar { background: rgba(26,23,20,.16); }
+.vy-bar span { background: var(--ink); }
+@media (min-width: 760px) {
+  .vy-copy { top: clamp(96px, 12.5vh, 124px); width: min(760px, 80vw); }
+  .vy-sea { font-size: clamp(56px, 5vw, 76px); margin-top: 0; }
+  .vy-body { margin: 10px auto 0; max-width: none; font-size: 16px; color: rgba(26,23,20,.8); }
+  .vy-act { bottom: clamp(104px, 14vh, 128px); }
+  .vy-cta { height: 52px; padding: 0 30px; font-size: 15px; }
+  .vy-places { left: 0; right: 0; width: auto; display: flex; justify-content: center; gap: 36px; bottom: clamp(34px, 5vh, 48px); }
+  .vy-place { width: auto; height: 34px; }
+  .vy-place-name { font-size: 20px; }
+}
+@media (max-width: 759px) {
+  .vy-copy { padding: 0 8px; }
+  .vy-act { bottom: 78px; }
+  .vy-cta { flex: none; height: 52px; padding: 0 34px; }
+  .vy-places-wrap { bottom: 18px; }
+  .vy-place-name { font-size: 15px; }
+}
+
+/* ---------- Frames: a thin antique-gold moulding, cream mat and soft shadow ---------- */
+:root { --gilt: linear-gradient(135deg, #a9853f 0%, #e6d09a 22%, #b38d48 45%, #ecd9aa 68%, #9d7a38 100%); }
+.frame, .paintings .frame { margin: 0; border: var(--mould, 7px) solid transparent; border-image: var(--gilt) 1; background: var(--mat); box-shadow: 0 0 0 1px rgba(90,66,36,.3), inset 0 0 0 1px rgba(90,66,36,.16), 0 40px 70px -44px rgba(60,40,20,.38); }
+.frame { --mould: clamp(5px, .5vw, 8px); }
+.frame-sm, .paintings .frame { --mould: 6px; }
+.frame-xs { --mould: 3px; box-shadow: 0 0 0 1px rgba(90,66,36,.3), 0 10px 18px -12px rgba(60,40,20,.3); }
+.ab-intro-frame { border: 7px solid transparent; border-image: var(--gilt) 1; box-shadow: 0 0 0 1px rgba(90,66,36,.3), 0 40px 70px -40px rgba(60,40,20,.38); }
+.vy-intro-frame { border: 8px solid transparent; border-image: var(--gilt) 1; box-shadow: 0 0 0 1px rgba(90,66,36,.3), 0 40px 70px -40px rgba(60,40,20,.38); }

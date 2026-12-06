@@ -58,3 +58,7 @@ The product photos in `public/images` are AI-generated placeholders. Replace the
 ## Tech
 
 Next.js 16 (App Router, Cache Components), React 19, TypeScript, plain CSS (`src/app/globals.css` holds the design tokens), self-hosted Cormorant Garamond and Jost via Fontsource.
+
+## Fonts
+
+The serif is **Cormorant Garamond** (500), with **Inter Tight** for everything else. A sans-serif look with **Jost** was mocked up as a backup option: to try it, set `--serif` in `src/app/globals.css` to `"Jost", system-ui, sans-serif` and import `@fontsource/jost/300.css` in `src/app/layout.tsx` (the package is already installed).

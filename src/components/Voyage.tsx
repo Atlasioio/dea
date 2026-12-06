@@ -179,9 +179,10 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
   const pw = A.w, ph = A.h, px = A.x, py = A.y;
   const fw = phone ? 30 : 48;
   const panes = Math.ceil(W / fw);
-  const ringH = phone ? Math.min(W * 0.72, H * 0.33) : Math.max(320, Math.min(H * 0.56, 700));
-  const ringX = phone ? W / 2 : W * 0.56;
-  const ringY = phone ? Math.max(H * 0.3, 224) : H * 0.12;
+  // the ring sits in the middle of the screen, between the place's name above and the button below
+  const ringH = phone ? Math.min(W * 0.72, H * 0.33) : Math.max(300, Math.min(H * 0.45, 560));
+  const ringX = W / 2;
+  const ringY = phone ? Math.max(H * 0.3, 224) : Math.max(232, H * 0.29);
 
   // intro: a framed painting on paper, then it grows to fill the screen
   const q = intro / INTRO;
