@@ -1349,3 +1349,7 @@ h1, h2, h3, .display { text-wrap: balance; }
   .vy-sign-name { font-size: 30px; }
   .vy-sign-mark { width: 56px; }
 }
+
+/* footer: Instagram and TikTok as solid ink circles, so they're easy to spot */
+.footer-social .icon-btn { background: var(--ink); color: var(--ivory); box-shadow: none; }
+.footer-social .icon-btn:hover { background: #42352a; color: var(--ivory); box-shadow: none; }
