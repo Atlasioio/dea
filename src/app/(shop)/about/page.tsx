@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { Postcard } from "@/components/Postcard";
 import Link from "next/link";
 import { SITE } from "@/config/site";
 import { LIFESTYLE } from "@/lib/catalog";
@@ -34,22 +35,9 @@ export default function AboutPage() {
             will know.
           </p>
         </div>
-        {/* the painting as a postcard from home: a stamp with the eagle ring, a postmark, a line by hand */}
+        {/* the painting as a postcard from home; it turns over to a few lines by hand */}
         <figure className="ab-portrait">
-          <div className="ab-postcard">
-            <Image src="/about/cliffs.jpg" alt="A woman sitting on the cliffs above the Ionian Sea, looking out across the water, painted in oil" width={1024} height={1280} sizes="(max-width: 900px) 80vw, 440px" priority />
-            <span className="ab-postcard-stamp" aria-hidden="true">
-              <Image src="/images/ring-al.jpg" alt="" width={120} height={120} sizes="80px" />
-            </span>
-            <span className="ab-postcard-mark" aria-hidden="true">
-              Shqipëria
-              <br />
-              ·
-              <br />
-              Ionian Sea
-            </span>
-            <figcaption className="ab-postcard-note">Home, by the sea</figcaption>
-          </div>
+          <Postcard />
         </figure>
       </section>
 

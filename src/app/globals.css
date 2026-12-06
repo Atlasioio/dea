@@ -1355,18 +1355,42 @@ h1, h2, h3, .display { text-wrap: balance; }
 .footer-social .icon-btn:hover { background: #42352a; color: var(--ivory); box-shadow: none; }
 
 /* ---------- About: the painting as a postcard from home ----------
+   It leans toward the pointer and turns over with a soft spring. Sizes inside are in container
+   units, so the card reads the same on a phone and on a big screen.
    (Another idea, kept for later in the mock-ups: the cliffs fading in from the right with their horizon
    lined up with the Swedish one.) */
-.ab-portrait { justify-self: center; max-width: none; width: auto; }
-.ab-postcard { position: relative; width: min(440px, 80vw); margin: 0; padding: 16px 16px 62px; background: #fbf8f2; transform: rotate(-3deg); box-shadow: 0 2px 3px rgba(40, 30, 20, .08), 0 30px 60px -24px rgba(40, 30, 20, .35); }
-.ab-postcard > img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 62%; }
-.ab-postcard-stamp { position: absolute; right: -20px; top: -24px; width: 76px; height: 92px; padding: 6px; background: #fbf8f2; transform: rotate(8deg); box-shadow: 0 8px 18px -8px rgba(40, 30, 20, .4); /* perforated edge: little bites around the border, the picture itself left whole */ -webkit-mask: radial-gradient(circle 3.2px at 50% 50%, transparent 96%, #000) -5px -5px / 10px 10px padding-box, linear-gradient(#000, #000) content-box; -webkit-mask-composite: source-over; mask: radial-gradient(circle 3.2px at 50% 50%, transparent 96%, #000) -5px -5px / 10px 10px padding-box, linear-gradient(#000, #000) content-box; mask-composite: add; }
-.ab-postcard-stamp img { width: 100%; height: 100%; object-fit: cover; }
-.ab-postcard-mark { position: absolute; right: 30px; top: -6px; width: 92px; height: 92px; border: 1.5px solid rgba(78, 52, 32, .45); border-radius: 50%; display: grid; place-content: center; text-align: center; font-size: 9.5px; line-height: 1.35; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: rgba(78, 52, 32, .62); transform: rotate(-14deg); pointer-events: none; }
-.ab-postcard-note { position: absolute; left: 22px; bottom: 15px; margin: 0; font-family: "La Belle Aurore", cursive; font-size: 26px; line-height: 1; color: #4e3420; transform: rotate(-2deg); }
-@media (max-width: 899px) {
-  .ab-postcard { width: min(360px, 78vw); padding: 12px 12px 52px; }
-  .ab-postcard-note { font-size: 22px; left: 16px; bottom: 13px; }
-  .ab-postcard-stamp { width: 62px; height: 76px; right: -14px; top: -18px; }
-  .ab-postcard-mark { width: 76px; height: 76px; font-size: 8px; right: 22px; }
+.ab-portrait { justify-self: center; max-width: none; width: auto; margin: 0; }
+.pc { display: block; padding: 0; border: 0; background: none; cursor: pointer; perspective: 1400px; width: min(440px, 80vw); transform: rotate(-3deg); -webkit-tap-highlight-color: transparent; }
+.pc:focus-visible { outline: none; }
+.pc:focus-visible .pc-face { box-shadow: 0 0 0 2px var(--gold), 0 30px 60px -24px rgba(40, 30, 20, .35); }
+.pc-tilt { --rx: 0deg; --ry: 0deg; display: block; transform: rotateX(var(--rx)) rotateY(var(--ry)); transform-style: preserve-3d; transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+.pc-turn { display: grid; container-type: inline-size; transform-style: preserve-3d; transition: transform .95s cubic-bezier(.34, 1.45, .5, 1); }
+.pc[data-flipped] .pc-turn { transform: rotateY(180deg); }
+/* a little lift and squish while it turns, like card in a hand */
+.pc[data-touched] .pc-tilt { animation: pc-lift-a .95s cubic-bezier(.3, .7, .3, 1); }
+.pc[data-touched][data-flipped] .pc-tilt { animation-name: pc-lift-b; }
+@keyframes pc-lift-a { 40% { scale: 1.05; } 70% { scale: .99; } }
+@keyframes pc-lift-b { 40% { scale: 1.05; } 70% { scale: .99; } }
+.pc-face { grid-area: 1 / 1; position: relative; display: block; background: #fbf8f2; -webkit-backface-visibility: hidden; backface-visibility: hidden; box-shadow: 0 2px 3px rgba(40, 30, 20, .08), 0 30px 60px -24px rgba(40, 30, 20, .35); transition: box-shadow .4s ease; }
+.pc:hover .pc-face { box-shadow: 0 2px 3px rgba(40, 30, 20, .08), 0 40px 70px -26px rgba(40, 30, 20, .42); }
+.pc-front { padding: 3.6cqw 3.6cqw 14cqw; }
+.pc-front img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 62%; }
+.pc-note { position: absolute; left: 5cqw; bottom: 3.6cqw; font-family: "La Belle Aurore", cursive; font-size: 6cqw; line-height: 1; color: #4e3420; transform: rotate(-2deg); }
+.pc-hint { position: absolute; right: 4.6cqw; bottom: 4.4cqw; display: grid; place-items: center; width: 7.6cqw; height: 7.6cqw; border-radius: 50%; color: rgba(78, 52, 32, .55); box-shadow: inset 0 0 0 1px rgba(78, 52, 32, .2); transition: transform .5s cubic-bezier(.34, 1.45, .5, 1), color .2s ease; }
+.pc-hint svg { width: 52%; height: 52%; }
+.pc:hover .pc-hint { transform: rotate(-200deg); color: #4e3420; }
+/* the back: a printed "Postcard", a line down the middle, the note on the left, stamp and address on the right */
+.pc-back { transform: rotateY(180deg); display: grid; grid-template-columns: 1fr 1fr; padding: 9cqw 5cqw 6cqw; background: #faf6ee linear-gradient(#0000 0 0); text-align: left; }
+.pc-back::before { content: ""; position: absolute; left: 50%; top: 18cqw; bottom: 9cqw; width: 1px; background: rgba(78, 52, 32, .18); }
+.pc-head { position: absolute; left: 0; right: 0; top: 4.4cqw; text-align: center; font-size: 2.4cqw; letter-spacing: .4em; text-transform: uppercase; color: rgba(78, 52, 32, .5); }
+.pc-message { padding: 9cqw 4cqw 0 0; font-family: "La Belle Aurore", cursive; font-size: 4.3cqw; line-height: 1.55; color: #4e3420; transform: rotate(-1.5deg); }
+.pc-sign { display: block; margin-top: 3cqw; }
+.pc-right { position: relative; padding-left: 5cqw; }
+.pc-stamp { position: absolute; right: 0; top: 0; width: 16cqw; height: 19.5cqw; padding: 1.3cqw; background: #fbf8f2; box-shadow: 0 1px 3px rgba(40, 30, 20, .18); -webkit-mask: radial-gradient(circle .8cqw at 50% 50%, transparent 96%, #000) -1.1cqw -1.1cqw / 2.2cqw 2.2cqw padding-box, linear-gradient(#000, #000) content-box; -webkit-mask-composite: source-over; mask: radial-gradient(circle .8cqw at 50% 50%, transparent 96%, #000) -1.1cqw -1.1cqw / 2.2cqw 2.2cqw padding-box, linear-gradient(#000, #000) content-box; mask-composite: add; }
+.pc-stamp img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 30%; }
+.pc-mark { position: absolute; z-index: 1; right: 11cqw; top: 9cqw; width: 19cqw; height: 19cqw; border: 1.5px solid rgba(78, 52, 32, .45); border-radius: 50%; display: grid; place-content: center; text-align: center; font-size: 1.9cqw; line-height: 1.35; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: rgba(78, 52, 32, .62); transform: rotate(-14deg); }
+.pc-to { position: absolute; left: 5cqw; right: 0; bottom: 4cqw; display: flex; flex-direction: column; gap: 3.4cqw; }
+.pc-to span { min-height: 6cqw; border-bottom: 1px solid rgba(78, 52, 32, .25); font-family: "La Belle Aurore", cursive; font-size: 4.2cqw; line-height: 1.4; color: #4e3420; }
+@media (prefers-reduced-motion: reduce) {
+  .pc-turn { transition: none; } .pc-tilt { transition: none; animation: none !important; }
 }
