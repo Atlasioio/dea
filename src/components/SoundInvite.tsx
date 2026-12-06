@@ -3,24 +3,17 @@
 import { useEffect, useState } from "react";
 import { useSound } from "@/lib/sound";
 
-const KEY = "dea.sound-invite-closed";
-const LIFE = 9000;
-
-// Whenever the home page opens and the sea is not yet playing, a small note appears under the speaker,
-// inviting them to hear it. Any tap starts the sound anyway; the note just says it out loud.
-// It goes once the sea plays, after a few seconds, or when closed (then not again until the browser is reopened).
-export function SoundInvite({ ready }: { ready: boolean }) {
-  const { wanted, playing, toggle } = useSound();
+// When the browser won't let the sea play on its own (a fresh load or a reload, before any tap),
+// a small note appears under the speaker. It shows on every load, on every page, and stays until
+// the sea plays (any tap anywhere starts it) or "Not now" is pressed, which keeps the sea quiet until the next reload.
+export function SoundInvite({ ready = true, delay = 1200 }: { ready?: boolean; delay?: number }) {
+  const { wanted, playing, blocked, toggle, mute } = useSound();
   const [show, setShow] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
   const [pos, setPos] = useState<{ top: number; left: number; caret: number } | null>(null);
 
   useEffect(() => {
-    if (!ready || playing || !wanted) return;
-    let closed = false;
-    try {
-      closed = sessionStorage.getItem(KEY) === "1";
-    } catch {}
-    if (closed) return;
+    if (!ready || !blocked || playing || !wanted || dismissed) return;
     const place = () => {
       const el = document.querySelector(".site-nav .sound-toggle .sound-icon");
       if (!el) return;
@@ -34,18 +27,15 @@ export function SoundInvite({ ready }: { ready: boolean }) {
     const open = window.setTimeout(() => {
       place();
       setShow(true);
-    }, 300);
+    }, delay);
     window.addEventListener("resize", place);
-    const t = window.setTimeout(() => setShow(false), LIFE + 300);
     return () => {
       window.removeEventListener("resize", place);
       window.clearTimeout(open);
-      window.clearTimeout(t);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ready]);
+  }, [ready, blocked, playing, wanted, dismissed, delay]);
 
-  const visible = show && wanted && !playing;
+  const visible = show && wanted && blocked && !playing && !dismissed;
   if (!pos) return null;
   return (
     <div className="sound-invite" data-show={visible || undefined} style={{ top: pos.top, left: pos.left, ["--caret" as string]: `${pos.caret}px` }} aria-hidden={!visible}>
@@ -58,10 +48,8 @@ export function SoundInvite({ ready }: { ready: boolean }) {
         Hear the sea
       </button>
       <button type="button" className="sound-invite-x" aria-label="Not now" onClick={() => {
-          setShow(false);
-          try {
-            sessionStorage.setItem(KEY, "1");
-          } catch {}
+          setDismissed(true);
+          mute();
         }} tabIndex={visible ? 0 : -1}>
         <svg viewBox="0 0 14 14" width="11" height="11" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" /></svg>
       </button>

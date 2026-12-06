@@ -94,10 +94,6 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
   // The first visit opens on Albania as a framed painting that grows to fill the screen.
   // The intro has its own clock, so Albania's own time only starts once it is done.
   const [intro, setIntro] = useState(0);
-  // the "Hear the sea" note waits until the painting has turned to the next place once,
-  // so the first painting and ring are seen in peace
-  const [moved, setMoved] = useState(false);
-  if (!moved && clock.i !== 0) setMoved(true);
   const uid = useId().replace(/:/g, "");
 
   // Keep the Voyage at the top on refresh; give scroll memory back to the browser on other pages.
@@ -375,7 +371,7 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
       ) : (
         <SiteNav over />
       )}
-      {variant === "home" && <SoundInvite ready={intro >= INTRO && moved} />}
+      {variant === "home" && <SoundInvite ready={intro >= INTRO} delay={1500} />}
 
       <div className="vy-copy" style={{ opacity: textOp, transform: `translateY(${(1 - textOp) * 12}px)` }}>
         <div className="vy-small vy-muted">
