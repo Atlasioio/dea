@@ -129,9 +129,10 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
         // hovering the list keeps the current place; a turn already under way still finishes
         setClock((c) => {
           const { i, t } = c;
-          if (!c.to && hold.current && t < TURN - 0.8) return c;
           // a turn you asked for runs about twice as fast as the slow, timed one
           const step = c.fast && t >= TURN ? dt * 2.1 : dt;
+          // while hovering, the place still comes to life (its name is signed), it just doesn't turn
+          if (!c.to && hold.current && t + step >= TURN - 0.8) return c;
           return t + step >= LOOP ? { i: c.to ?? (i + 1) % N, t: 0 } : { ...c, t: t + step };
         });
       }
@@ -158,7 +159,9 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
   // the old ring leaves before the new one arrives, so the two never blur together
   const ringOut = smooth(clamp((turn - 0.16) / 0.26));
   const ringIn = smooth(clamp((turn - 0.5) / 0.32));
-  const sigDraw = clamp((t - 0.7) / 1.8);
+  // the place's own name is written by hand in the corner of the painting, then the painter signs under it
+  const write = clamp((t - 0.6) / 1.5);
+  const sigDraw = clamp((t - 2.2) / 1.3);
   const ripple = phone ? 16 : 22;
 
   // Each painting covers the screen. On phones a place may have its own tall painting;
@@ -339,9 +342,20 @@ export function Voyage({ variant = "home" }: { variant?: "home" | "soon" }) {
 
       <div className="vy-layer vy-wash" aria-hidden="true" />
 
-      <svg className="vy-signature" viewBox="0 0 130 40" aria-hidden="true" style={{ opacity: turning ? 0 : Math.min(1, settle * 3) }}>
-        <path d={SIGNATURE} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - sigDraw} />
-      </svg>
+      <div className="vy-sign" aria-hidden="true" style={{ opacity: turning ? 0 : Math.min(1, settle * 3) }}>
+        <span
+          className="vy-sign-name"
+          style={{
+            WebkitMaskImage: `linear-gradient(90deg, #000 ${write * 112 - 12}%, transparent ${write * 112}%)`,
+            maskImage: `linear-gradient(90deg, #000 ${write * 112 - 12}%, transparent ${write * 112}%)`,
+          }}
+        >
+          {here.native}
+        </span>
+        <svg className="vy-sign-mark" viewBox="0 0 130 40">
+          <path d={SIGNATURE} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - sigDraw} />
+        </svg>
+      </div>
 
       {/* the ring, always in the same place */}
       <div className="vy-ring" style={{ left: ringX, top: ringY, height: ringH }}>

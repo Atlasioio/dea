@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 // Serif: Cormorant Garamond (only the 500 weight, so every serif line uses it)
 import "@fontsource/cormorant-garamond/500.css";
 import "@fontsource/cormorant-garamond/500-italic.css";
+// Handwriting: the place's own name, signed in the corner of the home page painting
+import "@fontsource/la-belle-aurore/400.css";
+import "@fontsource/ma-shan-zheng/400.css";
 import "@fontsource/inter-tight/400.css";
 import "@fontsource/inter-tight/500.css";
 import "./globals.css";

@@ -1334,3 +1334,18 @@ h1, h2, h3, .display { text-wrap: balance; }
 .page-shore ~ .site-nav .site-mark, .page-shore ~ .site-nav .site-links { color: var(--ink); text-shadow: none; }
 /* a ring page's "See the print" lands with the painting in view */
 .painting { scroll-margin-top: 110px; }
+
+/* ---------- Home: the place's own name, signed by hand ----------
+   Only the place's name sits at the top. Its own name (Shqipëria, Sverige…) is written by hand in
+   the corner of the painting, and the painter signs beneath it. */
+.vy-sea .vy-native { display: none; }
+.vy-sign { position: absolute; right: clamp(40px, 5vw, 76px); bottom: clamp(100px, 13vh, 128px); z-index: 3; display: flex; flex-direction: column; align-items: flex-end; gap: 0; pointer-events: none; color: #4e3420; transform: rotate(-4deg); transform-origin: right bottom; }
+.vy-sign-name { font-family: "La Belle Aurore", "Ma Shan Zheng", cursive; font-size: 38px; line-height: 1.1; padding: 0 6px; opacity: .82; white-space: nowrap; }
+.vy-sign-mark { width: 74px; margin: -4px 4px 0 0; fill: none; stroke: #4e3420; stroke-opacity: .75; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 759px) {
+  /* on the phone the top is the name alone; the line stays on larger screens */
+  .vy-body { display: none !important; }
+  .vy-sign { right: 24px; bottom: 168px; }
+  .vy-sign-name { font-size: 30px; }
+  .vy-sign-mark { width: 56px; }
+}
