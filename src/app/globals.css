@@ -1353,3 +1353,20 @@ h1, h2, h3, .display { text-wrap: balance; }
 /* footer: Instagram and TikTok as solid ink circles, so they're easy to spot */
 .footer-social .icon-btn { background: var(--ink); color: var(--ivory); box-shadow: none; }
 .footer-social .icon-btn:hover { background: #42352a; color: var(--ivory); box-shadow: none; }
+
+/* ---------- About: the painting as a postcard from home ----------
+   (Another idea, kept for later in the mock-ups: the cliffs fading in from the right with their horizon
+   lined up with the Swedish one.) */
+.ab-portrait { justify-self: center; max-width: none; width: auto; }
+.ab-postcard { position: relative; width: min(440px, 80vw); margin: 0; padding: 16px 16px 62px; background: #fbf8f2; transform: rotate(-3deg); box-shadow: 0 2px 3px rgba(40, 30, 20, .08), 0 30px 60px -24px rgba(40, 30, 20, .35); }
+.ab-postcard > img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 62%; }
+.ab-postcard-stamp { position: absolute; right: -20px; top: -24px; width: 76px; height: 92px; padding: 6px; background: #fbf8f2; transform: rotate(8deg); box-shadow: 0 8px 18px -8px rgba(40, 30, 20, .4); /* perforated edge: little bites around the border, the picture itself left whole */ -webkit-mask: radial-gradient(circle 3.2px at 50% 50%, transparent 96%, #000) -5px -5px / 10px 10px padding-box, linear-gradient(#000, #000) content-box; -webkit-mask-composite: source-over; mask: radial-gradient(circle 3.2px at 50% 50%, transparent 96%, #000) -5px -5px / 10px 10px padding-box, linear-gradient(#000, #000) content-box; mask-composite: add; }
+.ab-postcard-stamp img { width: 100%; height: 100%; object-fit: cover; }
+.ab-postcard-mark { position: absolute; right: 30px; top: -6px; width: 92px; height: 92px; border: 1.5px solid rgba(78, 52, 32, .45); border-radius: 50%; display: grid; place-content: center; text-align: center; font-size: 9.5px; line-height: 1.35; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: rgba(78, 52, 32, .62); transform: rotate(-14deg); pointer-events: none; }
+.ab-postcard-note { position: absolute; left: 22px; bottom: 15px; margin: 0; font-family: "La Belle Aurore", cursive; font-size: 26px; line-height: 1; color: #4e3420; transform: rotate(-2deg); }
+@media (max-width: 899px) {
+  .ab-postcard { width: min(360px, 78vw); padding: 12px 12px 52px; }
+  .ab-postcard-note { font-size: 22px; left: 16px; bottom: 13px; }
+  .ab-postcard-stamp { width: 62px; height: 76px; right: -14px; top: -18px; }
+  .ab-postcard-mark { width: 76px; height: 76px; font-size: 8px; right: 22px; }
+}
