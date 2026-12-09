@@ -2,6 +2,19 @@
 
 Fine jewellery in 18k gold: choose your country's emblem, its form and a hidden line engraved inside.
 
+## Start here (no coding needed)
+
+1. **See it live:** [dea-psi.vercel.app](https://dea-psi.vercel.app). It opens on the coming-soon page. Tap **Enter the site** to look around.
+2. **Make it yours:** create a free [GitHub](https://github.com) account and press **Fork** at the top of this page. That gives you your own copy, which nobody else can change.
+3. **Put your copy online:** sign in to [Vercel](https://vercel.com) with that GitHub account (free), choose **Add New → Project** and pick your copy. Under *Environment Variables*, add `COMING_SOON` with the value `true` to keep the coming-soon page up. Then press **Deploy**. You get your own address, and you can connect a domain like dea.se later.
+4. **Change anything:** open your copy in an AI coding tool such as Claude Code and describe what you want in plain words: “change the price to 13 000 kr”, “swap this photo”, “rewrite the About page”. When the change is saved to your copy, your site updates by itself within a couple of minutes.
+
+Want just a copy to keep? Press the green **Code** button, then **Download ZIP**.
+
+Everything below is technical detail, for whenever you or someone helping you needs it.
+
+---
+
 Custom Next.js storefront (the "Maison" design) with Shopify handling products, checkout and payments (Klarna, Swish, card, Apple Pay).
 
 ## Run it
@@ -21,11 +34,18 @@ The site works without Shopify. Until it is connected, Checkout tells visitors t
 | `/origins` | The Origins collection, filterable by form |
 | `/emblems/[slug]` | Product page and configurator (country, form, metal, size, engraving). `?form=silhouette` preselects a form |
 | `/bag` | Bag, gift options, and the button that hands off to Shopify checkout |
+| `/shop` | Rings, prints and the Dea box |
+| `/about` | Dea's story, the postcard and what we believe |
+| `/coming-soon` | The full-screen opening page (see *Coming soon*) |
 | `/` and `/soon` | The Voyage: each emblem's sea, painted, then seen through fluted glass, then drawn in ink, flowing on to the next place. `/soon` shows the opening date and “Reserve my ring” |
 
 The catalogue (emblems, stories, images, forms, prices) lives in `src/lib/catalog.ts`.
 
-## Launching soon and the waitlist
+## Coming soon
+
+Set `COMING_SOON=true` (in Vercel: Settings → Environment Variables, then redeploy) and every page shows the full-screen coming-soon page, with the opening date and an **Enter the site** button. That button opens `/preview`, which remembers the visitor in a cookie so they can browse the real site. `/preview?off` turns it back off. Remove the variable on opening day.
+
+## Launching soon and the waitlist (older /soon page)
 
 The launch date, the countdown and where “Reserve my ring” leads are set in `src/config/site.ts` (`launchAt`, `launchLabel`, `reserveHref`). The date there is a placeholder. For now the button opens the shop's home page.
 
@@ -35,7 +55,7 @@ The waitlist sign-up (`WaitlistForm` and the `joinWaitlist` action) is kept in t
 
 To turn it on, create an Admin API token with the `write_customers` scope (in the same custom app as the Storefront token) and set `SHOPIFY_ADMIN_ACCESS_TOKEN`. Local development without a token just logs sign-ups to the console.
 
-The launch line, contact email and social links live in `src/config/site.ts`. Leave a social link empty to hide it.
+The launch line, contact email and social links live in `src/config/site.ts`. Leave a social link empty to hide it. **Before launch:** the email (`hello@dea.example`) and the Instagram and TikTok links are placeholders; put the real ones in.
 
 ## Prices and the shop
 
@@ -57,7 +77,7 @@ The product photos in `public/images` are AI-generated placeholders. Replace the
 
 ## Tech
 
-Next.js 16 (App Router, Cache Components), React 19, TypeScript, plain CSS (`src/app/globals.css` holds the design tokens), self-hosted Cormorant Garamond and Jost via Fontsource.
+Next.js 16 (App Router, Cache Components), React 19, TypeScript, plain CSS (`src/app/globals.css` holds the design tokens), self-hosted Cormorant Garamond and Inter Tight via Fontsource, plus La Belle Aurore and Ma Shan Zheng for the handwriting.
 
 ## Fonts
 
