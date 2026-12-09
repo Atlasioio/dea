@@ -208,7 +208,7 @@ export default function AboutPage() {
         </ol>
       </section>
 
-      <section className="ab-believe">
+      <section className="ab-believe" id="believe">
         <div className="ab-believe-head">
           <span className="shop-kicker">What we believe</span>
           <h2 className="at-heading">Small, lasting, and made for you.</h2>

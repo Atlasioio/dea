@@ -1439,3 +1439,10 @@ button.cs-skip { background: none; border: 0; font: inherit; font-size: 13px; cu
    screen, so it reads on the palest paintings too */
 .cs-final .cs-when { font-weight: 600; color: #fff; text-shadow: 0 1px 2px rgba(26, 20, 12, .45), 0 2px 18px rgba(26, 20, 12, .5); }
 .cs[data-stage="open"] .cs-shade { background: radial-gradient(ellipse 60% 42% at 50% 48%, rgba(26, 20, 12, .26), rgba(26, 20, 12, 0) 75%), linear-gradient(180deg, rgba(26,20,12,.28) 0%, rgba(26,20,12,0) 30%, rgba(26,20,12,.12) 55%, rgba(26,20,12,.62) 100%); }
+
+/* bag: each item's name and picture lead to its page */
+.bag-row-title a { color: inherit; text-decoration: none; background-image: linear-gradient(currentColor, currentColor); background-size: 0 1px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size .35s ease; }
+.bag-row-title a:hover, .bag-row-title a:focus-visible { background-size: 100% 1px; }
+.bag-row-link { display: block; transition: opacity .25s ease, transform .35s ease; }
+.bag-row-link:hover { opacity: .9; }
+#believe { scroll-margin-top: 90px; }

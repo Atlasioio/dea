@@ -91,14 +91,16 @@ export function BagView() {
               if (!p) return null;
               return (
                 <li key={item.id} className="bag-row">
-                  <div className="bag-row-img bag-row-print">
+                  <Link href={`/shop/paintings#${p.slug}`} className="bag-row-img bag-row-print bag-row-link" tabIndex={-1} aria-hidden="true">
                     <span className="frame frame-xs">
-                      <Image src={p.image} alt={`${p.title}, a painting of ${p.country}’s sea`} width={240} height={160} />
+                      <Image src={p.image} alt="" width={240} height={160} />
                     </span>
-                  </div>
+                  </Link>
                   <div className="bag-row-info">
                     <span className="bag-row-kicker">Signed print · {p.country}</span>
-                    <h2 className="bag-row-title">{p.title}</h2>
+                    <h2 className="bag-row-title">
+                      <Link href={`/shop/paintings#${p.slug}`}>{p.title}</Link>
+                    </h2>
                     <span className="bag-row-meta">{PRINT.size}, giclée on cotton rag</span>
                     <div className="bag-row-actions">
                       <button type="button" onClick={() => remove(item.id)}>Remove</button>
@@ -111,18 +113,20 @@ export function BagView() {
             const file = (g.images.origami ?? "").match(/ring-([a-z]+)\.jpg$/)?.[1];
             return (
               <li key={item.id} className="bag-row">
-                <div className="bag-row-img atlas-stage">
+                <Link href={`/emblems/${g.slug}`} className="bag-row-img atlas-stage bag-row-link" tabIndex={-1} aria-hidden="true">
                   {p && (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img className="atlas-stage-sea" src={p.image} alt="" aria-hidden="true" />
                   )}
                   <span className="atlas-stage-veil" aria-hidden="true" />
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img className="atlas-stage-ring" src={file ? `/sea/emblem-${file}.png` : g.images.origami} alt={`${g.title}, in ${getMetal(item.metal).name}`} />
-                </div>
+                  <img className="atlas-stage-ring" src={file ? `/sea/emblem-${file}.png` : g.images.origami} alt="" />
+                </Link>
                 <div className="bag-row-info">
                   <span className="bag-row-kicker">Ring · {g.country}</span>
-                  <h2 className="bag-row-title">{g.title}</h2>
+                  <h2 className="bag-row-title">
+                    <Link href={`/emblems/${g.slug}`}>{g.title}</Link>
+                  </h2>
                   <span className="bag-row-meta">
                     {getMetal(item.metal).name} · Size {item.size}
                   </span>
@@ -138,13 +142,15 @@ export function BagView() {
           })}
           {items.some((x) => x.kind !== "print") && (
             <li className="bag-row bag-included-row">
-              <div className="bag-row-img">
-                <Image src={LIFESTYLE.box} alt="The oxblood Dea box with its story card" fill sizes="112px" style={{ objectFit: "cover" }} />
-              </div>
+              <Link href="/about#believe" className="bag-row-img bag-row-link" tabIndex={-1} aria-hidden="true">
+                <Image src={LIFESTYLE.box} alt="" fill sizes="112px" style={{ objectFit: "cover" }} />
+              </Link>
               <div className="bag-row-info">
                 <span className="bag-row-kicker">Included with every ring</span>
-                <h2 className="bag-row-title">The Dea box</h2>
-                <span className="bag-row-meta">Oxblood leather, with the story card of its emblem, and your hidden line engraved by hand</span>
+                <h2 className="bag-row-title">
+                  <Link href="/about#believe">The Dea box</Link>
+                </h2>
+                <span className="bag-row-meta">Oxblood leather, with a card telling its emblem’s story in its own language</span>
               </div>
               <span className="bag-row-price bag-free">Included</span>
             </li>
