@@ -48,7 +48,7 @@ export default async function EmblemPage({ params }: PageProps<"/emblems/[slug]"
         {painting && (
           <div className="pdp-story-print">
             <p>
-              {painting.title} is painted in oil by our family painter and comes as a signed print, {formatSek(store.print.price)}.
+              {painting.title} is painted in oil by our own painter and comes as a signed print, {formatSek(store.print.price)}.
             </p>
             <Link href={`/shop/paintings#${emblem.slug}`} className="btn-dea btn-dea-outline">
               See the print

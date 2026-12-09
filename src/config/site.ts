@@ -13,7 +13,7 @@ export const SITE = {
   reserveHref: "/",
   // "See more artwork" on the Atelier page. A placeholder until the painter's portfolio is live.
   artworkHref: "#",
-  // The family painter's own site. A placeholder until it is live.
+  // The painter's own site. A placeholder until it is live.
   painterHref: "#",
   // Placeholders: put the real profile links here before launch.
   social: {

@@ -57,8 +57,8 @@ export default function AboutPage() {
             thinking. So Dea began with Albania’s eagle, in gold.
           </p>
           <p>
-            And beside every ring, its sea, painted by hand by our family painter. Far from home, the paintings became
-            a way to stay close to family too: every Dea ring carries a thread back to the people who made it.
+            And beside every ring, its sea, painted by hand in oil by our own painter, so every Dea ring carries a
+            thread back to the hands that made it.
           </p>
           <p>
             And it soon became clear how many of us carry a place inside us: where we grew up, where our family is
@@ -131,7 +131,7 @@ export default function AboutPage() {
           </div>
           <span className="t-h4">At the easel</span>
           <p className="at-body">
-            Every sea on Dea is painted in oil by our family painter, so each ring carries a little of us with it,
+            Every sea on Dea is painted in oil by our own painter, so each ring carries a little of us with it,
             wherever it goes.
           </p>
           <div className="at-links">
