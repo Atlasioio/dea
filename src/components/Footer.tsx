@@ -2,7 +2,7 @@ import Link from "next/link";
 import { SITE } from "@/config/site";
 import { NewsletterForm } from "./NewsletterForm";
 
-function Instagram() {
+export function Instagram() {
   return (
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
       <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
@@ -12,7 +12,7 @@ function Instagram() {
   );
 }
 
-function TikTok() {
+export function TikTok() {
   return (
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M14 3.5v11.25a3.75 3.75 0 1 1-3.75-3.75" />

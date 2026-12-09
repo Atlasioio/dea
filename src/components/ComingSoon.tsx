@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Instagram, TikTok } from "./Footer";
 import { NewsletterForm } from "@/components/NewsletterForm";
 import { SoundToggle } from "@/components/SoundToggle";
 import { SITE } from "@/config/site";
@@ -105,26 +106,34 @@ export function ComingSoon() {
                 Opening {SITE.launchLabel}
                 {days ? <span className="cs-days">{days} days to go</span> : null}
               </p>
-              {canSubscribe ? (
-                notify ? (
+              {/* the way in, as clear as a button can be: /preview lets this browser see the whole site */}
+              <a className="cs-enter cs-notify" href="/preview">
+                Enter the site
+              </a>
+              {(SITE.social.instagram || SITE.social.tiktok) && (
+                <div className="cs-social">
+                  {SITE.social.instagram && (
+                    <a href={SITE.social.instagram} className="cs-icon" target="_blank" rel="noreferrer" aria-label="Dea on Instagram">
+                      <Instagram />
+                    </a>
+                  )}
+                  {SITE.social.tiktok && (
+                    <a href={SITE.social.tiktok} className="cs-icon" target="_blank" rel="noreferrer" aria-label="Dea on TikTok">
+                      <TikTok />
+                    </a>
+                  )}
+                </div>
+              )}
+              {canSubscribe &&
+                (notify ? (
                   <div className="cs-news">
                     <NewsletterForm />
                   </div>
                 ) : (
-                  <button type="button" className="cs-enter cs-notify" onClick={() => setNotify(true)}>
+                  <button type="button" className="cs-skip" onClick={() => setNotify(true)}>
                     Tell me when it opens
                   </button>
-                )
-              ) : (
-                <a className="cs-enter cs-notify" href={SITE.social.instagram || `mailto:${SITE.contactEmail}`} target="_blank" rel="noreferrer">
-                  {SITE.social.instagram ? "Follow along on Instagram" : "Write to us"}
-                </a>
-              )}
-              {/* a quiet way past the curtain: /preview lets this browser see the whole site */}
-              { }
-              <a className="cs-skip" href="/preview">
-                Enter the site
-              </a>
+                ))}
             </div>
           </div>
 
