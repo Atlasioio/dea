@@ -46,12 +46,14 @@ export default async function EmblemPage({ params }: PageProps<"/emblems/[slug]"
         <h2 className="pdp-story-title">{emblem.storyTitle}</h2>
         <p className="pdp-story-body">{emblem.story}</p>
         {painting && (
-          <p className="pdp-story-print">
-            {painting.title} is painted in oil by our family painter and comes as a signed print, {formatSek(store.print.price)}.{" "}
-            <Link href={`/shop/paintings#${emblem.slug}`}>
-              See the print <span aria-hidden="true">→</span>
+          <div className="pdp-story-print">
+            <p>
+              {painting.title} is painted in oil by our family painter and comes as a signed print, {formatSek(store.print.price)}.
+            </p>
+            <Link href={`/shop/paintings#${emblem.slug}`} className="btn-dea btn-dea-outline">
+              See the print
             </Link>
-          </p>
+          </div>
         )}
       </section>
 

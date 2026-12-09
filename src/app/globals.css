@@ -1449,3 +1449,8 @@ button.cs-skip { background: none; border: 0; font: inherit; font-size: 13px; cu
 
 /* phones: the ring's name keeps to one line, scaling down a little on narrow screens */
 @media (max-width: 899px) { .pdp2-title { font-size: clamp(24px, 8.4vw, 36px); white-space: nowrap; text-wrap: nowrap; } }
+
+/* "Why the …?": the line about the print reads like the story above it, with an outlined button under it */
+.pdp-story-print { display: flex; flex-direction: column; align-items: center; gap: 22px; margin: 28px 0 0; padding-top: 28px; border-top: 1px solid var(--line); max-width: 46ch; }
+.pdp-story-print p { margin: 0; font-size: 17px; line-height: 1.65; color: var(--body); text-wrap: pretty; }
+.pdp-story-print .btn-dea { min-width: 200px; text-decoration: none; }
