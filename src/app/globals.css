@@ -1430,3 +1430,7 @@ button.cs-skip { background: none; border: 0; font: inherit; font-size: 13px; cu
 
 /* postcard: a small P.S. under the sign-off */
 .pc-ps { display: block; margin-top: 3.4cqw; font-size: 3.6cqw; opacity: .85; }
+
+/* ring page: the place's line from the home page, in the serif italic, right under the name */
+.pdp2-line { margin: 8px 0 0; font-family: var(--serif); font-style: italic; font-weight: 500; font-size: clamp(19px, 1.6vw, 22px); line-height: 1.3; color: var(--body); text-wrap: balance; }
+.pdp2-line + .pdp2-price { margin-top: 16px; }

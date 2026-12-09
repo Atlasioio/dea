@@ -121,6 +121,8 @@ export function Configurator({ emblem, initialForm }: { emblem: Emblem; initialF
         </Link>
         <div className="pdp2-head">
           <h1 className="pdp2-title">{emblem.title}</h1>
+          {/* the same line the home page shows for this place, which phones don't see there */}
+          <p className="pdp2-line">{emblem.caption}</p>
           <span className="pdp2-price">{formatSek(price)}</span>
           <p className="pdp2-desc">{emblem.desc}</p>
         </div>

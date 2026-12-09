@@ -218,6 +218,10 @@ export default function AboutPage() {
         </div>
         <ul className="ab-list">
           <li>
+            <span className="t-h4">Avash-avash</span>
+            <span className="at-body">Slowly, slowly, as Albanians say. Every ring is made one at a time, and never rushed.</span>
+          </li>
+          <li>
             <span className="t-h4">Finished by hand</span>
             <span className="at-body">In recycled 18k gold, never mass-produced.</span>
           </li>
