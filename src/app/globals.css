@@ -1422,3 +1422,11 @@ button.cs-skip { background: none; border: 0; font: inherit; font-size: 13px; cu
 .pdp2 .pdp-back { align-self: flex-start; margin: 0 0 22px; }
 @media (min-width: 900px) { .pdp-back-top { display: none; } .pdp { padding-top: 40px; } }
 @media (max-width: 899px) { .pdp2 .pdp-back { display: none; } }
+
+/* coming soon, final screen: just the name, the date, the way in and the two icons; the date a touch
+   larger with a soft shadow so it reads over any painting */
+.cs-final .cs-when { font-size: 14.5px; font-weight: 500; letter-spacing: .2em; color: #f7f2e9; text-shadow: 0 1px 14px rgba(26, 20, 12, .45), 0 0 2px rgba(26, 20, 12, .25); }
+.cs-final .cs-title { text-shadow: 0 2px 30px rgba(26, 20, 12, .25); }
+
+/* postcard: a small P.S. under the sign-off */
+.pc-ps { display: block; margin-top: 3.4cqw; font-size: 3.6cqw; opacity: .85; }

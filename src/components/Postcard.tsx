@@ -69,6 +69,7 @@ export function Postcard() {
                 <br />
                 Dea Jewellery
               </span>
+              <span className="pc-ps">P.S. Kështu e ka jeta.</span>
             </span>
             <span className="pc-right">
               <span className="pc-stamp">

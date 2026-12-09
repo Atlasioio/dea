@@ -26,7 +26,6 @@ export function ComingSoon() {
   const [stage, setStage] = useState<Stage>("gate");
   const [sea, setSea] = useState(0);
   const [notify, setNotify] = useState(false);
-  const [days, setDays] = useState<number | null>(null);
 
   // the seas keep turning, behind the first screen too
   useEffect(() => {
@@ -45,8 +44,6 @@ export function ComingSoon() {
   const enter = () => {
     // this tap is what lets the browser play the sea
     if (!(wanted && playing)) toggle();
-    const left = Math.ceil((Date.parse(SITE.launchAt) - Date.now()) / 864e5);
-    setDays(left > 0 ? left : null);
     setStage("line0");
   };
 
@@ -101,10 +98,8 @@ export function ComingSoon() {
             ))}
             <div className="cs-final" data-on={stage === "open" || undefined}>
               <h1 className="cs-title">Dea</h1>
-              <p className="cs-sub">Every place has an emblem. Rings in 18k gold, each carrying one.</p>
               <p className="cs-when">
                 Opening {SITE.launchLabel}
-                {days ? <span className="cs-days">{days} days to go</span> : null}
               </p>
               {/* the way in, as clear as a button can be: /preview lets this browser see the whole site */}
               <a className="cs-enter cs-notify" href="/preview">
