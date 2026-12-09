@@ -1343,8 +1343,9 @@ h1, h2, h3, .display { text-wrap: balance; }
 .vy-sign-name { font-family: "La Belle Aurore", "Ma Shan Zheng", cursive; font-size: 38px; line-height: 1.1; padding: 0 6px; opacity: .82; white-space: nowrap; }
 .vy-sign-mark { width: 74px; margin: -4px 4px 0 0; fill: none; stroke: #4e3420; stroke-opacity: .75; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 759px) {
-  /* on the phone the top is the name alone; the line stays on larger screens */
-  .vy-body { display: none !important; }
+  /* on the phone the place's line sits small and quiet under its name */
+  .vy-body { display: block !important; margin-top: 6px; }
+  .vy-line { font-size: 17px !important; line-height: 1.3; opacity: .8; }
   .vy-sign { right: 24px; bottom: 168px; }
   .vy-sign-name { font-size: 30px; }
   .vy-sign-mark { width: 56px; }
