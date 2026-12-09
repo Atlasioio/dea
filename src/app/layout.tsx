@@ -7,6 +7,7 @@ import "@fontsource/la-belle-aurore/400.css";
 import "@fontsource/ma-shan-zheng/400.css";
 import "@fontsource/inter-tight/400.css";
 import "@fontsource/inter-tight/500.css";
+import "@fontsource/inter-tight/600.css";
 import "./globals.css";
 import { CartProvider } from "@/lib/cart";
 import { SoundProvider } from "@/lib/sound";
