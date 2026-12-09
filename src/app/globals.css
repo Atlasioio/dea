@@ -1412,3 +1412,13 @@ h1, h2, h3, .display { text-wrap: balance; }
 .cs-icon:hover { background: rgba(247,242,233,.14); border-color: #f7f2e9; color: #f7f2e9; }
 .cs-icon svg { width: 18px; height: 18px; }
 button.cs-skip { background: none; border: 0; font: inherit; font-size: 13px; cursor: pointer; }
+
+/* "All rings": plain dark text with an arrow. On the phone it sits top left above the ring;
+   on larger screens it starts the text column, just above the ring's name. */
+.pdp-back { margin-top: 14px; padding: 0; gap: 8px; font-size: 14.5px; font-weight: 500; color: var(--ink); }
+.pdp-back svg { width: 15px; height: 15px; stroke-width: 1.7; transition: transform .25s ease; }
+.pdp-back:hover { color: var(--ink); }
+.pdp-back:hover svg { transform: translateX(-3px); }
+.pdp2 .pdp-back { align-self: flex-start; margin: 0 0 22px; }
+@media (min-width: 900px) { .pdp-back-top { display: none; } .pdp { padding-top: 40px; } }
+@media (max-width: 899px) { .pdp2 .pdp-back { display: none; } }

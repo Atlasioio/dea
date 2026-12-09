@@ -115,6 +115,10 @@ export function Configurator({ emblem, initialForm }: { emblem: Emblem; initialF
       </section>
 
       <aside className="pdp-panel pdp2">
+        <Link href="/shop" className="pdp-back">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4" /></svg>
+          All rings
+        </Link>
         <div className="pdp2-head">
           <h1 className="pdp2-title">{emblem.title}</h1>
           <span className="pdp2-price">{formatSek(price)}</span>
