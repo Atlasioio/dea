@@ -4,12 +4,14 @@ Fine jewellery in 18k gold: choose your country's emblem, its form and a hidden 
 
 ## Start here (no coding needed)
 
-1. **See it live:** [dea-psi.vercel.app](https://dea-psi.vercel.app). It opens on the coming-soon page. Tap **Enter the site** to look around.
-2. **Make it yours:** create a free [GitHub](https://github.com) account and press **Fork** at the top of this page. That gives you your own copy, which nobody else can change.
-3. **Put your copy online:** sign in to [Vercel](https://vercel.com) with that GitHub account (free), choose **Add New → Project** and pick your copy. Under *Environment Variables*, add `COMING_SOON` with the value `true` to keep the coming-soon page up. Then press **Deploy**. You get your own address, and you can connect a domain like dea.se later.
-4. **Change anything:** open your copy in an AI coding tool such as Claude Code and describe what you want in plain words: “change the price to 13 000 kr”, “swap this photo”, “rewrite the About page”. When the change is saved to your copy, your site updates by itself within a couple of minutes.
+This folder is the whole site: every page, text, photo and painting. Keep a copy somewhere safe.
 
-Want just a copy to keep? Press the green **Code** button, then **Download ZIP**.
+1. **See it live:** [dea-psi.vercel.app](https://dea-psi.vercel.app). It opens on the coming-soon page. Tap **Enter the site** to look around.
+2. **Put your own copy online** (free, about 15 minutes):
+   - Install [GitHub Desktop](https://desktop.github.com) and sign in, creating a free GitHub account if you need one.
+   - Choose **File → Add local repository**, pick this folder, and when it asks, choose **create a repository**. Then press **Publish repository** and keep *private* ticked.
+   - Sign in to [Vercel](https://vercel.com) with your GitHub account, choose **Add New → Project** and pick it. Under *Environment Variables*, add `COMING_SOON` with the value `true` to keep the coming-soon page up. Press **Deploy**. You get your own address, and you can connect a domain like dea.se later.
+3. **Change anything:** open this folder in an AI tool such as Claude Code and describe what you want in plain words: “change the price to 13 000 kr”, “swap this photo”, “rewrite the About page”. Then, in GitHub Desktop, press **Commit** and **Push**, and your site updates by itself within a couple of minutes.
 
 Everything below is technical detail, for whenever you or someone helping you needs it.
 
