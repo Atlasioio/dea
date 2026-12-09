@@ -1431,8 +1431,8 @@ button.cs-skip { background: none; border: 0; font: inherit; font-size: 13px; cu
 /* postcard: a small P.S. under the sign-off */
 .pc-ps { display: block; margin-top: 3.4cqw; font-size: 3.6cqw; opacity: .85; }
 
-/* ring page: the place's line from the home page opens the description, in the serif italic */
-.pdp2-line { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 1.16em; line-height: 1; color: var(--ink); }
+/* ring page: the place's line from the home page opens the description, same font, a shade darker */
+.pdp2-line { font-style: normal; color: var(--ink); }
 
 /* coming soon: the date in semi-bold with a firmer shadow, over a soft darkening behind the middle of the
    screen, so it reads on the palest paintings too */
