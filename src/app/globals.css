@@ -1445,3 +1445,6 @@ button.cs-skip { background: none; border: 0; font: inherit; font-size: 13px; cu
 .bag-row-link { display: block; transition: opacity .25s ease, transform .35s ease; }
 .bag-row-link:hover { opacity: .9; }
 #believe { scroll-margin-top: 90px; }
+
+/* phones: the ring's name keeps to one line, scaling down a little on narrow screens */
+@media (max-width: 899px) { .pdp2-title { font-size: clamp(24px, 8.4vw, 36px); white-space: nowrap; text-wrap: nowrap; } }
