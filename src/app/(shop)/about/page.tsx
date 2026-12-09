@@ -50,7 +50,7 @@ export default function AboutPage() {
           </p>
           <p>
             Stockholm is a beautiful city, with the quiet light of the Baltic. But home was somewhere else:
-            Albania, its cliffs, and the Ionian below them, a turquoise you only find there.
+            Albania, its cliffs and white beaches, and the Ionian below them, a turquoise you only find there.
           </p>
           <p>
             The wish was simple. A way to keep that place close: something small to wear every day and touch without
